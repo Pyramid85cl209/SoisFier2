@@ -1,3 +1,4 @@
+-- APPLIQUÉ le 29/11/2026 (accord du pilote) : déclencheur enregistré comme migration 20261129082322 (supabase/migrations/20261129082322_ep15_prix_orphelins_declencheur.sql) ; nettoyage des 21 prix (11 récompenses) joué à part ; contrôle : 0 orphelin. Script conservé pour mémoire, ne plus lancer.
 -- EP-15 (DT06-07) : à lancer par la personne qui pilote dans l'éditeur SQL de Supabase (contient une suppression de clés) ; réexécutable sans effet la seconde fois.
 -- 1) Déclencheur : quand un enfant est supprimé, sa clé est retirée de rewards.costs de sa famille.
 -- 2) Nettoyage : retire les clés d'enfants supprimés (21 au 29/11/2026) de rewards.costs.
