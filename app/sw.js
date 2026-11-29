@@ -1,5 +1,5 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v33-ep01b";
+const CACHE = "soisfier-v34-ep15a";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
 // Aperçu d'une branche (/preview/) : jamais servi par le service worker de la production (il a le sien).
@@ -9,14 +9,22 @@ const PREFIX = CACHE.slice(0, CACHE.indexOf("-v") + 1);   // « soisfier- » ; �
 const GUIDE = new URL("guide/", self.registration.scope).pathname;
 const GUIDE_FILES = ["./guide/", "./guide/en/", "./guide/ar/", "./guide/guide.js", "./guide/guide.css"];
 const LANGCACHE = "soisfier-lang";   // langue de l'appareil (écrite par l'application, entrée ./sf-lang) : survit aux changements de version
-const CORE = ["./", "./index.html", "./css/app.css", "./js/config.js", "./js/core.js", "./js/garden.js", "./js/rules.js", "./js/ui.js", "./js/premium.js", "./js/parent.js", "./js/child.js", "./js/data.js", "./js/forms.js", "./js/report.js", "./js/scan.js", "./vendor/qrcode.min.js", "./vendor/jsqr.min.js", "./js/actions.js", "./js/holidays.js", "./js/actions-parent.js", "./js/actions-family.js", "./js/boot.js",
+const CORE = ["./", "./index.html", "./css/tokens.css", "./css/app.css", "./js/config.js", "./js/core.js", "./js/garden.js", "./js/rules.js", "./js/ui.js", "./js/premium.js", "./js/parent.js", "./js/child.js", "./js/data.js", "./js/forms.js", "./js/report.js", "./js/scan.js", "./vendor/qrcode.min.js", "./vendor/jsqr.min.js", "./js/actions.js", "./js/holidays.js", "./js/actions-parent.js", "./js/actions-family.js", "./js/boot.js",
   "./i18n/fr.json", "./i18n/en.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+// EP-15 : dessins et polices, fichiers immuables (nom = version), aussi gardés pour le hors ligne ; à l'installation, recopiés de l'ancien cache s'ils y sont, sinon téléchargés
+const IMMUTABLE = ["./img/icons-1.svg", "./fonts/baloo-2-latin-600-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-700-normal.woff2",
+  "./fonts/baloo-bhaijaan-2-arabic-400-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-600-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-700-normal.woff2"];
 const CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE.map(u => new Request(u, { cache: "reload" })));   // v28c : jamais depuis le cache HTTP du navigateur (fichiers de la livraison précédente)
+    for (const u of IMMUTABLE) {
+      let hit = null;
+      for (const k of await caches.keys()) if (k !== CACHE && k.startsWith(PREFIX)) { hit = await (await caches.open(k)).match(u); if (hit) break; }
+      if (hit) await c.put(u, hit); else await c.add(new Request(u, { cache: "reload" }));
+    }
     // Le français et l'anglais (langue de secours) sont préchargés ; les autres langues déjà utilisées sur l'appareil sont reprises, à jour.
     const used = new Set();
     for (const k of await caches.keys()) if (k !== CACHE) for (const r of await (await caches.open(k)).keys()) if (/\/i18n\/\w+\.json$/.test(new URL(r.url).pathname)) used.add(r.url);
@@ -41,7 +49,7 @@ self.addEventListener("fetch", e => {
   if (url.hostname.endsWith("supabase.co")) return; // données : toujours en direct
   if (url.origin === self.location.origin && url.pathname.startsWith(VITRINE)) return; // vitrine : hors service worker
   if (url.origin === self.location.origin && url.pathname.startsWith(APERCU)) return; // aperçu : hors service worker de la production
-  const cacheable = url.origin === self.location.origin || /(^|\.)(jsdelivr\.net|googleapis\.com|gstatic\.com)$/.test(url.hostname);
+  const cacheable = url.origin === self.location.origin || /(^|\.)jsdelivr\.net$/.test(url.hostname);
   if (!cacheable) return;
   // Mode d'emploi : réseau d'abord (jamais une version périmée en ligne), copie gardée seulement hors ligne
   if (url.origin === self.location.origin && url.pathname.startsWith(GUIDE) && (req.mode === "navigate" || /\.(js|css)$/.test(url.pathname))) {
@@ -88,7 +96,7 @@ self.addEventListener("message", e => { if (e.data === "version" && e.source) e.
 
 // Texte de secours d'une notification sans texte (DT11-02) : clé push.fallback du dictionnaire de la langue de l'appareil (lue dans ./sf-lang), anglais à défaut
 async function fallbackText() {
-  const NEUTRAL = "Today's routines 🌱";
+  const NEUTRAL = "Today's routines";
   try {
     const l = await (await caches.open(LANGCACHE)).match("./sf-lang");
     const lang = l ? (await l.text()).trim() : "en";

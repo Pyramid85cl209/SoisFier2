@@ -80,15 +80,6 @@
    "short": "Evening"
   }
  },
- "places": [
-  "Bedroom",
-  "Bathroom",
-  "Kitchen",
-  "Living room",
-  "Hallway",
-  "Outside",
-  "School"
- ],
  "emoGroup": {
   "hygiene": "Hygiene",
   "dressing": "Getting dressed",
@@ -485,7 +476,8 @@
   "inviteCode": "Invitation code",
   "joinBtn": "Join",
   "defaultName": "My family",
-  "joined": "You've joined the family."
+  "joined": "You've joined the family.",
+  "yourName": "Your first name"
  },
  "relations": [
   "Dad",
@@ -546,7 +538,14 @@
   "routines": "Routines",
   "rewards": "Rewards",
   "family": "Family",
-  "history": "History"
+  "history": "History",
+  "short": {
+   "today": "Today",
+   "routines": "Routines",
+   "rewards": "Rewards",
+   "family": "Family",
+   "history": "History"
+  }
  },
  "parent": {
   "startTitle": "Shall we start?",
@@ -561,7 +560,6 @@
   "add": "Add a child",
   "firstName": "First name",
   "avatar": "Avatar",
-  "avatarChosen": "Avatar chosen",
   "potColor": "Colour of their pot",
   "color": "Colour {c}",
   "privacy": "Only the first name is stored. No surname or date of birth.",
@@ -640,8 +638,8 @@
   "exchangeN": "Exchange {n} stars",
   "balanceFor": "stars to spend for {name}",
   "pending": "+{n} awaiting approval",
-  "rhythm": "Pace: about {n} ⭐ a day",
-  "drift": "{name}'s pace has changed since the prices were calculated ({old} ⭐ a day, compared with {now} today).",
+  "rhythm": "Pace: about {n} {star} a day",
+  "drift": "{name}'s pace has changed since the prices were calculated ({old} {star} a day, compared with {now} today).",
   "reprice": "Recalculate their prices",
   "chooseTpl": "Choose from the catalogue",
   "create": "Create a reward",
@@ -661,7 +659,7 @@
   "place": "Place (optional)",
   "samePrice": "Same price for all children.",
   "computed": "Calculated price: {list}.",
-  "priceOf": "{name}: {n} ⭐",
+  "priceOf": "{name}: {n} {star}",
   "repriced": "{name}'s prices recalculated.",
   "needName": "Give the reward a name.",
   "badPrice": "The price must be between 1 and 5000 stars.",
@@ -672,8 +670,8 @@
   "delText": "The exchange history is kept.",
   "deleted": "Reward deleted.",
   "tplTitle": "Reward catalogue",
-  "tplHelp": "Offered to all children. The price is based on each child's pace (for {name}: about {n} ⭐ a day).",
-  "tplPrice": "({n} ⭐ for {name})",
+  "tplHelp": "Offered to all children. The price is based on each child's pace (for {name}: about {n} {star} a day).",
+  "tplPrice": "({n} {star} for {name})",
   "eventHelp": "A show, a workshop, a street party: create it from the template and adapt it.",
   "createEvent": "Create an event",
   "eventDefault": "Show",
@@ -696,7 +694,7 @@
   "tplHelpNoRhythm": "{name} has no mandatory routine yet: their prices are the lowest of the other children's prices, then will be worked out from their routines.",
   "rhythmNone": "No pace: no mandatory routine",
   "noRhythmShort": "No calculated price: first add a mandatory routine, or tick “Fixed price”.",
-  "capped": "Price capped at {n} ⭐."
+  "capped": "Price capped at {n} {star}."
  },
  "role": {
   "parent": "Parent",
@@ -774,7 +772,7 @@
   "needTime": "Choose at least one time.",
   "enabled": "Reminders turned on.",
   "disabled": "Reminders turned off.",
-  "fallback": "Today's routines 🌱",
+  "fallback": "Today's routines",
   "timeTooLate": "Choose a time no later than 23:45."
  },
  "print": {
@@ -875,7 +873,7 @@
   "catalog": "Preset penalties",
   "child": "Child",
   "nothingToBreak": "{name} has no stars to spend: nothing to break.",
-  "breakHelp": "For an immediate slip by {name} (balance: {n} ⭐). 3 stars at most, never below zero. The plant and badges are not affected.",
+  "breakHelp": "For an immediate slip by {name} (balance: {n} {star}). 3 stars at most, never below zero. The plant and badges are not affected.",
   "noPreset": "No preset penalties. Create them so that parents stay consistent with each other.",
   "otherReason": "Other reason",
   "reason": "Reason",
@@ -923,15 +921,15 @@
   "paused": "On a break: enjoy!",
   "dayOfOpens": "Day {d} of {len}. Your flower opens {date}.",
   "potWaits": "Your pot is waiting for you",
-  "pendingStars": "{n} ⭐ awaiting approval",
-  "allDone": "All done today! 🎉",
+  "pendingStars": "{n} {star} awaiting approval",
+  "allDone": "All done today! {party}",
   "doneOf": "{n} of {total} routines done",
   "noRoutine": "No routines today. Enjoy!",
   "bonus": "Bonus challenges",
   "toSpend": "stars to spend",
   "pendingShort": "+{n} waiting",
   "choose": "I choose this",
-  "stillNeed": "{n} ⭐ to go",
+  "stillNeed": "{n} {star} to go",
   "askRewards": "Ask your parents to add some rewards.",
   "history": "My story",
   "broken": "Broken star: {title}",
@@ -954,11 +952,11 @@
    "other": "badges out of {total}"
   },
   "nOf": "{n} of {total}",
-  "gain": "+{n} ⭐ approved by your parents!",
+  "gain": "+{n} {star} approved by your parents!",
   "newBadge": "New badge: {names}",
   "disconnected": "This phone has been disconnected by a parent.",
-  "alreadyValidated": "Your parents have already approved this routine ✓",
-  "allDoneToast": "All done! Your parents will approve your stars 🎉",
+  "alreadyValidated": "Your parents have already approved this routine",
+  "allDoneToast": "All done! Your parents will approve your stars {party}",
   "bravoToast": "Well done! Your parents will approve your star.",
   "exchangeConfirm": "You're exchanging {n} stars. Are you sure?",
   "yesChoose": "Yes, I choose this!",
@@ -982,8 +980,6 @@
  },
  "form": {
   "icon": "Icon",
-  "iconChosen": "Icon chosen",
-  "iconHint": "Choose below or type an emoji",
   "name": "Name",
   "moment": "Time of day",
   "days": "Days",
@@ -1026,7 +1022,7 @@
   "done": "I've finished!",
   "over": "Time's up!",
   "doneAnyway": "Done anyway",
-  "success": "Challenge won! ⚡"
+  "success": "Challenge won! {timer}"
  },
  "meta": {
   "title": "SoisFier",
@@ -1047,32 +1043,26 @@
   "later": "Later",
   "free": "Your child's motivation loop (routines, stars, flower, rewards) stays free.",
   "children": {
-   "emoji": "👨‍👩‍👧‍👦",
    "title": "Follow all your children",
    "text": "The free version follows one child. With Premium, add all your children, each with their own routines, flower and rewards."
   },
   "adults": {
-   "emoji": "👪",
    "title": "The whole family can approve",
    "text": "The free version brings two parents together. With Premium, invite as many adults as you like."
   },
   "helpers": {
-   "emoji": "👵",
    "title": "Grandpa, Grandma, the nanny can approve too",
    "text": "Helpers tick and approve routines and exchange rewards, without touching the settings. They are part of Premium."
   },
   "malus": {
-   "emoji": "💔",
    "title": "Penalties are part of Premium",
    "text": "Break a star when a rule isn't respected, with ready-made reasons shared by the whole family."
   },
   "oneoff": {
-   "emoji": "🎯",
    "title": "Pack the suitcase, the big clean-up…",
    "text": "One-off routines are added for one day or until a date, and can be reused with templates. They are part of Premium."
   },
   "garden": {
-   "emoji": "🏞️",
    "title": {
     "one": "{year} garden: {n} flower to discover",
     "other": "{year} garden: {n} flowers to discover"
@@ -1080,7 +1070,6 @@
    "text": "Every flower joins the school-year garden. With Premium, see this year's garden and those of past years. Nothing is lost: everything that has grown appears as soon as you switch to Premium."
   },
   "badges": {
-   "emoji": "🏅",
    "title": {
     "one": "{n} more badge with Premium",
     "other": "{n} more badges with Premium"
@@ -1104,17 +1093,14 @@
    "year": "A new school year is starting. With Premium, see last year's garden again."
   },
   "holidays": {
-   "emoji": "🏖️",
    "title": "Holiday mode is part of Premium",
    "text": "During the holidays, pause routines, change their status, days or stars, and add holiday routines, without stopping the flower."
   },
   "report": {
-   "emoji": "📷",
    "title": "Transfer the whole week at once",
    "text": "Instead of ticking day by day, take a photo of the paper sheet (or tap its circles) and transfer the whole week in one go. This is part of Premium; printing the sheet stays free."
   },
   "reminder": {
-   "emoji": "⏰",
    "title": "A reminder at the time of the routine",
    "text": "A reminder at the time of a routine is part of Premium."
   }
@@ -1236,7 +1222,8 @@
   "holiday_past": "These holidays have already ended.",
   "pause_overlap": "This break overlaps another break for this child.",
   "pause_closed": "This break falls in a fortnight that has already ended (the flower has bloomed).",
-  "price_cap": "The price cannot be more than 5000 stars."
+  "price_cap": "The price cannot be more than 5000 stars.",
+  "routine_not_yet": "This routine did not exist yet on that day."
  },
  "hist": {
   "validated": {
@@ -1256,7 +1243,8 @@
   "cancel": "Cancel: {name}",
   "childHere": "Child mode here for {name}",
   "connectDevice": "Connect {name}'s device",
-  "disconnectDevice": "Disconnect {name}"
+  "disconnectDevice": "Disconnect {name}",
+  "disconnectDeviceSeen": "Disconnect {name}, last used: {date}"
  },
  "intro": {
   "step": "Screen {i} of {n}",
@@ -1300,9 +1288,9 @@
    "Frog",
    "Turtle",
    "Apple",
-   "Banana",
+   "Pineapple",
    "Grapes",
-   "Strawberry",
+   "Cherries",
    "Fish"
   ],
   "chooseTitle": "{name}'s code",
@@ -1340,5 +1328,191 @@
  "kidrow": {
   "label": "Choose the child shown",
   "all": "All"
+ },
+ "place": {
+  "bedroom": "Bedroom",
+  "bathroom": "Bathroom",
+  "kitchen": "Kitchen",
+  "living": "Living room",
+  "hallway": "Hallway",
+  "outside": "Outside",
+  "school": "School"
+ },
+ "ic": {
+  "star": {
+   "one": "star",
+   "other": "stars"
+  }
+ },
+ "icon": {
+  "generic": "Drawing",
+  "name": {
+   "1faa5": "Toothbrush",
+   "1f9fc": "Soap",
+   "1f6c1": "Bathtub",
+   "1f6bf": "Shower",
+   "1f9f4": "Lotion bottle",
+   "1f487": "Comb",
+   "1f6bd": "Toilet",
+   "1f9fb": "Toilet paper",
+   "1f927": "Tissues",
+   "2702": "Scissors",
+   "1f485": "Nail polish",
+   "1f9b7": "Tooth",
+   "1f455": "T-shirt",
+   "1f456": "Trousers",
+   "1f9e6": "Socks",
+   "1f45f": "Sneakers",
+   "1f9e5": "Coat",
+   "1f9e2": "Cap",
+   "1f9e4": "Mittens",
+   "1fa73": "Shorts",
+   "1f457": "Dress",
+   "1fa74": "Flip-flops",
+   "1f97e": "Hiking boot",
+   "1f3bd": "Sports vest",
+   "1f963": "Bowl and spoon",
+   "1f37d": "Plate and cutlery",
+   "1f95b": "Glass of milk",
+   "1f4a7": "Glass of water",
+   "1f34e": "Apple",
+   "1f34c": "Banana",
+   "1f955": "Carrot",
+   "1f966": "Vegetables",
+   "1f96a": "Sandwich",
+   "1f373": "Fried egg",
+   "1f944": "Spoon",
+   "1f9c3": "Fruit juice",
+   "1f6cf": "Bed",
+   "1f9f8": "Teddy bear",
+   "1f9fa": "Laundry basket",
+   "1f9f9": "Broom",
+   "1f9fd": "Sponge",
+   "1f5d1": "Bin",
+   "1f4e6": "Box",
+   "1faa3": "Vacuum cleaner",
+   "1f45e": "Shoes",
+   "1fa91": "Chair",
+   "1f6aa": "Door",
+   "1f392": "School bag",
+   "270f": "Pencil",
+   "1f4da": "Books",
+   "1f4d6": "Open book",
+   "1f58d": "Crayons",
+   "1f4dd": "Homework",
+   "1f9ee": "Abacus",
+   "1f524": "Letters",
+   "ar.1f524": "Letters",
+   "1f522": "Numbers",
+   "1f4cf": "Ruler",
+   "1f3b9": "Piano",
+   "1f3bb": "Violin",
+   "1fab4": "Potted plant",
+   "1f331": "Sprout",
+   "1f41f": "Fish",
+   "1f436": "Dog",
+   "1f431": "Cat",
+   "1f439": "Hamster",
+   "1f430": "Rabbit",
+   "1f426": "Bird",
+   "1f511": "Key",
+   "1f4ec": "Mailbox",
+   "1f9d1-200d-1f373": "Cooking",
+   "1f6d2": "Shopping",
+   "26bd": "Football",
+   "1f6b2": "Bike",
+   "1f3c3": "Running",
+   "1f938": "Gymnastics",
+   "1f9d8": "Meditation",
+   "1f3ca": "Swimming",
+   "1f3a8": "Painting",
+   "1f9e9": "Puzzle",
+   "1f3b5": "Music",
+   "1f941": "Drum",
+   "1f3c0": "Basketball",
+   "1f6f4": "Scooter",
+   "1f319": "Moon",
+   "1f634": "Sleeping",
+   "1f6cc": "In bed",
+   "23f0": "Alarm clock",
+   "1f989": "Owl",
+   "2b50": "Star",
+   "1f4a4": "Sleep",
+   "1f56f": "Herbal tea",
+   "1f31c": "Crescent moon",
+   "1f6cb": "Sofa",
+   "1f60a": "Smile",
+   "1f917": "Hug",
+   "1f49b": "Yellow heart",
+   "1f64b": "Raising a hand",
+   "1f91d": "Handshake",
+   "1f44b": "Waving",
+   "1f4ac": "Speech bubbles",
+   "1f64c": "Cheering",
+   "1faf6": "Heart hands",
+   "1f442": "Ear",
+   "1f381": "Gift",
+   "1f308": "Rainbow",
+   "1f366": "Ice lolly",
+   "1f36b": "Chocolate",
+   "1f36d": "Lollipop",
+   "1f36c": "Sweets",
+   "1f9c1": "Cupcake",
+   "1f370": "Cake",
+   "1f36a": "Cookie",
+   "1f369": "Doughnut",
+   "1f37f": "Popcorn",
+   "1f95e": "Pancakes",
+   "1f355": "Pizza",
+   "1f354": "Burger",
+   "1f3b2": "Board game",
+   "1f3ac": "Film",
+   "1f4fa": "Television",
+   "1f3ae": "Video game",
+   "1f3a4": "Microphone",
+   "1f3d5": "Camping",
+   "1f333": "Tree",
+   "w.1f9fa": "Picnic",
+   "1f6dd": "Slide",
+   "1f3de": "Hiking",
+   "1f3d6": "Beach",
+   "1fa81": "Kite",
+   "1f986": "Duck",
+   "1f33b": "Sunflower",
+   "1f3a2": "Roller coaster",
+   "1f3a1": "Ferris wheel",
+   "1f3a0": "Carousel",
+   "1f410": "Farm",
+   "1f420": "Aquarium",
+   "1f981": "Lion",
+   "1f992": "Giraffe",
+   "1f3db": "Museum",
+   "1f3aa": "Circus",
+   "1f39f": "Ticket",
+   "1f451": "Crown",
+   "1f389": "Party",
+   "1f388": "Balloon",
+   "1f682": "Train",
+   "2708": "Plane",
+   "1f697": "Car",
+   "1f3f0": "Castle",
+   "1f382": "Birthday cake",
+   "1f31f": "Shining star",
+   "1f3a7": "Headphones",
+   "1f4f1": "Phone",
+   "1f964": "Drink",
+   "1f3c6": "Trophy",
+   "1f48c": "Love letter",
+   "1f9d2": "Child",
+   "1f467": "Girl",
+   "1f466": "Boy",
+   "1f476": "Baby",
+   "1f43b": "Bear",
+   "1f98a": "Fox",
+   "1f43c": "Panda",
+   "1f984": "Unicorn",
+   "1f42f": "Tiger",
+   "1f438": "Frog"
+  }
  }
 }

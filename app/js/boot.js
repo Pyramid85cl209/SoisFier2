@@ -51,7 +51,7 @@ function swSetup() {
 function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f)); } }
 async function boot() {
   swSetup();
-  await loadI18n();
+  await Promise.all([loadI18n(), loadIcons()]);   // textes et dessins avant le premier écran (EP-15)
   pinMigrate(); flushUnpair();   // ancien code parent converti en empreinte ; retraits d'appareil restés en attente
   if (!sb) { S.screen = "error"; S.err = CFG_OK ? t("error.noService") : t("error.noConfig"); return render(); }
   if (store.get("childToken")) {

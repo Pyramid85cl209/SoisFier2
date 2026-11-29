@@ -244,7 +244,7 @@ async function loadChild(cid) {
     if (gain || shown.length) setTimeout(() => {
       celebrate(true);
       const names = shown.map(b => b.e + " " + b.n).join(t("sep"));
-      toast(gain ? t("kid.gain", { n: gain.diff }) : t("kid.newBadge", { names }));
+      toast(gain ? tp("kid.gain", { n: gain.diff }) : t("kid.newBadge", { names }));
       if (gain && shown.length) setTimeout(() => toast(t("kid.newBadge", { names })), 3000);
     }, 400);
   } catch (e) {
@@ -310,7 +310,7 @@ function childToggle(rid, makeDone, source = "child") {
   const i = cs.completions.findIndex(c => c.routine_id === rid && c.day === day);
   if (makeDone && i < 0) { cs.completions.push({ routine_id: rid, day, stars: r.stars, source, validated: false }); st.pending_stars = (st.pending_stars || 0) + r.stars; st.pending_count = (st.pending_count || 0) + 1; }
   else if (!makeDone && i >= 0) {
-    if (cs.completions[i].validated) return toast(t("kid.alreadyValidated"));
+    if (cs.completions[i].validated) return toast(tp("kid.alreadyValidated"));
     st.pending_stars -= cs.completions[i].stars; st.pending_count--; cs.completions.splice(i, 1);
   }
   else return;
@@ -322,7 +322,7 @@ function childToggle(rid, makeDone, source = "child") {
     const main = ringOf(dueOn(routines, cs.child.id, day, cs.completions).filter(x => !x.is_bonus), day, cs.completions);
     const all = main.length && main.every(x => cs.completions.some(c => c.routine_id === x.id && c.day === day));
     celebrate(all);
-    toast(all ? t("kid.allDoneToast") : t("kid.bravoToast"));
+    toast(all ? tp("kid.allDoneToast") : t("kid.bravoToast"));
   } else render();
   flushQueue();
 }

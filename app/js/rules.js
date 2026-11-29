@@ -147,9 +147,9 @@ const badgeStats = v => {
 };
 // Badge gagné = enregistré par le serveur (EP-09, ADR-44) ; badgeStats ne sert plus qu'aux barres de progression
 const hasBadge = (v, b) => v.stored.has(b.k);
-function brokenStar(s = 20) {
-  return `<svg class="bstar" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#B9A89B"/><path d="M12.6 2.5 L10.8 7.6 L13.4 10.6 L10.6 13.8 L12 17" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-}
+// Dessin d'un badge (R00-11 CA5) : « badge.<clé> » si le badge a son dessin propre (46), sinon l'identifiant de l'emoji de la liste ; r10000 : planète (1fa90)
+const BADGE_ALIAS = { r10000: "1fa90" };
+const badgeIcon = b => [`badge.${b.k}`, BADGE_ALIAS[b.k], cpId(b.e)].find(k => k && ICONS.has(k)) || "mk.star";
 
 /* ================= Modèles ================= */
 // Modèles (R04-06, ADR-56) : 33 modèles rangés par catégorie (DEC-11) ; la catégorie `c` sert à ranger la liste et n'est jamais enregistrée sur la routine (DEC-08) ;

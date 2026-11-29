@@ -47,7 +47,8 @@ const guardReset = k => store.del(k);
 /* ================= Code de l'enfant (EP-01, R03-11, ADR-53) =================
    Suite de 3 images touchées parmi 9. Empreinte PBKDF2 calculée sur le téléphone du Parent (salée, 100 000 itérations), vérifiée sur l'appareil, aussi sans réseau.
    Secret faible assumé (729 suites, DEC-17) : protège un enfant de ses frères et sœurs. 5 suites fausses de suite : 1 minute d'attente pour cet enfant (compteur gardé sur l'appareil). */
-const KID_IMGS = ["🐶", "🐱", "🐸", "🐢", "🍎", "🍌", "🍇", "🍓", "🐟"], KID_LEN = 3, KID_WAIT = 60;
+const KID_IMGS = ["1f436", "1f431", "1f438", "1f422", "code.1f34e", "1f34d", "1f347", "1f352", "1f41f"],   // clés de dessins (ordre = positions du code, ADR-53 ; 6e : ananas, 8e : cerises, 5e : pomme jaune)
+   KID_LEN = 3, KID_WAIT = 60;
 async function kidDerive(seq, salt) { return pinDerive(seq.join(""), salt); }
 async function kidVerifier(seq) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -88,11 +89,23 @@ const lget = (o, k) => k.split(".").reduce((a, p) => (a == null ? a : a[p]), o);
 const REGION = { en: "en-GB" };   // variante régionale pour les dates et nombres (anglais britannique)
 const loc = () => (I18N.lang === "qps" ? "fr" : REGION[I18N.lang] || I18N.lang) + "-u-ca-gregory-nu-latn";   // calendrier grégorien et chiffres 0123 imposés
 const fmtNum = n => Number(n).toLocaleString(loc());
-function t(k, p = {}) {
+// Jetons d'icônes dans les textes (EP-15, ADR-59) : {star} (étoile, nom lu « étoile(s) »), {party}, {timer}, {check} (décoratifs).
+// t() les remplace par le dessin et un nom masqué (HTML) ; tp() par le mot traduit ou rien (nom accessible, notification, toast : texte seul).
+const TOKEN_IC = { star: "mk.star", party: "st.party", timer: "st.timer", check: "ui.check" };
+function tx(k, p, plain) {
   let v = lget(I18N.d, k); if (v == null) v = lget(I18N.en, k); if (v == null) return k;
   if (v && typeof v === "object" && !Array.isArray(v) && "other" in v) v = v[new Intl.PluralRules(loc()).select(+p.n || 0)] ?? v.other;
-  return typeof v === "string" ? v.replace(/\{(\w+)\}/g, (m, x) => p[x] == null ? m : typeof p[x] === "number" ? fmtNum(p[x]) : p[x]) : v;
+  if (typeof v !== "string") return v;
+  v = v.replace(/\{(\w+)\}/g, (m, x) => {
+    if (TOKEN_IC[x] && p[x] == null) {
+      const w = x === "star" ? tx("ic.star", { n: +p.n || 0 }, true) : "";
+      return plain ? w : ic(TOKEN_IC[x]) + (w ? `<span class="vh">${w}</span>` : "");
+    }
+    return p[x] == null ? m : typeof p[x] === "number" ? fmtNum(p[x]) : p[x];
+  });
+  return plain ? v.replace(/\s{2,}/g, " ").trim() : v;
 }
+const t = (k, p = {}) => tx(k, p, false), tp = (k, p = {}) => tx(k, p, true);
 const PSEUDO = { a: "å", e: "é", i: "î", o: "ô", u: "û", c: "ç", n: "ñ", y: "ý", A: "Å", E: "É", I: "Î", O: "Ô", U: "Û", C: "Ç", N: "Ñ" };
 function pseudo(o) {
   if (typeof o === "string") return "[" + o.replace(/\{\w+\}|<[^>]*>|./gs, m => m.length > 1 ? m : (PSEUDO[m] || m)) + "]";
@@ -129,7 +142,15 @@ const famName = f => (f && f.name && f.name !== DEFAULT_FAMILY ? f.name : t("onb
 
 /* ================= Dates, semaine et fuseau de la famille ================= */
 const WEEK = { start: 1, weekend: [6, 7], tz: "Europe/Paris" };   // remplacé par les réglages de la famille au chargement
-function setWeek(f) { if (!f) return; WEEK.start = f.week_start || 1; WEEK.weekend = f.weekend_days || []; WEEK.tz = f.timezone || "Europe/Paris"; }
+// DT05-08 : « aujourd'hui » est la date de la famille ; S.day était calculé au démarrage au fuseau de Paris, avant que celui de la famille soit connu :
+// si le jour affiché était l'ancien « aujourd'hui », on le recalcule au nouveau fuseau (le soir, Tokyo est déjà le lendemain)
+function setWeek(f) {
+  if (!f) return;
+  const before = todayISO();
+  WEEK.start = f.week_start || 1; WEEK.weekend = f.weekend_days || []; WEEK.tz = f.timezone || "Europe/Paris";
+  const now = todayISO();
+  if (typeof S !== "undefined" && now !== before) { if (S.day === before) S.day = now; if (S.lastToday === before) S.lastToday = now; }
+}
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 // Jour (AAAA-MM-JJ) d'un instant, dans le fuseau de la famille
 // Formateurs de dates gardés en mémoire (en créer un par appel est lent sur une longue liste)
@@ -165,21 +186,49 @@ function weekSummary(w) {
   return t("week.summary", { first: lower(dayName(w.start)), weekend: we, tz: tzLabel(w.tz) });
 }
 
-const MOMENTS_K = [["matin", "🌅"], ["midi", "🌞"], ["journee", "🌤️"], ["soir", "🌙"]];
-// [clé, libellé de groupe, libellé court, emoji]
+/* ================= Icônes dessinées (EP-15, R00-11, R00-13, ADR-59) =================
+   Un seul fichier de symboles (img/icons-1.svg) inséré une fois dans la page ; la valeur enregistrée (colonne `emoji`) sert de clé et n'est jamais réécrite. */
+const ICONS = new Set();
+const ICONS_FILE = "img/icons-1.svg";
+const cpId = e => [...String(e || "")].map(c => c.codePointAt(0).toString(16)).filter(h => h !== "fe0f").join("-");
+const ICON_DEFAULT = { routine: "2b50", reward: "1f381", child: "1f9d2", penalty: "1f494" };
+// Clé de dessin d'une valeur enregistrée : type obligatoire (il porte le repli) ; récompenses : « w.<id> » d'abord (pique-nique, DEC-37) ; valeur inconnue : dessin par défaut du type
+function iconId(type, v) {
+  const pc = cpId(v), tries = type === "reward" ? ["w." + pc, pc] : [pc];
+  return tries.find(k => ICONS.has(k)) || ICON_DEFAULT[type];
+}
+// Dessin : avec `name`, nom accessible traduit (X-ACC-04) ; sans, ignoré des lecteurs d'écran. Arabe : « ar.<clé> » s'il existe (« أ ب ت », DEC-36).
+function ic(key, name, cls) {
+  const k = I18N.lang === "ar" && ICONS.has("ar." + key) ? "ar." + key : key;
+  if (!ICONS.has(k)) return "";
+  return `<svg class="ic${cls ? " " + cls : ""}" ${name ? `role="img" aria-label="${esc(name)}"` : 'aria-hidden="true"'} focusable="false"><use href="#${k}"/></svg>`;
+}
+// Nom traduit d'un dessin de grille (clé « icon.name.<clé> ») ; à défaut un nom générique
+const iconName = id => { const k = "icon.name." + id; return lget(I18N.d, k) ?? lget(I18N.en, k) ?? t("icon.generic"); };
+// Nombre d'étoiles avec son dessin et le mot masqué « étoile(s) » (X-ACC-04) : « 3 [étoile] » ; starL : dessin avant le nombre
+const starN = n => `${typeof n === "number" ? fmtNum(n) : n} ${ic("mk.star")}<span class="vh">${tp("ic.star", { n: parseFloat(String(n).replace(/\s/g, "")) || 0 })}</span>`;
+const starL = n => `${ic("mk.star")} ${typeof n === "number" ? fmtNum(n) : n}<span class="vh"> ${tp("ic.star", { n: parseFloat(String(n).replace(/\s/g, "")) || 0 })}</span>`;
+const icFor = (type, v, name, cls) => ic(iconId(type, v), name, cls);
+async function loadIcons() {
+  try {
+    const r = await fetch(ICONS_FILE); if (!r.ok) throw new Error("icons");
+    const txt = await r.text(), box = document.createElement("div");
+    box.id = "icons"; box.innerHTML = txt; document.body.prepend(box);
+    for (const m of txt.matchAll(/<symbol id="([^"]+)"/g)) ICONS.add(m[1]);
+  } catch (e) { try { console.warn("Graine de Calme : dessins indisponibles", e); } catch {} }
+}
+const MOMENTS_K = [["matin", "mo.matin"], ["midi", "mo.midi"], ["journee", "mo.journee"], ["soir", "mo.soir"]];
+// [clé, libellé de groupe, libellé court, clé du dessin]
 const MOMENTS = () => MOMENTS_K.map(([k, e]) => [k, t(`moment.${k}.group`), t(`moment.${k}.short`), e]);
 const momentLabel = k => t(`moment.${(MOMENTS_K.find(m => m[0] === k) || MOMENTS_K[0])[0]}.short`);
-const PLACES = () => t("places");
+// Lieux d'une routine (R13-04, DT04-15, ADR-62) : la colonne `place` garde la clé, le nom vient du dictionnaire ; une valeur inconnue (texte ancien, écrit avant la migration) est montrée telle quelle
+const PLACE_KEYS = ["bedroom", "bathroom", "kitchen", "living", "hallway", "outside", "school"];
+const placeLabel = v => PLACE_KEYS.includes(v) ? t("place." + v) : v;
 const COLORS = ["#2E8B57", "#E8484F", "#3D7BD9", "#F29E1F", "#8E5BD0", "#1FA5A0"];
-// Nom traduit d'une couleur de pot (DT00-24) ; une couleur hors liste garde son code
-// Couleur de fond sous du texte blanc : assombrie jusqu'à 4,5:1 au moins (X-ACC-05) ; les couleurs déjà enregistrées gardent leur valeur
-const chipColor = hex => {
-  const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
-  const m = /^#([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return hex;
-  let rgb = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
-  for (let k = 0; k < 40; k++) { const L = .2126 * lin(rgb[0]) + .7152 * lin(rgb[1]) + .0722 * lin(rgb[2]); if (1.05 / (L + .05) >= 4.5) break; rgb = rgb.map(v => Math.round(v * .94)); }
-  return "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
-};
+// Couleur d'enfant enregistrée = clé (DEC-25, F03-02 CA4) : les 6 codes de COLORS donnent --kid-1 à --kid-6 ; toute autre valeur (ex. #2E9E5B) donne --kid-1 ; la base n'est pas modifiée
+const kidN = col => { const i = COLORS.indexOf(col); return i >= 0 ? i + 1 : 1; };
+const kidVar = col => `var(--kid-${kidN(col)})`;
+// Nom traduit d'une couleur de pot (DT00-24)
 const colorName = col => { const i = COLORS.indexOf(col), n = t("child.colorNames"); return i >= 0 && Array.isArray(n) && n[i] ? n[i] : col; };
 const EMO_R = [
   ["hygiene", ["🪥", "🧼", "🛁", "🚿", "🧴", "💇", "🚽", "🧻", "🤧", "✂️", "💅", "🦷"]],
@@ -200,8 +249,10 @@ const EMO_W = [
   ["big", ["🎁", "🧸", "🚲", "👑", "🎉", "🎈", "🚂", "✈️", "🚗", "🏰", "🎂", "🌟"]],
   ["perks", ["⏰", "🌙", "🍽️", "🎧", "🎵", "📱", "🛋️", "👕", "🥤", "⭐", "🏆", "💌"]]
 ];
-function emoPicker(target, groups) {
-  return `<div class="emo-box">${groups.map(([lbl, list]) => `<div class="emo-grp"><small>${t("emoGroup." + lbl)}</small><div class="emo-row">${[...new Set(list)].map(e => `<button type="button" class="emo" data-act="pickEmoji" data-target="${target}" data-e="${e}" aria-label="${e}">${e}</button>`).join("")}</div></div>`).join("")}</div>`;
+// Grille de dessins (R00-11 CA4) : rond de 56 px, anneau et coche sur le choisi ; la valeur écrite reste l'emoji enregistré (clé, ADR-59). Valeur inconnue : aucun dessin coché.
+function emoPicker(target, groups, type = "routine", cur = "") {
+  const curId = cur ? cpId(cur) : "";
+  return `<div class="emo-box">${groups.map(([lbl, list]) => `<div class="emo-grp">${lbl ? `<small>${t("emoGroup." + lbl)}</small>` : ""}<div class="emo-row" role="group" aria-label="${lbl ? t("emoGroup." + lbl) : t("child.avatar")}">${[...new Set(list)].map(e => { const id = iconId(type, e), on = curId && cpId(e) === curId; return `<button type="button" class="emo ${on ? "on" : ""}" data-act="pickEmoji" data-target="${target}" data-e="${e}" aria-pressed="${!!on}" aria-label="${esc(iconName(id))}">${ic(id)}<span class="emo-ck" aria-hidden="true">${ic("ui.check")}</span></button>`; }).join("")}</div></div>`).join("")}</div>`;
 }
 const EMO_K = ["🧒", "👧", "👦", "👶", "🐻", "🦊", "🐰", "🦁", "🐼", "🦄", "🐸", "🐯", "🐱", "🐶"];
 function fmtDay(s) { const td = todayISO(); if (s === td) return t("day.today"); if (s === addDays(td, -1)) return t("day.yesterday"); return t("day.nameNum", { day: dayName(dowOf(s)), num: parseISO(s).getDate() }); }

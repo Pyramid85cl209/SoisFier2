@@ -12,10 +12,10 @@ function vacSection() {
   const hols = (S.holidays || []).filter(p => p.end_day >= td), pzs = (S.pauses || []).filter(p => p.end_day >= td);
   const rows = [...hols.map(p => ({ k: "h", p })), ...pzs.map(p => ({ k: "p", p }))]
     .sort((a, b) => a.p.start_day < b.p.start_day ? -1 : a.p.start_day > b.p.start_day ? 1 : a.k < b.k ? -1 : 1);
-  const row = ({ k, p }) => { const c = kid(p.child_id), who = esc(c.emoji + " " + c.name);
-    if (k === "h") return `<li><button class="pen hrow" data-act="holReview" data-id="${p.id}" aria-label="${t("hol.review")} ${esc(p.name)}"><span><b>🏖️ ${esc(p.name)}</b><small>${who}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</small></span><span class="link">${t("hol.review")}</span></button></li>`;
+  const row = ({ k, p }) => { const c = kid(p.child_id), who = icFor("child", c.emoji) + " " + esc(c.name);
+    if (k === "h") return `<li><button class="pen hrow" data-act="holReview" data-id="${p.id}" aria-label="${t("hol.review")} ${esc(p.name)}"><span><b>${ic("st.holiday")} ${esc(p.name)}</b><small>${who}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</small></span><span class="link">${t("hol.review")}</span></button></li>`;
     const wins = hols.some(h => h.child_id === p.child_id && h.active !== false && h.start_day <= p.end_day && p.start_day <= h.end_day);
-    return `<li><button class="pen hrow" data-act="editPause" data-id="${p.id}" aria-label="${t("pause.edit")}"><span><b>⏸️ ${esc(pauseReason(p))}</b><small>${who}${t("sep")}${holLabel(p)}${t("sep")}${t("pause.state." + holState(p))}${wins ? `<br><span class="pz">${t("vac.pauseWins")}</span>` : ""}</small></span><span class="link">${t("btn.edit")}</span></button></li>`; };
+    return `<li><button class="pen hrow" data-act="editPause" data-id="${p.id}" aria-label="${t("pause.edit")}"><span><b>${ic("st.pause")} ${esc(pauseReason(p))}</b><small>${who}${t("sep")}${holLabel(p)}${t("sep")}${t("pause.state." + holState(p))}${wins ? `<br><span class="pz">${t("vac.pauseWins")}</span>` : ""}</small></span><span class="link">${t("btn.edit")}</span></button></li>`; };
   return `<p class="muted">${t("vac.help")}</p>
     ${rows.length ? `<ul class="tpl">${rows.map(row).join("")}</ul>` : ""}
     <div class="actions"><button class="btn" data-act="holNew">${t("hol.new")}${ptag()}</button><button class="btn ghost" data-act="newPause">${t("pause.new")}</button></div>`;
@@ -34,8 +34,8 @@ A.holNew = el => {
   const pick = el && el.dataset.child, keep = id => pick && dlg.open ? $(id)?.value : null;   // changement d'enfant : on garde la saisie
   const f = S.hform = { child: pick || curChild().id, name: keep("#h-name") ?? "", from: keep("#h-from") || todayISO(), to: keep("#h-to") || addDays(todayISO(), 13) };
   const prev = (S.holidays || []).filter(p => p.child_id === f.child).sort((a, b) => a.start_day < b.start_day ? 1 : -1);
-  openSheet(`<h2>🏖️ ${t("hol.new")}</h2><p class="muted">${t("hol.newHelp")}</p>
-    <div class="f"><span>${t("hol.child")}</span><div class="seg" role="radiogroup">${S.children.map(c => `<button type="button" role="radio" aria-checked="${c.id === f.child}" class="${c.id === f.child ? "on" : ""}" data-act="holNew" data-child="${c.id}">${esc(c.emoji)} ${esc(c.name)}</button>`).join("")}</div></div>
+  openSheet(`<h2>${ic("st.holiday")} ${t("hol.new")}</h2><p class="muted">${t("hol.newHelp")}</p>
+    <div class="f"><span>${t("hol.child")}</span><div class="seg" role="radiogroup">${S.children.map(c => `<button type="button" role="radio" aria-checked="${c.id === f.child}" class="${c.id === f.child ? "on" : ""}" data-act="holNew" data-child="${c.id}">${icFor("child", c.emoji)} ${esc(c.name)}</button>`).join("")}</div></div>
     <label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(f.name)}" placeholder="${t("hol.namePlaceholder")}"></label>
     <div class="f two"><label>${t("pause.from")}<input type="date" id="h-from" value="${f.from}"></label><label>${t("pause.to")}<input type="date" id="h-to" value="${f.to}"></label></div>
     ${prev.length ? `<label class="f">${t("hol.copyFrom")}<select id="h-copy"><option value="">${t("hol.copyNone")}</option>${prev.map(p => `<option value="${p.id}">${esc(p.name)} (${holLabel(p)})</option>`).join("")}</select></label>` : ""}
@@ -60,16 +60,16 @@ A.holReview = el => {
   const setting = r => { const o0 = p.ov[r.id]; if (!o0) return t("hol.same");
     const o = o0.status === (r.is_bonus ? "bonus" : "required") ? { ...o0, status: null } : o0;   // DT10-10 : un statut identique à l'habituel est « Comme d'habitude »
     if (!o.status && !o.days && !o.stars) return t("hol.same");
-    if (o.status === "off") return "⏸️ " + t("hol.off");
+    if (o.status === "off") return ic("st.pause") + " " + t("hol.off");
     const parts = [o.status ? t(o.status === "bonus" ? "routine.bonus" : "routine.mandatory") : null, o.days ? daysLabel(o.days) : null, o.stars ? t("hol.starsN", { n: o.stars }) : null].filter(Boolean);
-    return "✏️ " + parts.join(t("sep")); };
+    return ic("ui.write") + " " + parts.join(t("sep")); };
   const started = holState(p) !== "next";
-  openSheet(`<h2>🏖️ ${esc(p.name)}</h2><p class="muted">${esc(c.emoji + " " + c.name)}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</p>
+  openSheet(`<h2>${ic("st.holiday")} ${esc(p.name)}</h2><p class="muted">${icFor("child", c.emoji) + " " + esc(c.name)}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</p>
     <div class="actions" style="margin-top:0"><button class="btn sm ghost" data-act="holDates" data-id="${p.id}">${t("hol.editDates")}</button><button class="btn sm ghost danger" data-act="holStop" data-id="${p.id}">${started ? t("hol.stop") : t("btn.delete")}</button></div>
     <h3 class="grp">${t("hol.habitTitle")}</h3><p class="muted small">${t("hol.habitHelp")}</p>
-    ${habit.length ? `<ul class="tpl">${habit.map(r => `<li><button class="pen" data-act="holEdit" data-p="${p.id}" data-id="${r.id}"><span>${esc(r.emoji)} ${esc(r.title)}</span><span class="muted">${setting(r)}</span></button></li>`).join("")}</ul>` : `<p class="empty">${t("common.none")}</p>`}
-    <h3 class="grp">🏖️ ${t("hol.vacTitle")}</h3>
-    ${vac.length ? `<ul class="tpl">${vac.map(r => `<li><button class="pen" data-act="editRoutine" data-id="${r.id}"><span>${esc(r.emoji)} ${esc(r.title)}</span><span class="muted">${daysLabel(r.days)}${t("sep")}${fmtNum(r.stars)} ⭐${r.is_bonus ? t("sep") + t("routine.bonus") : ""}</span></button></li>`).join("")}</ul>` : `<p class="muted">${t("hol.vacNone")}</p>`}
+    ${habit.length ? `<ul class="tpl">${habit.map(r => `<li><button class="pen" data-act="holEdit" data-p="${p.id}" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${setting(r)}</span></button></li>`).join("")}</ul>` : `<p class="empty">${t("common.none")}</p>`}
+    <h3 class="grp">${ic("st.holiday")} ${t("hol.vacTitle")}</h3>
+    ${vac.length ? `<ul class="tpl">${vac.map(r => `<li><button class="pen" data-act="editRoutine" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${daysLabel(r.days)}${t("sep")}${starN(fmtNum(r.stars))}${r.is_bonus ? t("sep") + t("routine.bonus") : ""}</span></button></li>`).join("")}</ul>` : `<p class="muted">${t("hol.vacNone")}</p>`}
     <div class="actions"><button class="btn ghost sm" data-act="newRoutine">+ ${t("hol.newRoutine")}</button><button class="btn ghost sm" data-act="routineTemplates">${t("routine.chooseTpl")}</button>${sibs.length ? `<button class="btn ghost sm" data-act="holSib" data-id="${p.id}">${t("hol.fromSibling")}</button>` : ""}</div>
     <div class="sheet-actions"><button class="btn" data-act="holClose">${t("btn.done")}</button></div>`);
 };
@@ -80,7 +80,7 @@ A.holEdit = el => {
   S.form = { st: o.status || "", days: [...(o.days || r.days)], p: p.id, r: r.id };
   const cap = x => x.charAt(0).toLocaleUpperCase(loc()) + x.slice(1);
   const opts = [["", t("hol.same")], ["required", cap(t("routine.mandatory"))], ["bonus", cap(t("routine.bonus"))], ["off", t("hol.off")]];
-  openSheet(`<h2>${esc(r.emoji)} ${esc(r.title)}</h2><p class="muted">🏖️ ${esc(p.name)}${t("sep")}${t("hol.usually", { what: [daysLabel(r.days), t("hol.starsN", { n: r.stars }), r.is_bonus ? t("routine.bonus") : t("routine.mandatory")].join(t("sep")) })}</p>
+  openSheet(`<h2>${icFor("routine", r.emoji)} ${esc(r.title)}</h2><p class="muted">${ic("st.holiday")} ${esc(p.name)}${t("sep")}${t("hol.usually", { what: [daysLabel(r.days), t("hol.starsN", { n: r.stars }), r.is_bonus ? t("routine.bonus") : t("routine.mandatory")].join(t("sep")) })}</p>
     <div class="f"><span>${t("hol.status")}</span><div class="seg" role="radiogroup">${opts.map(([k, l]) => `<button type="button" role="radio" aria-checked="${S.form.st === k}" class="${S.form.st === k ? "on" : ""}" data-act="seg" data-group="st" data-v="${k}">${l}</button>`).join("")}</div></div>
     <div class="f"><span>${t("form.days")}</span><div class="days">${weekOrder().map(d => `<button type="button" class="day ${S.form.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${S.form.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
       <div class="presets"><button type="button" class="link" data-act="daysPreset" data-v="all">${t("days.all")}</button>${WEEK.weekend.length ? `<button type="button" class="link" data-act="daysPreset" data-v="week">${t("days.week")}</button><button type="button" class="link" data-act="daysPreset" data-v="we">${t("days.weekend")}</button>` : ""}</div></div>
@@ -112,7 +112,7 @@ async function holWrite(p, r, row) {
 // Nom et dates (début modifiable tant que la période n'a pas commencé)
 A.holDates = el => {
   const p = S.holidays.find(x => x.id === el.dataset.id), started = holState(p) !== "next";
-  openSheet(`<h2>🏖️ ${t("hol.editDates")}</h2><label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(p.name)}"></label>
+  openSheet(`<h2>${ic("st.holiday")} ${t("hol.editDates")}</h2><label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(p.name)}"></label>
     <div class="f two"><label>${t("pause.from")}<input type="date" id="h-from" value="${p.start_day}" ${started ? "disabled" : ""}></label><label>${t("pause.to")}<input type="date" id="h-to" value="${p.end_day}"></label></div>
     <div class="sheet-actions"><button class="btn ghost" data-act="holReview" data-id="${p.id}">${t("btn.back")}</button><button class="btn" data-act="holSaveDates" data-id="${p.id}">${t("btn.save")}</button></div>`);
 };
@@ -138,7 +138,7 @@ A.holSib = el => {
   const sibs = S.holidays.filter(x => x.child_id !== p.child_id && S.routines.some(r => r.holiday_period_id === x.id));
   openSheet(`<h2>${t("hol.fromSibling")}</h2><p class="muted">${t("hol.fromSiblingHelp")}</p>
     <ul class="tpl">${sibs.map(x => { const k = S.children.find(c => c.id === x.child_id) || { emoji: "", name: "" }; const n = S.routines.filter(r => r.holiday_period_id === x.id).length;
-      return `<li><button class="pen" data-act="holSibCopy" data-from="${x.id}" data-id="${p.id}"><span>${esc(k.emoji + " " + k.name)}${t("sep")}${esc(x.name)}</span><span class="muted">${t("hol.routinesN", { n })}</span></button></li>`; }).join("")}</ul>
+      return `<li><button class="pen" data-act="holSibCopy" data-from="${x.id}" data-id="${p.id}"><span>${icFor("child", k.emoji) + " " + esc(k.name)}${t("sep")}${esc(x.name)}</span><span class="muted">${t("hol.routinesN", { n })}</span></button></li>`; }).join("")}</ul>
     <div class="sheet-actions"><button class="btn ghost" data-act="holReview" data-id="${p.id}">${t("btn.back")}</button></div>`);
 };
 A.holSibCopy = async el => {

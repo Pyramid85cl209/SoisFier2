@@ -1,6 +1,6 @@
 const { chromium } = require("/opt/npm-tools/node_modules/playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
-const ROOT = "/home/claude/soisfier2/app";
+const ROOT = path.resolve(__dirname, "../../../app");
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/json" };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; const f = path.join(ROOT, p);
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": MIME[path.extname(f)] || "application/octet-stream" }); r.end(d); }); }).listen(8099);
@@ -217,13 +217,13 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
     vm.runInNewContext(swSrc, ctxv); let pr; L.push({ data: data, waitUntil: p => { pr = p; } }); await pr; return shown[0];
   };
   const dict = l => JSON.stringify(JSON.parse(fs.readFileSync(ROOT + "/i18n/" + l + ".json", "utf8")));
-  const C = "soisfier-v33-ep01b";
+  const C = /const CACHE = "([^"]+)"/.exec(swSrc)[1];   // DT00-47 : lu dans sw.js, jamais recopié
   const sw1 = await runSw({ "soisfier-lang": { "./sf-lang": "ar" }, [C]: { "./i18n/ar.json": dict("ar"), "./i18n/en.json": dict("en") } }, null);
   ok("10.15 notification sans texte, téléphone en arabe : texte de secours arabe", sw1[1] === JSON.parse(dict("ar")).push.fallback && /[؀-ۿ]/.test(sw1[1]), sw1.join(" | "));
   const sw2 = await runSw({ [C]: { "./i18n/en.json": dict("en") } }, null);
   ok("10.16 langue inconnue : anglais neutre", sw2[1] === JSON.parse(dict("en")).push.fallback, sw2.join(" | "));
   const sw3 = await runSw({}, null);
-  ok("10.17 rien en cache : anglais neutre en dur", sw3[1] === "Today's routines 🌱", sw3.join(" | "));
+  ok("10.17 rien en cache : anglais neutre en dur", sw3[1] === "Today's routines", sw3.join(" | "));
   const sw4 = await runSw({}, { json: () => ({ title: "T", body: "B" }) });
   ok("10.18 texte reçu du serveur : gardé tel quel", sw4[0] === "T" && sw4[1] === "B", sw4.join(" | "));
   ok("10.19 en.json préchargé avec fr.json ; version de cache", /"\.\/i18n\/fr\.json", "\.\/i18n\/en\.json"/.test(swSrc) && swSrc.includes(C));
@@ -232,8 +232,8 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   const CS11 = JSON.parse(JSON.stringify(CHILD_STATE)); CS11.today = iso(new Date());
   CS11.routines = [{ id: "rb", title: "Défi", emoji: "💪", moment: "journee", stars: 1, days: [1, 2, 3, 4, 5, 6, 7], is_bonus: true, kind: "regular", created_at: "2026-09-01T08:00:00Z", position: 1 }];
   ({ page, ctx, errs } = await open({ ls: JSON.stringify({ "sf:childToken": '"tok"', "sf:childCache": JSON.stringify(CS11), "sf:pinH": PINH }), cs: CS11 }));
-  const pal = await page.evaluate(() => { const c = getComputedStyle(document.documentElement); return [c.getPropertyValue("--leaf").trim(), c.getPropertyValue("--poppy").trim(), c.getPropertyValue("--muted").trim(), document.getElementById("app").hasAttribute("aria-live")]; });
-  ok("11.1 palette : leaf #237A49, poppy #C8323A, muted #6B5C52 ; #app sans aria-live", pal[0].toUpperCase() === "#237A49" && pal[1].toUpperCase() === "#C8323A" && pal[2].toUpperCase() === "#6B5C52" && pal[3] === false, pal.join(" "));
+  const pal = await page.evaluate(() => { const c = getComputedStyle(document.documentElement); return [c.getPropertyValue("--primary").trim(), c.getPropertyValue("--danger").trim(), c.getPropertyValue("--muted").trim(), document.getElementById("app").hasAttribute("aria-live")]; });
+  ok("11.1 palette C2 (EP-15) : primary #6B3BB8, danger #B8303B, muted #5F5470 ; #app sans aria-live", pal[0].toUpperCase() === "#6B3BB8" && pal[1].toUpperCase() === "#B8303B" && pal[2].toUpperCase() === "#5F5470" && pal[3] === false, pal.join(" "));
   ok("11.2 DT05-04 : que des défis bonus (et non « Pas de routine »)", /Que des défis bonus/.test(await page.locator("main").textContent()));
   const sz = await page.evaluate(() => ["lang-btn", "lock", "bell"].map(c => { const e = document.querySelector("." + c); if (!e) return c + ":absent"; const r = e.getBoundingClientRect(); return c + ":" + Math.round(r.width) + "x" + Math.round(r.height); }));
   ok("11.3 cibles de l'enfant d'au moins 44 px (langue, espace parent, rappels)", sz.every(x => { const m = /(\d+)x(\d+)/.exec(x); return m && +m[1] >= 44 && +m[2] >= 44; }), sz.join(" "));
@@ -370,7 +370,7 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
     upd.length = 0; await A.saveMember({ dataset: { id: "u2" } }); o.otherNotSent = !upd.some(r => "display_name" in r);
     closeSheet(); o.lost = t("device.revokeLost"); o.lab = t("child.customLabel", {}) !== undefined ? t("member.customLabel") : "";
     const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
-    o.contrast = COLORS.map(c => { const h = chipColor(c), r = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 1.05 / (.2126 * lin(r[0]) + .7152 * lin(r[1]) + .0722 * lin(r[2]) + .05); });
+    o.contrast = [1, 2, 3, 4, 5, 6].map(n => { const h = getComputedStyle(document.documentElement).getPropertyValue("--kid-" + n).trim(), r = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 1.05 / (.2126 * lin(r[0]) + .7152 * lin(r[1]) + .0722 * lin(r[2]) + .05); });   // EP-15 : texte --on-kid (blanc en clair) sur --kid-1 à --kid-6
     o.keepStored = COLORS.includes("#E8484F") && colorName("#E8484F") !== "#E8484F";
     o.devName = t("a11y.disconnectDevice", { name: "Téléphone A" });
     return o; });

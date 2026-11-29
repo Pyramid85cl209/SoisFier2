@@ -80,15 +80,6 @@
    "short": "Soir"
   }
  },
- "places": [
-  "Chambre",
-  "Salle de bain",
-  "Cuisine",
-  "Salon",
-  "Entrée",
-  "Dehors",
-  "École"
- ],
  "emoGroup": {
   "hygiene": "Hygiène",
   "dressing": "Habillage",
@@ -476,7 +467,8 @@
   "inviteCode": "Code d'invitation",
   "joinBtn": "Rejoindre",
   "defaultName": "Ma famille",
-  "joined": "Vous avez rejoint la famille."
+  "joined": "Vous avez rejoint la famille.",
+  "yourName": "Votre prénom"
  },
  "relations": [
   "Papa",
@@ -535,9 +527,16 @@
  "tab": {
   "today": "Aujourd'hui",
   "routines": "Routines",
-  "rewards": "Récompenses",
+  "rewards": "Cadeaux et récompenses",
   "family": "Famille",
-  "history": "Historique"
+  "history": "Historique",
+  "short": {
+   "today": "Aujourd'hui",
+   "routines": "Routines",
+   "rewards": "Cadeaux",
+   "family": "Famille",
+   "history": "Historique"
+  }
  },
  "parent": {
   "startTitle": "On commence ?",
@@ -552,7 +551,6 @@
   "add": "Ajouter un enfant",
   "firstName": "Prénom",
   "avatar": "Avatar",
-  "avatarChosen": "Avatar choisi",
   "potColor": "Couleur de son pot",
   "color": "Couleur {c}",
   "privacy": "Seul le prénom est enregistré. Pas de nom de famille ni de date de naissance.",
@@ -631,8 +629,8 @@
   "exchangeN": "Échanger {n} étoiles",
   "balanceFor": "étoiles à dépenser pour {name}",
   "pending": "+{n} en attente de validation",
-  "rhythm": "Rythme : environ {n} ⭐ par jour",
-  "drift": "Le rythme de {name} a changé depuis le calcul des prix ({old} ⭐ par jour, contre {now} aujourd'hui).",
+  "rhythm": "Rythme : environ {n} {star} par jour",
+  "drift": "Le rythme de {name} a changé depuis le calcul des prix ({old} {star} par jour, contre {now} aujourd'hui).",
   "reprice": "Recalculer ses prix",
   "chooseTpl": "Choisir dans le référentiel",
   "create": "Créer une récompense",
@@ -652,7 +650,7 @@
   "place": "Lieu (facultatif)",
   "samePrice": "Même prix pour tous les enfants.",
   "computed": "Prix calculé : {list}.",
-  "priceOf": "{name} : {n} ⭐",
+  "priceOf": "{name} : {n} {star}",
   "repriced": "Prix de {name} recalculés.",
   "needName": "Donnez un nom à la récompense.",
   "badPrice": "Le prix doit être entre 1 et 5000 étoiles.",
@@ -663,8 +661,8 @@
   "delText": "L'historique des échanges est conservé.",
   "deleted": "Récompense supprimée.",
   "tplTitle": "Référentiel de récompenses",
-  "tplHelp": "Proposées à tous les enfants. Le prix est calculé selon le rythme de chacun (pour {name} : environ {n} ⭐ par jour).",
-  "tplPrice": "({n} ⭐ pour {name})",
+  "tplHelp": "Proposées à tous les enfants. Le prix est calculé selon le rythme de chacun (pour {name} : environ {n} {star} par jour).",
+  "tplPrice": "({n} {star} pour {name})",
   "eventHelp": "Un spectacle, un atelier, une fête de quartier : créez-le à partir du modèle et adaptez-le.",
   "createEvent": "Créer un événement",
   "eventDefault": "Spectacle",
@@ -687,7 +685,7 @@
   "tplHelpNoRhythm": "{name} n'a pas encore de routine obligatoire : ses prix sont les plus petits des prix des autres enfants, puis se calculeront sur ses routines.",
   "rhythmNone": "Pas de rythme : aucune routine obligatoire",
   "noRhythmShort": "Pas de prix calculé : ajoutez d'abord une routine obligatoire, ou cochez « Prix fixe ».",
-  "capped": "Prix limité à {n} ⭐."
+  "capped": "Prix limité à {n} {star}."
  },
  "role": {
   "parent": "Parent",
@@ -765,7 +763,7 @@
   "needTime": "Choisir au moins une heure.",
   "enabled": "Rappels activés.",
   "disabled": "Rappels désactivés.",
-  "fallback": "Routines du jour 🌱",
+  "fallback": "Routines du jour",
   "timeTooLate": "Choisir une heure au plus tard à 23:45."
  },
  "print": {
@@ -866,7 +864,7 @@
   "catalog": "Malus prédéfinis",
   "child": "Enfant",
   "nothingToBreak": "{name} n'a aucune étoile à dépenser : rien à casser.",
-  "breakHelp": "Pour un écart immédiat de {name} (solde : {n} ⭐). 3 étoiles au maximum, jamais en dessous de zéro. La plante et les badges ne bougent pas.",
+  "breakHelp": "Pour un écart immédiat de {name} (solde : {n} {star}). 3 étoiles au maximum, jamais en dessous de zéro. La plante et les badges ne bougent pas.",
   "noPreset": "Aucun malus prédéfini. Créez-les pour rester cohérents d'un parent à l'autre.",
   "otherReason": "Autre motif",
   "reason": "Motif",
@@ -914,15 +912,15 @@
   "paused": "En pause : profite bien !",
   "dayOfOpens": "Jour {d} sur {len}. Ta fleur s'ouvre {date}.",
   "potWaits": "Ton pot t'attend",
-  "pendingStars": "{n} ⭐ en attente de validation",
-  "allDone": "Tout est fait aujourd'hui ! 🎉",
+  "pendingStars": "{n} {star} en attente de validation",
+  "allDone": "Tout est fait aujourd'hui ! {party}",
   "doneOf": "{n} sur {total} routines faites",
   "noRoutine": "Pas de routine aujourd'hui. Profite !",
   "bonus": "Défis bonus",
   "toSpend": "étoiles à dépenser",
   "pendingShort": "+{n} en attente",
   "choose": "Je choisis",
-  "stillNeed": "Encore {n} ⭐",
+  "stillNeed": "Encore {n} {star}",
   "askRewards": "Demande à tes parents d'ajouter des récompenses.",
   "history": "Mon histoire",
   "broken": "Étoile cassée : {title}",
@@ -945,11 +943,11 @@
    "other": "badges sur {total}"
   },
   "nOf": "{n} sur {total}",
-  "gain": "+{n} ⭐ validées par tes parents !",
+  "gain": "+{n} {star} validées par tes parents !",
   "newBadge": "Nouveau badge : {names}",
   "disconnected": "Ce téléphone a été déconnecté par un parent.",
-  "alreadyValidated": "Tes parents ont déjà validé cette routine ✓",
-  "allDoneToast": "Tout est fait ! Tes parents vont valider tes étoiles 🎉",
+  "alreadyValidated": "Tes parents ont déjà validé cette routine",
+  "allDoneToast": "Tout est fait ! Tes parents vont valider tes étoiles {party}",
   "bravoToast": "Bravo ! Tes parents vont valider ton étoile.",
   "exchangeConfirm": "Tu échanges {n} étoiles. Tu es sûr ?",
   "yesChoose": "Oui, je choisis !",
@@ -973,8 +971,6 @@
  },
  "form": {
   "icon": "Icône",
-  "iconChosen": "Icône choisie",
-  "iconHint": "Choisissez ci-dessous ou tapez un emoji",
   "name": "Nom",
   "moment": "Moment",
   "days": "Jours",
@@ -1017,7 +1013,7 @@
   "done": "J'ai fini !",
   "over": "Temps écoulé !",
   "doneAnyway": "C'est fait quand même",
-  "success": "Défi réussi ! ⚡"
+  "success": "Défi réussi ! {timer}"
  },
  "meta": {
   "title": "SoisFier",
@@ -1038,32 +1034,26 @@
   "later": "Plus tard",
   "free": "La boucle de motivation de l'enfant (routines, étoiles, fleur, récompenses) reste gratuite.",
   "children": {
-   "emoji": "👨‍👩‍👧‍👦",
    "title": "Suivez toute la fratrie",
    "text": "La version gratuite suit un enfant. Avec le Premium, ajoutez tous vos enfants, chacun avec ses routines, sa fleur et ses récompenses."
   },
   "adults": {
-   "emoji": "👪",
    "title": "Toute la famille peut valider",
    "text": "La version gratuite réunit deux parents. Avec le Premium, invitez autant d'adultes que vous le souhaitez."
   },
   "helpers": {
-   "emoji": "👵",
    "title": "Papy, Mamie, Nounou peuvent valider aussi",
    "text": "Les proches cochent et valident les routines et échangent les récompenses, sans toucher aux réglages. Ils font partie du Premium."
   },
   "malus": {
-   "emoji": "💔",
    "title": "Les malus font partie du Premium",
    "text": "Cassez une étoile quand une règle n'est pas respectée, avec des motifs prêts à l'emploi, communs à toute la famille."
   },
   "oneoff": {
-   "emoji": "🎯",
    "title": "Préparez la valise, le grand ménage…",
    "text": "Les routines exceptionnelles s'ajoutent pour un jour ou jusqu'à une date, et se réutilisent grâce aux modèles. Elles font partie du Premium."
   },
   "garden": {
-   "emoji": "🏞️",
    "title": {
     "one": "Jardin {year} : {n} fleur à découvrir",
     "other": "Jardin {year} : {n} fleurs à découvrir"
@@ -1071,7 +1061,6 @@
    "text": "Chaque fleur rejoint le jardin de l'année scolaire. Avec le Premium, retrouvez le jardin de l'année et ceux des années passées. Rien n'est perdu : tout ce qui a poussé apparaît dès le passage au Premium."
   },
   "badges": {
-   "emoji": "🏅",
    "title": {
     "one": "{n} badge de plus avec le Premium",
     "other": "{n} badges de plus avec le Premium"
@@ -1095,17 +1084,14 @@
    "year": "Une nouvelle année scolaire commence. Avec le Premium, retrouvez le jardin de l'année passée."
   },
   "holidays": {
-   "emoji": "🏖️",
    "title": "Le mode vacances fait partie du Premium",
    "text": "Pendant les vacances, mettez des routines en pause, changez leur statut, leurs jours ou leurs étoiles, et ajoutez des routines de vacances, sans arrêter la fleur."
   },
   "report": {
-   "emoji": "📷",
    "title": "Reportez la semaine en une fois",
    "text": "Au lieu de cocher jour par jour, photographiez la feuille papier (ou touchez ses ronds) et reportez toute la semaine d'un coup. Cela fait partie du Premium ; imprimer la feuille reste gratuit."
   },
   "reminder": {
-   "emoji": "⏰",
    "title": "Un rappel à l'heure de la routine",
    "text": "Le rappel à l'heure d'une routine fait partie du Premium."
   }
@@ -1227,7 +1213,8 @@
   "holiday_past": "Ces vacances sont déjà terminées.",
   "pause_overlap": "Cette pause chevauche une autre pause de cet enfant.",
   "pause_closed": "Cette pause touche une quinzaine déjà terminée (fleur éclose).",
-  "price_cap": "Le prix ne peut pas dépasser 5000 étoiles."
+  "price_cap": "Le prix ne peut pas dépasser 5000 étoiles.",
+  "routine_not_yet": "Cette routine n'existait pas encore ce jour-là."
  },
  "hist": {
   "validated": {
@@ -1247,7 +1234,8 @@
   "cancel": "Annuler : {name}",
   "childHere": "Mode enfant ici pour {name}",
   "connectDevice": "Connecter l'appareil de {name}",
-  "disconnectDevice": "Déconnecter {name}"
+  "disconnectDevice": "Déconnecter {name}",
+  "disconnectDeviceSeen": "Déconnecter {name}, dernière utilisation : {date}"
  },
  "intro": {
   "step": "Écran {i} sur {n}",
@@ -1291,9 +1279,9 @@
    "Grenouille",
    "Tortue",
    "Pomme",
-   "Banane",
+   "Ananas",
    "Raisin",
-   "Fraise",
+   "Cerises",
    "Poisson"
   ],
   "chooseTitle": "Code de {name}",
@@ -1331,5 +1319,192 @@
  "kidrow": {
   "label": "Choisir l'enfant affiché",
   "all": "Tous"
+ },
+ "place": {
+  "bedroom": "Chambre",
+  "bathroom": "Salle de bain",
+  "kitchen": "Cuisine",
+  "living": "Salon",
+  "hallway": "Entrée",
+  "outside": "Dehors",
+  "school": "École"
+ },
+ "ic": {
+  "star": {
+   "one": "étoile",
+   "many": "étoiles",
+   "other": "étoiles"
+  }
+ },
+ "icon": {
+  "generic": "Dessin",
+  "name": {
+   "1faa5": "Brosse à dents",
+   "1f9fc": "Savon",
+   "1f6c1": "Baignoire",
+   "1f6bf": "Douche",
+   "1f9f4": "Flacon de lotion",
+   "1f487": "Peigne",
+   "1f6bd": "Toilettes",
+   "1f9fb": "Papier toilette",
+   "1f927": "Mouchoirs",
+   "2702": "Ciseaux",
+   "1f485": "Vernis à ongles",
+   "1f9b7": "Dent",
+   "1f455": "T-shirt",
+   "1f456": "Pantalon",
+   "1f9e6": "Chaussettes",
+   "1f45f": "Baskets",
+   "1f9e5": "Manteau",
+   "1f9e2": "Casquette",
+   "1f9e4": "Moufles",
+   "1fa73": "Short",
+   "1f457": "Robe",
+   "1fa74": "Tongs",
+   "1f97e": "Chaussure de marche",
+   "1f3bd": "Maillot",
+   "1f963": "Bol et cuillère",
+   "1f37d": "Assiette et couverts",
+   "1f95b": "Verre de lait",
+   "1f4a7": "Verre d'eau",
+   "1f34e": "Pomme",
+   "1f34c": "Banane",
+   "1f955": "Carotte",
+   "1f966": "Légumes",
+   "1f96a": "Sandwich",
+   "1f373": "Œuf à la poêle",
+   "1f944": "Cuillère",
+   "1f9c3": "Jus de fruit",
+   "1f6cf": "Lit",
+   "1f9f8": "Ourson en peluche",
+   "1f9fa": "Panier à linge",
+   "1f9f9": "Balai",
+   "1f9fd": "Éponge",
+   "1f5d1": "Poubelle",
+   "1f4e6": "Carton",
+   "1faa3": "Aspirateur",
+   "1f45e": "Chaussures",
+   "1fa91": "Chaise",
+   "1f6aa": "Porte",
+   "1f392": "Cartable",
+   "270f": "Crayon",
+   "1f4da": "Livres",
+   "1f4d6": "Livre ouvert",
+   "1f58d": "Crayons de cire",
+   "1f4dd": "Devoirs",
+   "1f9ee": "Boulier",
+   "1f524": "Lettres",
+   "ar.1f524": "Lettres",
+   "1f522": "Chiffres",
+   "1f4cf": "Règle",
+   "1f3b9": "Piano",
+   "1f3bb": "Violon",
+   "1fab4": "Plante en pot",
+   "1f331": "Pousse",
+   "1f41f": "Poisson",
+   "1f436": "Chien",
+   "1f431": "Chat",
+   "1f439": "Hamster",
+   "1f430": "Lapin",
+   "1f426": "Oiseau",
+   "1f511": "Clé",
+   "1f4ec": "Boîte aux lettres",
+   "1f9d1-200d-1f373": "Cuisiner",
+   "1f6d2": "Courses",
+   "26bd": "Football",
+   "1f6b2": "Vélo",
+   "1f3c3": "Courir",
+   "1f938": "Gymnastique",
+   "1f9d8": "Méditation",
+   "1f3ca": "Natation",
+   "1f3a8": "Peinture",
+   "1f9e9": "Puzzle",
+   "1f3b5": "Musique",
+   "1f941": "Tambour",
+   "1f3c0": "Basket",
+   "1f6f4": "Trottinette",
+   "1f319": "Lune",
+   "1f634": "Dormir",
+   "1f6cc": "Au lit",
+   "23f0": "Réveil",
+   "1f989": "Hibou",
+   "2b50": "Étoile",
+   "1f4a4": "Sommeil",
+   "1f56f": "Tisane",
+   "1f31c": "Croissant de lune",
+   "1f6cb": "Canapé",
+   "1f60a": "Sourire",
+   "1f917": "Câlin",
+   "1f49b": "Cœur jaune",
+   "1f64b": "Lever la main",
+   "1f91d": "Poignée de main",
+   "1f44b": "Saluer",
+   "1f4ac": "Bulles de dialogue",
+   "1f64c": "Bravo",
+   "1faf6": "Mains en cœur",
+   "1f442": "Oreille",
+   "1f381": "Cadeau",
+   "1f308": "Arc-en-ciel",
+   "1f366": "Glace",
+   "1f36b": "Chocolat",
+   "1f36d": "Sucette",
+   "1f36c": "Bonbons",
+   "1f9c1": "Cupcake",
+   "1f370": "Gâteau",
+   "1f36a": "Biscuit",
+   "1f369": "Beignet",
+   "1f37f": "Pop-corn",
+   "1f95e": "Pancakes",
+   "1f355": "Pizza",
+   "1f354": "Burger",
+   "1f3b2": "Jeu de société",
+   "1f3ac": "Film",
+   "1f4fa": "Télévision",
+   "1f3ae": "Jeu vidéo",
+   "1f3a4": "Micro",
+   "1f3d5": "Camping",
+   "1f333": "Arbre",
+   "w.1f9fa": "Pique-nique",
+   "1f6dd": "Toboggan",
+   "1f3de": "Randonnée",
+   "1f3d6": "Plage",
+   "1fa81": "Cerf-volant",
+   "1f986": "Canard",
+   "1f33b": "Tournesol",
+   "1f3a2": "Montagnes russes",
+   "1f3a1": "Grande roue",
+   "1f3a0": "Manège",
+   "1f410": "Ferme",
+   "1f420": "Aquarium",
+   "1f981": "Lion",
+   "1f992": "Girafe",
+   "1f3db": "Musée",
+   "1f3aa": "Cirque",
+   "1f39f": "Billet",
+   "1f451": "Couronne",
+   "1f389": "Fête",
+   "1f388": "Ballon",
+   "1f682": "Train",
+   "2708": "Avion",
+   "1f697": "Voiture",
+   "1f3f0": "Château",
+   "1f382": "Gâteau d'anniversaire",
+   "1f31f": "Étoile brillante",
+   "1f3a7": "Casque audio",
+   "1f4f1": "Téléphone",
+   "1f964": "Boisson",
+   "1f3c6": "Coupe",
+   "1f48c": "Lettre d'amour",
+   "1f9d2": "Enfant",
+   "1f467": "Fille",
+   "1f466": "Garçon",
+   "1f476": "Bébé",
+   "1f43b": "Ours",
+   "1f98a": "Renard",
+   "1f43c": "Panda",
+   "1f984": "Licorne",
+   "1f42f": "Tigre",
+   "1f438": "Grenouille"
+  }
  }
 }

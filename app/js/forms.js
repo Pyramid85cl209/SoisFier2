@@ -38,24 +38,25 @@ async function printPlanning(ids, withGifts = true) {   // DEC-41, DEC-48 : les 
     const lines = [];   // routines dans l'ordre des lignes du tableau (contenu du repère)
     const rows = MOMENTS().map(([k, l, , e]) => {
       const list = rs.filter(r => r.moment === k); if (!list.length) return "";
-      return `<tr class="grp-row"><td colspan="8">${e} ${l}</td></tr>` + list.map(r => {
+      return `<tr class="grp-row"><td colspan="8">${ic(e)} ${l}</td></tr>` + list.map(r => {
         lines.push(r.id);
         const ef = due.map(m => m.get(r.id)).find(Boolean) || r;   // étoiles et statut du premier jour où elle est due
-        return `<tr><td class="n">${isHolidayR(r) ? "🏖️ " : ""}${esc(r.emoji)} ${esc(r.title)} (${fmtNum(ef.stars)} ⭐)${ef.is_bonus ? t("sep") + t("routine.bonus") : ""}</td>${due.map(m => m.has(r.id) ? `<td><span class="circ"></span></td>` : `<td class="off"></td>`).join("")}</tr>`;
+        return `<tr><td class="n">${isHolidayR(r) ? ic("st.holiday") + " " : ""}${icFor("routine", r.emoji)} ${esc(r.title)} (${starN(fmtNum(ef.stars))})${ef.is_bonus ? t("sep") + t("routine.bonus") : ""}</td>${due.map(m => m.has(r.id) ? `<td><span class="circ"></span></td>` : `<td class="off"></td>`).join("")}</tr>`;
       }).join("");
     }).join("");
     const qr = await sheetQR(c.id, lines);
     const gifts = S.rewards.filter(w => (!w.child_id || w.child_id === c.id) && (!w.event_date || w.event_date >= td));   // sans les événements passés
-    return `<section class="pp"><div class="pp-head"><div><h1>${esc(c.emoji)} ${t("print.weekOf", { name: esc(c.name) })}</h1><p>${t("print.weekStart", { date: parseISO(first).toLocaleDateString(loc(), { day: "numeric", month: "long" }) })}</p>${hols.map(p => `<p>🏖️ ${esc(p.name)}${t("sep")}${holLabel(p)}</p>`).join("")}</div>${qr ? `<div class="pp-qr" aria-hidden="true">${qr}</div>` : ""}</div>
+    return `<section class="pp"><div class="pp-head"><div><h1>${icFor("child", c.emoji)} ${t("print.weekOf", { name: esc(c.name) })}</h1><p>${t("print.weekStart", { date: parseISO(first).toLocaleDateString(loc(), { day: "numeric", month: "long" }) })}</p>${hols.map(p => `<p>${ic("st.holiday")} ${esc(p.name)}${t("sep")}${holLabel(p)}</p>`).join("")}</div>${qr ? `<div class="pp-qr" aria-hidden="true">${qr}</div>` : ""}</div>
       <div class="frame"><i class="mk tl"></i><i class="mk tr"></i><i class="mk bl"></i><i class="mk br"></i>
       <table><thead><tr><th class="n">${t("print.routine")}</th>${order.map(d => `<th>${t("days.abbr")[d - 1]}</th>`).join("")}</tr></thead><tbody>${rows || `<tr><td colspan="8">${t("print.none")}</td></tr>`}</tbody></table></div></section>`
-      + (withGifts && gifts.length ? `<section class="pp pp-gifts"><h1>${esc(c.emoji)} ${esc(c.name)}</h1><div class="gifts"><b>${t("print.myRewards")}</b> ${gifts.map(w => `${esc(w.emoji)} ${esc(w.title)} (${fmtNum(costFor(w, c.id))} ⭐)`).join(t("sep"))}</div></section>` : "");
+      + (withGifts && gifts.length ? `<section class="pp pp-gifts"><h1>${icFor("child", c.emoji)} ${esc(c.name)}</h1><div class="gifts"><b>${t("print.myRewards")}</b> ${gifts.map(w => `${icFor("reward", w.emoji)} ${esc(w.title)} (${starN(fmtNum(costFor(w, c.id)))})`).join(t("sep"))}</div></section>` : "");
   }))).join("");
   $("#print").innerHTML = pages; setTimeout(() => window.print(), 50);
 }
 
 /* ================= Formulaires ================= */
-const iconField = (id, value, groups) => `<div class="f"><span>${t("form.icon")}</span><div class="emo-row"><input id="${id}" class="emo-in" value="${esc(value)}" maxlength="8" aria-label="${t("form.iconChosen")}"><small class="muted">${t("form.iconHint")}</small></div>${emoPicker(id, groups)}</div>`;
+// Choix d'un dessin dans la grille (R00-11 CA4) : plus de saisie d'emoji ; champ caché = valeur enregistrée (clé), gardée si rien n'est choisi (R00-13 CA3)
+const iconField = (id, value, groups, type = "routine") => `<div class="f"><span id="${id}-l">${t("form.icon")}</span><input type="hidden" id="${id}" value="${esc(value)}">${emoPicker(id, groups, type, value)}</div>`;
 function routineForm(r) {
   const isNew = !r;
   r = r || { title: "", emoji: "⭐", place: "", moment: "matin", stars: 1, days: [1, 2, 3, 4, 5, 6, 7], is_bonus: false, timer_minutes: null };
@@ -65,11 +66,11 @@ function routineForm(r) {
     ${isNew ? forField(S.currentChild, "for-l") : ""}
     <label class="f">${t("form.name")}<input id="f-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}"></label>
     ${iconField("f-emoji", r.emoji, EMO_R)}
-    <div class="f"><span>${t("form.moment")}</span><div class="seg" role="radiogroup">${MOMENTS().map(([k, , sh, e]) => `<button type="button" role="radio" aria-checked="${r.moment === k}" class="${r.moment === k ? "on" : ""}" data-act="seg" data-group="moment" data-v="${k}">${e} ${sh}</button>`).join("")}</div></div>
+    <div class="f"><span>${t("form.moment")}</span><div class="seg" role="radiogroup">${MOMENTS().map(([k, , sh, e]) => `<button type="button" role="radio" aria-checked="${r.moment === k}" class="${r.moment === k ? "on" : ""}" data-act="seg" data-group="moment" data-v="${k}">${ic(e)} ${sh}</button>`).join("")}</div></div>
     <div class="f"><span>${t("form.days")}</span><div class="days">${weekOrder().map(d => `<button type="button" class="day ${r.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
       <div class="presets"><button type="button" class="link" data-act="daysPreset" data-v="all">${t("days.all")}</button>${WEEK.weekend.length ? `<button type="button" class="link" data-act="daysPreset" data-v="week">${t("days.week")}</button><button type="button" class="link" data-act="daysPreset" data-v="we">${t("days.weekend")}</button>` : ""}</div></div>
     <div class="f two"><label>${t("form.stars")}<select id="f-stars">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === r.stars ? "selected" : ""}>${fmtNum(n)}</option>`).join("")}</select></label>
-      <label>${t("form.place")}<select id="f-place"><option value="">${t("form.noPlace")}</option>${[...new Set([...PLACES(), ...(r.place && !PLACES().includes(r.place) ? [r.place] : [])])].map(p => `<option ${p === r.place ? "selected" : ""}>${esc(p)}</option>`).join("")}</select></label></div>
+      <label>${t("form.place")}<select id="f-place"><option value="">${t("form.noPlace")}</option>${[...PLACE_KEYS, ...(r.place && !PLACE_KEYS.includes(r.place) ? [r.place] : [])].map(p => `<option value="${esc(p)}" ${p === r.place ? "selected" : ""}>${esc(placeLabel(p))}</option>`).join("")}</select></label></div>
     <label class="f">${t("form.timer")}<select id="f-timer"><option value="">${t("form.noTimer")}</option>${[2, 3, 5, 10, 15, 20, 30].map(n => `<option value="${n}" ${n === r.timer_minutes ? "selected" : ""}>${t("form.minutes", { n })}</option>`).join("")}</select></label>
     <label class="check"><input type="checkbox" id="f-bonus" ${r.is_bonus ? "checked" : ""}> ${t("routine.bonusHelp")}</label>
     <label class="f">${t("routine.remind")}${ptag()}<select id="f-remind" ${prem ? "" : "disabled"} aria-describedby="f-remind-h"><option value="">${t("routine.noRemind")}</option>${REMIND_TIMES.map(v => `<option ${v === rt ? "selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -82,7 +83,7 @@ function rewardForm(w, preset) {
   const fixed = !w.duration_days;
   openSheet(`<h2>${isNew ? (w.tier === "event" ? t("reward.newEvent") : t("reward.new")) : t("reward.edit")}</h2>
     <label class="f">${t("form.name")}<input id="w-title" maxlength="60" value="${esc(w.title)}" placeholder="${w.tier === "event" ? t("reward.eventPlaceholder") : t("reward.placeholder")}"></label>
-    ${iconField("w-emoji", w.emoji, EMO_W)}
+    ${iconField("w-emoji", w.emoji, EMO_W, "reward")}
     <div class="f two"><label>${t("reward.level")}<select id="w-tier" data-act="tierChange">${TIERS().map(([k, l]) => `<option value="${k}" ${w.tier === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
       <label>${t("reward.forLabel")}<select id="w-for">${S.children.length > 1 ? `<option value="">${t("reward.allChildren")}</option>` : ""}${S.children.map(k => `<option value="${k.id}" ${w.child_id === k.id ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</select></label></div>
     <label class="check"><input type="checkbox" id="w-fixed" ${fixed ? "checked" : ""} data-act="pricePreview"> ${t("reward.fixedHelp")}</label>
@@ -106,8 +107,8 @@ function childForm(c) {
   S.form = { color: c.color };
   openSheet(`<h2>${isNew ? t("child.add") : t("btn.edit")}</h2>
     <label class="f">${t("child.firstName")}<input id="k-name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></label>
-    <div class="f"><span>${t("child.avatar")}</span><div class="emo-row"><input id="k-emoji" class="emo-in" value="${esc(c.emoji)}" maxlength="8" aria-label="${t("child.avatarChosen")}">${EMO_K.map(e => `<button type="button" class="emo" data-act="pickEmoji" data-target="k-emoji" data-e="${e}" aria-label="${e}">${e}</button>`).join("")}</div></div>
-    <div class="f"><span>${t("child.potColor")}</span><div class="swatches">${COLORS.map(col => `<button type="button" class="sw ${col === c.color ? "on" : ""}" style="background:${col}" data-act="pickColor" data-v="${col}" aria-pressed="${col === c.color}" aria-label="${t("child.color", { c: colorName(col) })}"></button>`).join("")}</div></div>
+    <div class="f"><span>${t("child.avatar")}</span><input type="hidden" id="k-emoji" value="${esc(c.emoji)}">${emoPicker("k-emoji", [["", EMO_K]], "child", c.emoji)}</div>
+    <div class="f"><span>${t("child.potColor")}</span><div class="swatches">${COLORS.map(col => { const on = kidN(col) === kidN(c.color); return `<button type="button" class="sw ${on ? "on" : ""}" style="background:${kidVar(col)}" data-act="pickColor" data-v="${col}" aria-pressed="${on}" aria-label="${t("child.color", { c: colorName(col) })}">${ic("ui.check")}</button>`; }).join("")}</div></div>
     <p class="muted">${t("child.privacy")}</p>
     ${isNew ? "" : `<p><button type="button" class="btn ghost sm" data-act="kidCodeSet" data-id="${c.id}">${t("kidcode.change")}</button></p>`}
     <div class="sheet-actions">${isNew ? "" : `<button class="btn danger ghost" data-act="delChild" data-id="${c.id}">${t("btn.delete")}</button>`}<button class="btn" data-act="saveChild" data-id="${c.id || ""}">${isNew ? t("btn.add") : t("btn.save")}</button></div>`);
@@ -143,7 +144,7 @@ function pinSheet(title, text, opt = {}) {
 function kidsSheet(firstId, title, text, okLabel) {
   return new Promise(res => {
     openSheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p>
-      <ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" class="ks-in" value="${esc(c.id)}" ${c.id === firstId ? "checked" : ""}> <span aria-hidden="true">${esc(c.emoji)}</span> <bdi>${esc(c.name)}</bdi></label></li>`).join("")}</ul>
+      <ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" class="ks-in" value="${esc(c.id)}" ${c.id === firstId ? "checked" : ""}> <span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></label></li>`).join("")}</ul>
       <div class="sheet-actions"><button class="btn ghost" id="ks-no">${t("btn.cancel")}</button><button class="btn" id="ks-ok">${esc(okLabel)}</button></div>`);
     let out = null; const done = v => { out = v; closeSheet(); };
     dlg.addEventListener("close", () => res(out), { once: true });
@@ -161,10 +162,10 @@ function kidCodeSheet(c) {
     let seq = [], ok = false;
     openSheet(`<h2>${t("kidcode.chooseTitle", { name: `<bdi>${esc(c.name)}</bdi>` })}</h2><p>${t("kidcode.chooseText")}</p>
       <div class="kdots kshow" id="kd-slots" aria-hidden="true">${kidDots(0)}</div><p class="vh" id="kd-live" role="status" aria-live="polite"></p>
-      <div class="kgrid" role="group" aria-label="${t("kidcode.gridAria")}">${KID_IMGS.map((e, i) => `<button type="button" class="kimg" data-i="${i}" aria-label="${t("kidcode.img." + i)}"><span aria-hidden="true">${e}</span></button>`).join("")}</div>
+      <div class="kgrid" role="group" aria-label="${t("kidcode.gridAria")}">${KID_IMGS.map((e, i) => `<button type="button" class="kimg" data-i="${i}" aria-label="${t("kidcode.img." + i)}"><span aria-hidden="true">${ic(e)}</span></button>`).join("")}</div>
       <div class="sheet-actions"><button class="btn ghost" id="kd-no">${t("btn.cancel")}</button><button class="btn ghost" id="kd-redo" disabled>${t("kidcode.redo")}</button><button class="btn" id="kd-ok" disabled>${t("btn.validate")}</button></div>`);
     const upd = () => {
-      $("#kd-slots").innerHTML = Array.from({ length: KID_LEN }, (_, i) => `<span class="kdot ${i < seq.length ? "on" : ""}">${i < seq.length ? KID_IMGS[seq[i]] : ""}</span>`).join("");
+      $("#kd-slots").innerHTML = Array.from({ length: KID_LEN }, (_, i) => `<span class="kdot ${i < seq.length ? "on" : ""}">${i < seq.length ? ic(KID_IMGS[seq[i]]) : ""}</span>`).join("");
       $("#kd-live").textContent = seq.length ? t("kidcode.chosen", { n: seq.length, total: KID_LEN, names: seq.map(i => t("kidcode.img." + i)).join(t("sep")) }) : "";
       $("#kd-ok").disabled = seq.length < KID_LEN; $("#kd-redo").disabled = !seq.length;
       $$(".kimg", dlg).forEach(b => { b.disabled = seq.length >= KID_LEN; });

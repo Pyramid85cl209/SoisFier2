@@ -1,0 +1,38 @@
+/* Graine de Calme : jetons de design (EP-15, ADR-60). Unique définition : l'application, le guide et la vitrine la chargent.
+   Palette C2 « Lucioles » (profil design §5 bis). Thème sombre : prefers-color-scheme seul (DEC-20). */
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/baloo-2-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo Bhaijaan 2";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/baloo-bhaijaan-2-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/baloo-bhaijaan-2-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/baloo-bhaijaan-2-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+:root{
+  --bg:#FFF8E5;--surface:#FFFFFF;--sunken:#FBEFCB;--text:#2B1F3D;--muted:#5F5470;
+  --primary:#6B3BB8;--on-primary:#FFFFFF;--link:#5A2CA3;--primary-soft:#EEE3FB;
+  --accent:#F7C531;--on-accent:#2B1F3D;--accent-soft:#FFEDB3;--star:#F7C531;--star-line:#9A6B00;
+  --success:#2E7A4C;--on-success:#FFFFFF;--success-soft:#DFF1E4;--danger:#B8303B;--on-danger:#FFFFFF;
+  --border:#8F8399;--focus:#5A2CA3;--scrim:rgba(43,31,61,.5);
+  --ill-line:#2B1F3D;--ill-violet:#9466E0;--ill-violet-soft:#D9C6F7;--ill-gold:#F7C531;--ill-gold-soft:#FFE5A0;
+  --ill-leaf:#5DB077;--ill-leaf-soft:#C8E8BA;--ill-water:#5AA9E6;--ill-warm:#EE7A6B;--ill-pink:#F49AC8;--ill-orange:#F59A3C;
+  --ill-wood:#B57E52;--ill-paper:#FFFFFF;--ill-shade:rgba(43,31,61,.16);
+  --ill-violet-alt:var(--ill-violet);--ill-violet-soft-alt:var(--ill-violet-soft);--ill-line-in:var(--ill-line);--ill-snow:#FFFFFF;
+  --on-kid:#FFFFFF;--kid-1:#2C7A4B;--kid-2:#C0353F;--kid-3:#2F63C4;--kid-4:#B45A0C;--kid-5:#7A45C4;--kid-6:#13777A;
+  --lift:none;
+  --display:"Baloo 2","Baloo Bhaijaan 2",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next","Baloo Bhaijaan 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-s:8px;--r-m:12px;--r-l:20px;--r-pill:999px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1A1426;--surface:#261E36;--sunken:#33294A;--text:#FBF4E6;--muted:#C4B8D6;
+    --primary:#C7A6FF;--on-primary:#1F1433;--link:#D6BEFF;--primary-soft:#3A2B5C;
+    --accent:#FFD35A;--on-accent:#2B1F3D;--accent-soft:#3D3318;--star:#FFD35A;--star-line:#FFD35A;
+    --success:#72D39B;--on-success:#1F1433;--success-soft:#1F3B2E;--danger:#FF8C91;--on-danger:#2A0A0D;
+    --border:#85799C;--focus:#FFD35A;--scrim:rgba(0,0,0,.6);
+    --ill-line:#FBF4E6;--ill-violet:#D9A21F;--ill-violet-soft:#9E8E22;--ill-gold:#D9A21F;--ill-gold-soft:#6E5824;
+    --ill-leaf:#3F9460;--ill-leaf-soft:#2F523C;--ill-water:#3B7FB8;--ill-warm:#C9584C;--ill-pink:#B24F86;--ill-orange:#B8661C;
+    --ill-wood:#8A5A36;--ill-paper:#4A3F63;--ill-shade:rgba(0,0,0,.3);
+    --ill-violet-alt:#9B78E0;--ill-violet-soft-alt:#4A3A75;--ill-line-in:rgba(26,20,38,.78);--ill-snow:#EEE8F4;
+    --on-kid:#1F1433;--kid-1:#6FD39A;--kid-2:#FF8F96;--kid-3:#8DB6FF;--kid-4:#FFAE6B;--kid-5:#CBA8FF;--kid-6:#5ED3CF;
+  }
+}
