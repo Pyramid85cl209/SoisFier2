@@ -57,7 +57,7 @@ function cToday(v, routines) {
     const d = v.done.has(r.id + "|" + td), val = v.valid.has(r.id + "|" + td);
     return `<li><button class="kcard ${val ? "done" : d ? "pending" : ""}" data-act="cToggle" data-id="${r.id}" aria-pressed="${d}">
       <span class="k-emo" aria-hidden="true">${icFor("routine", r.emoji)}</span>
-      <span class="k-txt">${isOneoff(r) ? `<small>${ic("mk.star")} ${oneoffNote(r)}</small>` : ""}<b>${esc(r.title)}</b>${d && !val ? `<small>${ic("st.wait")} ${t("kid.parentsWillValidate")}</small>` : val ? (() => { const x = (S.cs.completions || []).find(y => y.routine_id === r.id && y.day === td); const who = validatorName(x); return who ? `<small>${ic("ui.check")} ${t("kid.validatedBy", { who: esc(who) })}</small>` : `<small>${ic("ui.check")} ${t("kid.validated")}</small>`; })() : r.place ? `<small>${esc(placeLabel(r.place))}</small>` : ""}</span>
+      <span class="k-txt">${isOneoff(r) ? `<small>${ic("mk.star")} ${oneoffNote(r)}</small>` : ""}<b>${esc(r.title)}</b>${d && !val ? `<small>${ic("st.wait")} ${t("kid.parentsWillValidate")}</small>` : val ? (() => { const x = (S.cs.completions || []).find(y => y.routine_id === r.id && y.day === td); const who = validatorName(x); return who ? `<small>${ic("ui.check")} ${t("kid.validatedBy", { who: esc(who) })}</small>` : `<small>${ic("ui.check")} ${t("kid.validated")}</small>`; })() : r.place ? `<small>${ic("ui.place")} ${esc(placeLabel(r.place))}</small>` : ""}</span>
       <span class="k-stars ${d && !val ? "wait" : ""}" aria-label="${t("kid.starsAria", { n: r.stars })}">${ic("mk.star").repeat(Math.min(r.stars, 5))}</span><span class="k-pot" aria-hidden="true">${val ? ic("ui.check") : d ? ic("st.wait") : ""}</span></button>
       ${r.timer_minutes && !d ? `<button class="k-timer" data-act="cTimer" data-id="${r.id}">${ic("st.timer")} ${t("kid.challenge", { n: r.timer_minutes })}</button>` : ""}</li>`;
   };
@@ -72,7 +72,7 @@ function cToday(v, routines) {
     ${pz ? `<div class="kid-pause"><p><span aria-hidden="true">${ic("st.pause")}</span> ${t("kid.pauseDay")}${folded ? bell() : ""}</p>${folded && due.length ? `<button class="btn ghost" data-act="cAnyway">${t("kid.anyway")}</button>` : ""}</div>`
       : hp ? `<p class="center"><span class="pill hol-pill">${ic("st.holiday")} ${esc(hp.name)}</span></p>` : ""}
     ${folded ? "" : `<p class="today-count"><span>${ring.length ? (nd === ring.length ? t("kid.allDone") : t("kid.doneOf", { n: nd, total: ring.length })) : due.length ? (main.length ? "" : t("kid.onlyBonus")) : t("kid.noRoutine")}</span>${bell()}</p>
-    ${groups}${bonus.filter(r => !isOneoff(r)).length ? `<h3 class="grp">${t("kid.bonus")}</h3><ul class="kcards">${bonus.filter(r => !isOneoff(r)).map(card).join("")}</ul>` : ""}`}`;
+    ${groups}${bonus.filter(r => !isOneoff(r)).length ? `<h3 class="grp">${ic("badge.bonus")} ${t("kid.bonus")}</h3><ul class="kcards">${bonus.filter(r => !isOneoff(r)).map(card).join("")}</ul>` : ""}`}`;
 }
 function cGifts(v, routines, cs) {
   const hist = [

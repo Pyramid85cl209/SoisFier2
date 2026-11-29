@@ -34,7 +34,7 @@ A.kidImg = async el => {
 };
 A.cRedeem = async el => {
   const w = S.cs.rewards.find(x => x.id === el.dataset.id);
-  if (!await confirmSheet(`${w.emoji} ${w.title}`, t("kid.exchangeConfirm", { n: w.cost }), t("kid.yesChoose"))) return;
+  if (!await confirmSheet(w.title, t("kid.exchangeConfirm", { n: w.cost }), t("kid.yesChoose"))) return;
   await flushQueue();
   const { error } = await sb.rpc("child_redeem", { p_token: store.get("childToken"), p_child: S.cs.child.id, p_reward: w.id });
   if (error) { if (isNetErr(error)) return toast(t("kid.needInternet"), true); throw error; }
@@ -139,7 +139,7 @@ A.removeMember = async el => {
   S.members = S.members.filter(x => x.user_id !== m.user_id); saveParentCache(); render(); toast(t("member.removed"));
   refreshParts(["m"]).then(render).catch(() => {});
 };
-A.shareInvite = async el => { try { await navigator.share({ title: "SoisFier", text: t("member.shareText", { code: el.dataset.code, url: location.origin + location.pathname }) }); } catch {} };
+A.shareInvite = async el => { try { await navigator.share({ title: tp("app.name"), text: t("member.shareText", { code: el.dataset.code, url: location.origin + location.pathname }) }); } catch {} };
 A.setPin = async () => {
   const p = await pinSheet(t("pin.title"), t("pin.chooseText"));
   if (p === null) return; if (!/^\d{4}$/.test(p)) return toast(t("pin.need4"), true);

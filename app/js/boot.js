@@ -51,6 +51,9 @@ function swSetup() {
 function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f)); } }
 async function boot() {
   swSetup();
+  // F00-06 : annonce du nouveau nom, une fois par appareil, côté adulte d'un téléphone déjà utilisé ; sinon repère posé sans fenêtre (CA3, CA4)
+  S.renameDue = !store.get("renameSeen") && !store.get("childToken") && (store.get("lang") != null || store.get("parentCache") != null);
+  if (!store.get("renameSeen") && !S.renameDue) store.set("renameSeen", 1);
   await Promise.all([loadI18n(), loadIcons()]);   // textes et dessins avant le premier écran (EP-15)
   pinMigrate(); flushUnpair();   // ancien code parent converti en empreinte ; retraits d'appareil restés en attente
   if (!sb) { S.screen = "error"; S.err = CFG_OK ? t("error.noService") : t("error.noConfig"); return render(); }

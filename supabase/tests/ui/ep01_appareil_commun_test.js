@@ -162,7 +162,7 @@ const txt = async p => (await p.locator("#toast").textContent()) || "";
     const cs4 = await calls(page, "child_state");
   ok("4.1 un seul enfant : écran direct, p_child nul", cs4.length >= 1 && cs4[cs4.length - 1].p_child === null && /Enfant Un/.test(await page.locator(".hello").textContent()) && await page.locator("[data-act=kidSwitch]").count() === 0, JSON.stringify(cs4));
   ok("4.2 copie dans la clé d'origine", await page.evaluate(() => !!localStorage.getItem("sf:childCache")));
-  ok("4.3 sortie : tout est effacé", await page.evaluate(() => { localStorage.setItem("sf:childCache:k9", "1"); localStorage.setItem("sf:kidGuard:k9", "1"); localStorage.setItem("sf:pinH", "keep"); clearChildStore(); return localStorage.length === 1 && localStorage.getItem("sf:pinH") === "keep"; }));
+  ok("4.3 sortie : tout est effacé", await page.evaluate(() => { localStorage.setItem("sf:childCache:k9", "1"); localStorage.setItem("sf:kidGuard:k9", "1"); localStorage.setItem("sf:pinH", "keep"); clearChildStore(); return Object.keys(localStorage).every(k => ["sf:pinH", "sf:renameSeen"].includes(k)) && localStorage.getItem("sf:pinH") === "keep"; }));
   await ctx.close();
 
   // 5. Code d'appareil (pair) pour plusieurs enfants

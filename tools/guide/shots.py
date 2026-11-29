@@ -65,7 +65,7 @@ class Shots:
         self.errs = []
         p.on("pageerror", lambda e: self.errs.append(str(e)))
         await p.route("**/*", route)
-        init = (f"localStorage.clear(); localStorage.setItem('sf:lang', JSON.stringify('{LG}')); window.__FXJSON = {FX}; window.__L = {json.dumps(D, ensure_ascii=False)};"
+        init = (f"localStorage.clear(); localStorage.setItem('sf:renameSeen', '1'); localStorage.setItem('sf:lang', JSON.stringify('{LG}')); window.__FXJSON = {FX}; window.__L = {json.dumps(D, ensure_ascii=False)};"
                 f"window.__SESSION = {json.dumps(session and SESSION or None)}; window.__OVR = {json.dumps(ovr or {}, ensure_ascii=False)};"
                 f"window.__RPC = {rpc or '{}'};"
                 "navigator.serviceWorker && (navigator.serviceWorker.register = () => Promise.resolve());"

@@ -165,7 +165,7 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   // 10. Thème D : repli anglais, message générique, langue enregistrée, rappels, fenêtres nommées, astuces
   ({ page, ctx, errs } = await open({ locale: "de-DE" }));
   const h10 = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title, desc: document.querySelector('meta[name="description"]').content, stored: localStorage.getItem("sf:lang") }));
-  ok("10.1 téléphone en allemand : l'application s'ouvre en anglais (lang, titre, description)", h10.lang === "en" && h10.dir === "ltr" && /^Routines, stars/.test(h10.desc) && h10.title === "SoisFier", JSON.stringify(h10));
+  ok("10.1 téléphone en allemand : l'application s'ouvre en anglais (lang, titre, description)", h10.lang === "en" && h10.dir === "ltr" && /^Routines, stars/.test(h10.desc) && h10.title === "Gentle Seed", JSON.stringify(h10));
   const lc = await page.evaluate(async () => { const r = await (await caches.open("soisfier-lang")).match("./sf-lang"); return r ? await r.text() : null; });
   ok("10.2 la langue est écrite pour le service worker (./sf-lang)", lc === "en", String(lc));
   const miss = await page.evaluate(() => { I18N.lang = "ar"; I18N.d = JSON.parse(JSON.stringify(I18N.en)); delete I18N.d.err.network; I18N.d.lang = {}; return [t("err.network"), I18N.en.err.network]; });
