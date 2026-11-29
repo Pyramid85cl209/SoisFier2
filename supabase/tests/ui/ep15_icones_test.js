@@ -95,7 +95,7 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
         place: [placeLabel("bathroom"), placeLabel("Salon")], couleur: [kidVar("#2E9E5B"), kidVar("#E8484F")] }));
       ok(tag + " R00-13 : valeur inconnue = dessin par défaut du type", r.inconnu === "2b50" && r.defR === "2b50" && r.defW === "1f381" && r.defC === "1f9d2" && r.defP === "1f494", JSON.stringify(r));
       ok(tag + " « 🧺 » : pique-nique (récompense), panier de linge (routine) ; lettres arabes en arabe seulement", r.panier[0] === "w.1f9fa" && r.panier[1] === "1f9fa" && r.lettres === true, JSON.stringify(r.panier));
-      ok(tag + " 293 dessins ; listes, modèles, badges et images du code ont leur dessin", r.dessins === 293 && r.listes === 0 && r.modeles.length === 0 && r.badges.length === 0 && r.kid.length === 0, JSON.stringify([r.dessins, r.listes, r.modeles, r.badges, r.kid]));
+      ok(tag + " 296 dessins ; listes, modèles, badges et images du code ont leur dessin", r.dessins === 296 && r.listes === 0 && r.modeles.length === 0 && r.badges.length === 0 && r.kid.length === 0, JSON.stringify([r.dessins, r.listes, r.modeles, r.badges, r.kid]));
       ok(tag + " jeton {star} : mot en texte seul, dessin et nom masqué en HTML ; aucun jeton restant", !/\{|⭐/.test(r.star) && /<svg/.test(r.starHtml) && /vh/.test(r.starHtml) && !r.qpsLeft, r.star + " | " + r.starHtml);
       ok(tag + " lieu : clé traduite, texte ancien tel quel ; couleur inconnue = kid-1", r.place[1] === "Salon" && r.place[0] !== "bathroom" && r.couleur[0] === "var(--kid-1)" && r.couleur[1] === "var(--kid-2)", JSON.stringify([r.place, r.couleur]));
     }

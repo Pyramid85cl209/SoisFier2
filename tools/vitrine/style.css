@@ -92,3 +92,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
 .why .ico .ic{width:44px;height:44px}
 .rules li > span .ic{width:32px;height:32px}
 .end h3 .ic{vertical-align:-.2em}
+.ok-dot{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--success);color:var(--on-success)}
+.steps .ico .ok-dot .ic{width:30px;height:30px}
+.ic-tall{width:auto;height:1.2em;aspect-ratio:200/264}
+.rules li > span .ic-tall{width:auto;height:40px}

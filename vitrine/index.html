@@ -108,6 +108,10 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
 .why .ico .ic{width:44px;height:44px}
 .rules li > span .ic{width:32px;height:32px}
 .end h3 .ic{vertical-align:-.2em}
+.ok-dot{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--success);color:var(--on-success)}
+.steps .ico .ok-dot .ic{width:30px;height:30px}
+.ic-tall{width:auto;height:1.2em;aspect-ratio:200/264}
+.rules li > span .ic-tall{width:auto;height:40px}
 </style>
 </head>
 <body>
@@ -140,8 +144,8 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <h2>Comment ça marche</h2>
       <p class="sub">Quatre étapes, du choix des routines à la récompense.</p>
       <ol class="steps">
-        <li><div class="ico" aria-hidden="true">📋</div><h3>Tu choisis les routines</h3><p>Des modèles prêts à l'emploi ou tes propres routines, avec le nombre d'étoiles de chacune.</p></li>
-        <li><div class="ico" aria-hidden="true">✅</div><h3>Ton enfant coche</h3><p>Sur son propre téléphone, sans compte, ou sur le tien en mode enfant.</p></li>
+        <li><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#tab.routines"/></svg></div><h3>Tu choisis les routines</h3><p>Des modèles prêts à l'emploi ou tes propres routines, avec le nombre d'étoiles de chacune.</p></li>
+        <li><div class="ico" aria-hidden="true"><span class="ok-dot" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#ui.check"/></svg></span></div><h3>Ton enfant coche</h3><p>Sur son propre téléphone, sans compte, ou sur le tien en mode enfant.</p></li>
         <li><div class="ico" aria-hidden="true"><svg class="ic" role="img" aria-label="étoile" focusable="false"><use href="../img/icons-1.svg#mk.star"/></svg></div><h3>Un adulte valide</h3><p>Chaque routine validée rapporte ses étoiles. Les bonnes journées font pousser une fleur.</p></li>
         <li><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#1f381"/></svg></div><h3>Il choisit sa récompense</h3><p>Les étoiles s'échangent contre des récompenses, petites ou grandes, à son rythme.</p></li>
       </ol>
@@ -165,8 +169,8 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <ul class="rules">
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#ui.check"/></svg></span><div><strong>Un adulte valide</strong>Une étoile ne compte qu'une fois validée. Par défaut, ce que l'enfant coche est validé après minuit s'il n'a pas été refusé.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#badge.bonus"/></svg></span><div><strong>Pas besoin d'être parfait</strong>Une bonne journée, c'est au moins 75 % des étoiles du jour.</div></li>
-        <li><span aria-hidden="true">🌷</span><div><strong>Une fleur par quinzaine</strong>Plus belle selon le nombre de bonnes journées. Les fleurs forment un parterre chaque saison et un jardin chaque année scolaire.</div></li>
-        <li><span aria-hidden="true">⚖️</span><div><strong>Des récompenses à sa mesure</strong>Leur prix suit le rythme de chaque enfant.</div></li>
+        <li><span aria-hidden="true"><svg class="ic ic-tall" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#jardin.13.tulipe-rose"/></svg></span><div><strong>Une fleur par quinzaine</strong>Plus belle selon le nombre de bonnes journées. Les fleurs forment un parterre chaque saison et un jardin chaque année scolaire.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#ui.balance"/></svg></span><div><strong>Des récompenses à sa mesure</strong>Leur prix suit le rythme de chaque enfant.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#st.holiday"/></svg></span><div><strong>Les imprévus ne pénalisent pas</strong>Vacances ou repos : on met en pause, ces jours sont neutres.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#1f4f1"/></svg></span><div><strong>Pas de compte pour l'enfant</strong>Un code donné par un parent suffit pour connecter son téléphone.</div></li>
       </ul>
@@ -182,7 +186,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
           <a class="btn ghost" href="../guide/">Lire le mode d'emploi</a>
         </div>
         <div>
-          <h3>✉️ Contact</h3>
+          <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons-1.svg#ui.mail"/></svg> Contact</h3>
           <p>Une adresse de contact arrive bientôt.</p>
           <span class="soon">À venir</span>
         </div>

@@ -108,6 +108,10 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
 .why .ico .ic{width:44px;height:44px}
 .rules li > span .ic{width:32px;height:32px}
 .end h3 .ic{vertical-align:-.2em}
+.ok-dot{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--success);color:var(--on-success)}
+.steps .ico .ok-dot .ic{width:30px;height:30px}
+.ic-tall{width:auto;height:1.2em;aspect-ratio:200/264}
+.rules li > span .ic-tall{width:auto;height:40px}
 </style>
 </head>
 <body>
@@ -140,8 +144,8 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <h2>How it works</h2>
       <p class="sub">Four steps, from choosing the routines to the reward.</p>
       <ol class="steps">
-        <li><div class="ico" aria-hidden="true">📋</div><h3>You choose the routines</h3><p>Ready-made templates or your own routines, each with its number of stars.</p></li>
-        <li><div class="ico" aria-hidden="true">✅</div><h3>Your child ticks them off</h3><p>On their own phone, with no account, or on yours in child mode.</p></li>
+        <li><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#tab.routines"/></svg></div><h3>You choose the routines</h3><p>Ready-made templates or your own routines, each with its number of stars.</p></li>
+        <li><div class="ico" aria-hidden="true"><span class="ok-dot" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg></span></div><h3>Your child ticks them off</h3><p>On their own phone, with no account, or on yours in child mode.</p></li>
         <li><div class="ico" aria-hidden="true"><svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></div><h3>An adult approves</h3><p>Each approved routine earns its stars. Good days make a flower grow.</p></li>
         <li><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f381"/></svg></div><h3>They choose their reward</h3><p>Stars are exchanged for rewards, big or small, at their own pace.</p></li>
       </ol>
@@ -165,8 +169,8 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <ul class="rules">
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg></span><div><strong>An adult approves</strong>A star only counts once it is approved. By default, what the child ticks is approved after midnight unless it has been declined.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#badge.bonus"/></svg></span><div><strong>No need to be perfect</strong>A good day means at least 75% of the day's stars.</div></li>
-        <li><span aria-hidden="true">🌷</span><div><strong>One flower per fortnight</strong>More beautiful with each good day. The flowers make a flower bed each season and a garden each school year.</div></li>
-        <li><span aria-hidden="true">⚖️</span><div><strong>Rewards that fit the child</strong>Their price follows each child's pace.</div></li>
+        <li><span aria-hidden="true"><svg class="ic ic-tall" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#jardin.13.tulipe-rose"/></svg></span><div><strong>One flower per fortnight</strong>More beautiful with each good day. The flowers make a flower bed each season and a garden each school year.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.balance"/></svg></span><div><strong>Rewards that fit the child</strong>Their price follows each child's pace.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg></span><div><strong>The unexpected isn't penalised</strong>Holiday or rest: schedule a break, and those days are neutral.</div></li>
         <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f4f1"/></svg></span><div><strong>No account for the child</strong>A code given by a parent is enough to connect their phone.</div></li>
       </ul>
@@ -182,7 +186,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
           <a class="btn ghost" href="../../guide/en/">Read the user guide</a>
         </div>
         <div>
-          <h3>✉️ Contact</h3>
+          <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.mail"/></svg> Contact</h3>
           <p>A contact address is coming soon.</p>
           <span class="soon">Coming soon</span>
         </div>

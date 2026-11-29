@@ -6,13 +6,17 @@ import re, sys
 # emoji -> identifiant du dessin (mêmes choix que l'application : ⭐ mk.star, 🏖️ st.holiday, ⏸️ st.pause…)
 MAP = {"⭐": "mk.star", "⏸": "st.pause", "🏖": "st.holiday", "🌐": "ui.lang", "🔔": "ui.bell", "🌻": "1f33b", "⏰": "23f0",
        "📷": "ui.scan", "⚠": "ui.alert", "⏳": "st.wait", "✓": "ui.check", "✔": "ui.check", "✕": "ui.close", "💪": "badge.bonus",
-       "🎁": "1f381", "🐷": "1f437", "🤝": "1f91d", "📱": "1f4f1", "📖": "1f4d6"}
+       "📋": "tab.routines", "⚖": "ui.balance", "✉": "ui.mail", "🌷": "jardin.13.tulipe-rose", "✅": "ui.check", "🎁": "1f381", "🐷": "1f437", "🤝": "1f91d", "📱": "1f4f1", "📖": "1f4d6"}
 STAR = {"fr": "étoile", "en": "star", "ar": "نجمة"}   # nom accessible du dessin de l'étoile (le seul qui porte du sens seul)
 EMOJI = re.compile(r"[\U0001F000-\U0001FAFF☀-➿⭐⏰-⏿][️]?")
 
 
 def svg(e, up, lang):
-    i = MAP[e]; label = f' role="img" aria-label="{STAR[lang]}"' if e == "⭐" else ' aria-hidden="true"'
+    i = MAP[e]
+    if e == "✅":   # la case cochée de l'enfant : coche dans un rond --success (choix du pilote, Design 29/11/2026)
+        return f'<span class="ok-dot" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="{up}img/icons-1.svg#{i}"/></svg></span>'
+    if e == "🌷": return f'<svg class="ic ic-tall" aria-hidden="true" focusable="false"><use href="{up}img/icons-1.svg#{i}"/></svg>'
+    label = f' role="img" aria-label="{STAR[lang]}"' if e == "⭐" else ' aria-hidden="true"'
     return f'<svg class="ic"{label} focusable="false"><use href="{up}img/icons-1.svg#{i}"/></svg>'
 
 
