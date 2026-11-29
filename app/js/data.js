@@ -102,7 +102,14 @@ function parentCache() {
   const want = uid ? store.get(famKey(uid)) : null;
   return c && c.family && uid && (c.uid || c.me?.user_id) === uid && (!want || c.family.id === want) ? c : null;   // jamais le cache d'un autre compte ni d'une autre famille que la famille ouverte
 }
-function useParentCache(c) { const { uid, ...rest } = c; Object.assign(S, rest); if (c.week) Object.assign(WEEK, c.week); }
+function useParentCache(c) {
+  const { uid, ...rest } = c; Object.assign(S, rest);
+  if (!c.week) return;
+  const before = todayISO();   // DT05-08 : le jour affiché suit le fuseau de la famille, comme setWeek()
+  Object.assign(WEEK, c.week);
+  const now = todayISO();
+  if (now !== before) { if (S.day === before) S.day = now; if (S.lastToday === before) S.lastToday = now; }
+}
 // Écritures en cours : une lecture qui croise une écriture est ignorée (pas de retour en arrière visible).
 // Rechargement complet : relancé ; rechargement ciblé ou d'arrière-plan : abandonné, l'écriture en cours rechargera elle-même.
 let WRITES = 0, PENDING = 0;

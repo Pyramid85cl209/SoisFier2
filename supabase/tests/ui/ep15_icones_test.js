@@ -113,6 +113,12 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
   { const { page, ctx } = await open({ kids: 1, seen: true, tab: "family" });
     const cc = await page.evaluate(() => { childForm({ id: "k1", name: "X", emoji: "🐻", color: "#2E9E5B" }); const a = S.form.color; closeSheet(); childForm({ name: "", emoji: "🧒", color: "#123456" }); const b = S.form.color; closeSheet(); return [a, b, COLORS.includes(a), COLORS.includes(b)]; });
     ok("couleur ancienne ou inconnue : S.form.color est un des 6 codes", cc[2] && cc[3] && cc[0] === "#2E8B57", JSON.stringify(cc)); await ctx.close(); }
+  // KO-3 (DT05-08, R00-01 CA1) : cache parent d'une famille dans un autre fuseau : « aujourd'hui » suit ce fuseau (pas « Hier »)
+  { const { page, ctx } = await open({ kids: 1, seen: true });
+    const r = await page.evaluate(() => { const paris = todayISO(); const tz = ["Pacific/Kiritimati", "Pacific/Pago_Pago"].find(z => isoInTz(new Date()) !== new Intl.DateTimeFormat("en-CA", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+      WEEK.tz = "Europe/Paris"; S.day = S.lastToday = todayISO(); useParentCache({ uid: "u1", week: { start: 1, weekend: [6, 7], tz } });
+      return { paris, tz, day: S.day, last: S.lastToday, now: todayISO(), lbl: fmtDay(S.day), y: t("day.yesterday") }; });
+    ok("cache parent dans un autre fuseau : jour affiché = aujourd'hui de la famille, pas « Hier »", r.day === r.now && r.last === r.now && r.now !== r.paris && r.lbl !== r.y, JSON.stringify(r)); await ctx.close(); }
   // Polices et dessins servis par le site, aucun appel à Google (ST-04, C-09)
   const { page, ctx } = await open({ kids: 1, seen: true }); const reqs = [];
   page.on("request", q => reqs.push(q.url())); await page.reload(); await page.waitForTimeout(900);
