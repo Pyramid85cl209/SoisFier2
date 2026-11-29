@@ -335,7 +335,7 @@ A.scanSheet = async () => {
     <p id="sc-status" class="sc-status" role="status" aria-live="polite"></p>
     <div class="sheet-actions sc-actions">
       <label class="btn ghost sc-file">${t("scan.choose")}<input type="file" id="sc-file" accept="image/*" class="vh"></label>
-      <button class="btn" id="sc-shoot" data-act="scanShoot" disabled>📸 ${t("scan.shoot")}</button>
+      <button class="btn" id="sc-shoot" data-act="scanShoot" disabled>${ic("ui.scan")} ${t("scan.shoot")}</button>
     </div>
     <p class="sc-links"><button class="link" data-act="reportWeek">${t("scan.manual")}</button> · <button class="link" data-act="closeSheet">${t("btn.cancel")}</button></p>`);
   $("#sc-file", dlg).addEventListener("change", scanFile);

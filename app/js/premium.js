@@ -16,9 +16,11 @@ const ptag = () => isPremium() ? "" : ` <span class="ptag">${t("premium.tag")}</
 // Incitation : jamais côté enfant ; jamais pour une famille Premium ou fondatrice.
 // Pour l'instant, renvoie vers la section Premium du guide (web comme Play : le paiement Play viendra plus tard).
 const premiumHref = from => `${guideHref()}?from=${encodeURIComponent(from)}&ch=${CHANNEL}#premium`;
+// Dessin de chaque incitation Premium (clé de l'offre) ; remplace les clés « premium.*.emoji » (EP-15)
+const PREMIUM_IC = { children: "tab.family", adults: "tab.family", helpers: "tab.family", malus: "1f494", oneoff: "1f3af", garden: "tab.garden", badges: "tab.badges", holidays: "st.holiday", report: "ui.scan", reminder: "23f0" };
 function upsell(key, extra = {}) {
   if (S.screen === "child") return;
-  openSheet(`<div class="center"><div class="up-emo" aria-hidden="true">${t(`premium.${key}.emoji`)}</div><h2>${t(`premium.${key}.title`, extra)}</h2></div>
+  openSheet(`<div class="center"><div class="up-emo" aria-hidden="true">${ic(PREMIUM_IC[key] || "mk.premium")}</div><h2>${t(`premium.${key}.title`, extra)}</h2></div>
     <p>${t(`premium.${key}.text`, extra)}</p><p class="muted small">${t("premium.free")}</p>
     <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("premium.later")}</button><a class="btn" href="${premiumHref(key)}">${t("premium.see")}</a></div>`);
 }

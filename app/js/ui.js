@@ -43,7 +43,7 @@ function celebrate(big = false) {
   const c = document.createElement("canvas"); c.id = "confetti"; document.body.appendChild(c);
   const dpr = window.devicePixelRatio || 1; c.width = innerWidth * dpr; c.height = innerHeight * dpr;
   const x = c.getContext("2d"); x.scale(dpr, dpr);
-  const cols = ["#FFC233", "#E8484F", "#2E8B57", "#3D7BD9", "#FF8FB1"];
+  const cs = getComputedStyle(document.documentElement), cols = ["--accent", "--kid-2", "--kid-1", "--kid-3", "--ill-pink"].map(k => cs.getPropertyValue(k).trim());   // couleurs du thème lues sur la page (un canvas ne lit pas var())
   const P = Array.from({ length: big ? 130 : 55 }, () => ({
     x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .45, vx: (Math.random() - .5) * 9, vy: -Math.random() * 11 - 4,
     r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[(Math.random() * cols.length) | 0]
@@ -70,17 +70,19 @@ function render() {
 
 /* ---------- Langue et aide ---------- */
 const guideHref = () => curLang() === "fr" ? PATHS.guide : `${PATHS.guide}${curLang()}/`;
-const langBtn = () => `<button class="lang-btn" data-act="pickLang" aria-label="${t("lang.title")}">🌐</button>`;
+const langBtn = () => `<button class="lang-btn" data-act="pickLang" aria-label="${t("lang.title")}">${ic("ui.lang")}</button>`;
 const topButtons = (help = true) => `<div class="help-float">${langBtn()}${help ? `<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a>` : ""}</div>`;
 
 /* ---------- Connexion ---------- */
+// DT02-09 (F02-03 CA10) : prénom proposé en rejoignant une autre famille = celui de la famille ouverte (modifiable), à défaut celui du compte
+const myMemberName = () => { const me = (S.members || []).find(m => m.user_id === S.session?.user?.id); return (me && me.display_name) || S.session?.user?.user_metadata?.display_name || ""; };
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (S.screen === "auth" || (S.screen === "parent" && S.tab === "family")) render(); });
 const installBtn = () => installEvt ? `<button class="btn ghost wide" data-act="install">${t("auth.install")}</button>` : "";
 function renderAuth() {
   const m = S.authMode;
   app.innerHTML = `<main class="wrap auth">${topButtons()}
-    <div class="auth-hero">${plantSVG(4, "#E8484F", "SoisFier")}<h1>SoisFier</h1><p>${t("auth.tagline")}</p></div>
+    <div class="auth-hero">${plantSVG(4, "var(--kid-2)", "SoisFier")}<h1>SoisFier</h1><p>${t("auth.tagline")}</p></div>
     <div class="seg wide" role="tablist">
       <button role="tab" aria-selected="${m === "login"}" class="${m === "login" ? "on" : ""}" data-act="authMode" data-v="login">${t("auth.login")}</button>
       <button role="tab" aria-selected="${m === "signup"}" class="${m === "signup" ? "on" : ""}" data-act="authMode" data-v="signup">${t("auth.signup")}</button>
@@ -109,7 +111,7 @@ function renderOnboard() {
     ${limit ? `<div class="card"><h2>${t("onboard.create")}</h2><p role="status">${t("srv.family_limit")}</p></div>` : `<form class="card" novalidate><h2>${t("onboard.create")}</h2><label class="f">${t("onboard.familyName")}<input id="o-name" placeholder="${t("onboard.familyPlaceholder")}" maxlength="40"></label><label class="f">${t("onboard.iAm")}<select id="o-rel">${RELATIONS().map(k => `<option value="${k}">${t("rel." + k)}</option>`).join("")}</select></label>
     <p class="muted small"><span id="o-week">${esc(weekSummary(S.wk))}</span> <button type="button" class="link" data-act="editWeek" data-mode="onboard">${t("btn.edit")}</button></p>
     <button class="btn wide" data-act="createFamily">${t("btn.create")}</button></form>`}
-    <form class="card" novalidate><h2>${t("onboard.join")}</h2><label class="f">${t("onboard.inviteCode")}<input id="o-code" class="pin" maxlength="6" autocapitalize="characters" autocomplete="off"></label>
+    <form class="card" novalidate><h2>${t("onboard.join")}</h2><label class="f">${t("onboard.yourName")}<input id="o-dn" maxlength="40" value="${esc(myMemberName())}" autocomplete="off"></label><label class="f">${t("onboard.inviteCode")}<input id="o-code" class="pin" maxlength="6" autocapitalize="characters" autocomplete="off"></label>
     <button class="btn ghost wide" data-act="joinFamily">${t("onboard.joinBtn")}</button></form>
     <p class="center">${another ? `<button class="link" data-act="backFromOnboard">${t("btn.back")}</button> ` : ""}<button class="link" data-act="logout">${t("btn.logout")}</button></p></main>`;
 }

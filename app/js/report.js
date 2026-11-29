@@ -40,19 +40,19 @@ function repGrid() {
   const td = todayISO(), marks = REP.marks[REP.week], unsure = REP.unsure[REP.week], order = weekOrder();
   const body = MOMENTS().map(([k, l, , e]) => {
     const list = rs.filter(r => r.moment === k); if (!list.length) return "";
-    return `<h3 class="grp">${e} ${l}</h3>` + list.map(r => `<div class="rp-row"><div class="rp-name">${isHolidayR(r) ? "🏖️ " : ""}${esc(r.emoji)} ${esc(r.title)}</div><div class="rp-cells">${dates.map((d, i) => {
+    return `<h3 class="grp">${ic(e)} ${l}</h3>` + list.map(r => `<div class="rp-row"><div class="rp-name">${isHolidayR(r) ? ic("st.holiday") + " " : ""}${icFor("routine", r.emoji)} ${esc(r.title)}</div><div class="rp-cells">${dates.map((d, i) => {
       if (!due[i].has(r.id)) return `<span class="rp-off" aria-hidden="true"></span>`;
       const abbr = `<small aria-hidden="true">${t("days.abbr")[order[i] - 1]}</small>`;
-      if (repDone(r.id, d)) return `<button type="button" class="rp-c done" disabled aria-label="${esc(repLabel(r, order[i], "sAlready"))}">${abbr}<span class="rp-dot" aria-hidden="true">✓</span><small class="rp-tx" aria-hidden="true">${t("report.sAlready")}</small></button>`;
+      if (repDone(r.id, d)) return `<button type="button" class="rp-c done" disabled aria-label="${esc(repLabel(r, order[i], "sAlready"))}">${abbr}<span class="rp-dot" aria-hidden="true">${ic("ui.check")}</span><small class="rp-tx" aria-hidden="true">${t("report.sAlready")}</small></button>`;
       const future = d > td, on = marks.has(repKey(r.id, d)), uns = !on && unsure.has(repKey(r.id, d));
       const pend = !future && repPending(r.id, d);
       const label = (pend && !on ? t("report.cell", { routine: r.title, day: dayName(order[i]), state: t("report.pending") }) : repLabel(r, order[i], repState(on, future))) + (uns ? t("sep") + t("scan.unsure") : "");
-      return `<button type="button" class="rp-c ${on ? "on" : ""} ${uns ? "unsure" : ""} ${pend ? "pend" : ""}" data-act="repToggle" data-r="${r.id}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(label)}" ${future ? "disabled" : ""}>${abbr}<span class="rp-dot" aria-hidden="true">${on ? "✓" : uns ? "⚠️" : pend ? "⏳" : ""}</span>${pend ? `<small class="rp-tx" aria-hidden="true">${t("report.sPending")}</small>` : ""}</button>`;
+      return `<button type="button" class="rp-c ${on ? "on" : ""} ${uns ? "unsure" : ""} ${pend ? "pend" : ""}" data-act="repToggle" data-r="${r.id}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(label)}" ${future ? "disabled" : ""}>${abbr}<span class="rp-dot" aria-hidden="true">${on ? ic("ui.check") : uns ? "" : pend ? ic("st.wait") : ""}</span>${pend ? `<small class="rp-tx" aria-hidden="true">${t("report.sPending")}</small>` : ""}</button>`;
     }).join("")}</div></div>`).join("");
   }).join("");
   // Lignes de la feuille dont la routine est arrêtée depuis l'impression : grisées et signalées en texte, jamais reportées (CA15, DEC-12)
   const stopped = (REP.scan?.stopped || []).map(n => `<div class="rp-row rp-stopped"><div class="rp-name">${t("scan.line", { n: fmtNum(n) })}${t("sep")}${t("report.sStopped")}</div></div>`).join("");
-  return (unsure.size ? `<p class="rp-warn">⚠️ ${t("scan.unsureNote")}</p>` : "") + (body || `<p class="empty">${t("report.none")}</p>`) + stopped
+  return (unsure.size ? `<p class="rp-warn">${t("scan.unsureNote")}</p>` : "") + (body || `<p class="empty">${t("report.none")}</p>`) + stopped
     + (dates.some(d => d > td) ? `<p class="muted small">${t("report.futureNote")}</p>` : "");
 }
 // Bouton « Reporter » : nombre de coches de la semaine choisie ; inactif sans coche, en cours d'envoi ou hors ligne (DEC-07)
@@ -72,7 +72,7 @@ function repOpen(childId, scan) {
   REP.marks = { cur: cur.marks, prev: prev.marks }; REP.unsure = { cur: cur.unsure, prev: prev.unsure };
   const c = S.children.find(k => k.id === childId); if (!c) return;
   const pill = (k, label, on) => `<label class="rp-w ${on ? "on" : ""}"><input type="radio" name="rp-week" value="${k}" data-act="repWeek" class="vh" ${on ? "checked" : ""}>${label}</label>`;
-  openSheet(`<h2 id="rp-title" tabindex="-1">${esc(c.emoji)} ${esc(c.name)}</h2>
+  openSheet(`<h2 id="rp-title" tabindex="-1">${icFor("child", c.emoji)} ${esc(c.name)}</h2>
     <p class="muted small">${t(scan ? "scan.intro" : "report.intro")}</p>
     <div class="seg rp-weeks" role="radiogroup" aria-label="${t("report.weekLabel")}">${pill("cur", t("report.thisWeek"), true)}${pill("prev", t("report.lastWeek"), false)}</div>
     <p class="muted small" id="rp-date"></p>
@@ -95,7 +95,7 @@ A.reportWeek = () => {
   if (S.children.length === 1) return repOpen(S.children[0].id);
   const cur = curChild().id;
   openSheet(`<h2 id="rp-pick">${t("report.pickChild")}</h2>
-    <ul class="tpl" role="radiogroup" aria-labelledby="rp-pick">${S.children.map(c => `<li><label><input type="radio" name="rp-child" value="${c.id}" ${c.id === cur ? "checked" : ""}> ${esc(c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul>
+    <ul class="tpl" role="radiogroup" aria-labelledby="rp-pick">${S.children.map(c => `<li><label><input type="radio" name="rp-child" value="${c.id}" ${c.id === cur ? "checked" : ""}> ${icFor("child", c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul>
     <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.cancel")}</button><button class="btn" data-act="repPick">${t("report.continue")}</button></div>`);
 };
 A.repPick = () => { const v = $("input[name=rp-child]:checked", dlg); if (v) repOpen(v.value); };
@@ -109,7 +109,7 @@ A.repToggle = el => {
   el.classList.toggle("on", on); el.classList.remove("unsure"); el.setAttribute("aria-pressed", String(on));
   const pend = el.classList.contains("pend");
   el.setAttribute("aria-label", !on && pend ? t("report.cell", { routine: r.title, day: dayName(dow), state: t("report.pending") }) : repLabel(r, dow, repState(on, false)));
-  el.querySelector(".rp-dot").textContent = on ? "✓" : pend ? "⏳" : "";
+  el.querySelector(".rp-dot").textContent = on ? ic("ui.check") : pend ? ic("st.wait") : "";
   repSync();
 };
 A.repGo = async () => {
@@ -132,8 +132,8 @@ function repResult(childId, list) {
   if (!notes.length) { closeSheet(); return toast(msg); }
   const why = { already_done: t("report.sAlready"), not_due: t("report.sNotDue"), stopped: t("report.sStopped") };
   const c = S.children.find(k => k.id === childId);
-  openSheet(`<h2 id="rp-title" tabindex="-1">${c ? esc(c.emoji) + " " + esc(c.name) : ""}</h2><p role="status">${msg}</p>
-    <ul class="hist">${notes.map(x => { const r = S.routines.find(q => q.id === x.routine); return `<li><span>${r ? esc(r.emoji) + " " + esc(r.title) : why.stopped}</span><span class="muted">${fmtDate(x.day)}${r ? t("sep") + why[x.status] : ""}</span></li>`; }).join("")}</ul>
+  openSheet(`<h2 id="rp-title" tabindex="-1">${c ? icFor("child", c.emoji) + " " + esc(c.name) : ""}</h2><p role="status">${msg}</p>
+    <ul class="hist">${notes.map(x => { const r = S.routines.find(q => q.id === x.routine); return `<li><span>${r ? icFor("routine", r.emoji) + " " + esc(r.title) : why.stopped}</span><span class="muted">${fmtDate(x.day)}${r ? t("sep") + why[x.status] : ""}</span></li>`; }).join("")}</ul>
     <div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("btn.close")}</button></div>`);
   const h = $("#rp-title", dlg); if (h) h.focus();
 }

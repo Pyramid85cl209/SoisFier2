@@ -204,7 +204,7 @@ const txt = async p => (await p.locator("#toast").textContent()) || "";
   await shot(page, "choix-code-fr-clair");
   ok("6.4b « Valider » désactivé tant que 3 images ne sont pas choisies", await page.locator("#kd-ok").isDisabled());
   for (const i of [0, 1, 2]) await page.click(`.kimg[data-i="${i}"]`);
-  ok("6.5 suite choisie affichée au Parent et annoncée", (await page.locator("#kd-slots").textContent()).includes("🐶") && /Chien/.test(await page.locator("#kd-live").textContent()));
+  ok("6.5 suite choisie affichée au Parent et annoncée", (await page.locator("#kd-slots").innerHTML()).includes("#1f436") && /Chien/.test(await page.locator("#kd-live").textContent()));
   await page.click("#kd-ok"); await page.waitForTimeout(900);
   let sc = await calls(page, "set_child_code");
   ok("6.6 set_child_code : empreinte (sel, hash), jamais la suite", sc.length === 1 && sc[0].p_child === "k1" && sc[0].p_verifier.salt && sc[0].p_verifier.hash && !JSON.stringify(sc[0]).includes("0,1,2"), JSON.stringify(sc[0]).slice(0, 120));

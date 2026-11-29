@@ -7,8 +7,8 @@ A.newOneoff = el => {
   const saved = S.oneoffTpl, have = new Set(saved.map(x => x.title.toLowerCase()));
   const base = TPL_X.map((x, i) => ({ ...x, i })).filter(x => !have.has(x.t.toLowerCase()));
   openSheet(`<h2>${t("oneoff.for", { name: esc(c.name) })}</h2>
-    ${saved.length ? `<h3 class="grp">${t("oneoff.myTpl")}</h3><ul class="tpl">${saved.map(x => `<li><button class="pen" data-act="oneoffFrom" data-tpl="${x.id}"><span>${esc(x.emoji)} ${esc(x.title)}</span><span>${fmtNum(x.stars)} ⭐</span></button></li>`).join("")}</ul>` : ""}
-    ${base.length ? `<h3 class="grp">${t("common.suggestions")}</h3><ul class="tpl">${base.map(x => `<li><button class="pen" data-act="oneoffFrom" data-base="${x.i}"><span>${x.e} ${esc(x.t)}</span><span>${fmtNum(x.s)} ⭐</span></button></li>`).join("")}</ul>` : ""}
+    ${saved.length ? `<h3 class="grp">${t("oneoff.myTpl")}</h3><ul class="tpl">${saved.map(x => `<li><button class="pen" data-act="oneoffFrom" data-tpl="${x.id}"><span>${icFor("routine", x.emoji)} ${esc(x.title)}</span><span>${starN(fmtNum(x.stars))}</span></button></li>`).join("")}</ul>` : ""}
+    ${base.length ? `<h3 class="grp">${t("common.suggestions")}</h3><ul class="tpl">${base.map(x => `<li><button class="pen" data-act="oneoffFrom" data-base="${x.i}"><span>${icFor("routine", x.e)} ${esc(x.t)}</span><span>${starN(fmtNum(x.s))}</span></button></li>`).join("")}</ul>` : ""}
     <div class="sheet-actions"><button class="btn" data-act="oneoffFrom">${t("oneoff.createNew")}</button></div>`);
 };
 A.oneoffFrom = el => {
@@ -43,7 +43,7 @@ A.delOneoff = async el => {
   await reloadParent(t("common.deletedF"), ["r"]);
 };
 A.manageOneoffTpl = () => needPremium("oneoff") || openSheet(`<h2>${t("oneoff.tplTitle")}</h2><p class="muted">${t("oneoff.tplHelp")}</p>
-  ${S.oneoffTpl.length ? `<ul class="hist">${S.oneoffTpl.map(x => `<li><span>${esc(x.emoji)} ${esc(x.title)}</span><span class="muted">${t("oneoff.times", { n: x.use_count })}</span><button class="link" data-act="delOneoffTpl" data-id="${x.id}">${t("btn.delete")}</button></li>`).join("")}</ul>` : `<p class="empty">${t("oneoff.noTpl")}</p>`}
+  ${S.oneoffTpl.length ? `<ul class="hist">${S.oneoffTpl.map(x => `<li><span>${icFor("routine", x.emoji)} ${esc(x.title)}</span><span class="muted">${t("oneoff.times", { n: x.use_count })}</span><button class="link" data-act="delOneoffTpl" data-id="${x.id}">${t("btn.delete")}</button></li>`).join("")}</ul>` : `<p class="empty">${t("oneoff.noTpl")}</p>`}
   <div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("btn.close")}</button></div>`);
 A.delOneoffTpl = async el => { const { error } = await sb.from("oneoff_templates").delete().eq("id", el.dataset.id); if (error) throw error; await reloadParent(t("oneoff.tplDeleted"), ["ot"]); A.manageOneoffTpl(); };
 
@@ -52,12 +52,12 @@ A.pickPenChild = el => { S.currentChild = el.value; A.breakStar(); };
 A.breakStar = () => {
   if (needPremium("malus")) return;
   const c = curChild(), v = viewFor(c);
-  const pick = S.children.length > 1 ? `<label class="f">${t("malus.child")}<select id="pen-child" onchange="A.pickPenChild(this)">${S.children.map(k => `<option value="${k.id}" ${k.id === c.id ? "selected" : ""}>${esc(k.emoji + " " + k.name)}</option>`).join("")}</select></label>` : "";
+  const pick = S.children.length > 1 ? `<label class="f">${t("malus.child")}<select id="pen-child" onchange="A.pickPenChild(this)">${S.children.map(k => `<option value="${k.id}" ${k.id === c.id ? "selected" : ""}>${icFor("child", k.emoji) + " " + esc(k.name)}</option>`).join("")}</select></label>` : "";
   if (v.balance <= 0 && !pick) return toast(t("malus.nothingToBreak", { name: c.name }), true);
   const n13 = `${[1, 2, 3].map(n => `<option value="${n}">${fmtNum(n)}</option>`).join("")}`;
-  openSheet(`<h2>${brokenStar(26)} ${t("malus.break")}</h2>${pick}
+  openSheet(`<h2>${ic("mk.broken", "", "bstar")} ${t("malus.break")}</h2>${pick}
     <p class="muted">${t("malus.breakHelp", { name: esc(c.name), n: v.balance })}</p>
-    ${S.penalties.length ? `<ul class="tpl">${S.penalties.map(p => `<li><button class="pen" data-act="applyPenalty" data-id="${p.id}"><span>${esc(p.emoji)} ${esc(p.title)}</span><span aria-label="${t("kid.starsAria", { n: p.stars })}">${brokenStar(18).repeat(p.stars)}</span></button></li>`).join("")}</ul>`
+    ${S.penalties.length ? `<ul class="tpl">${S.penalties.map(p => `<li><button class="pen" data-act="applyPenalty" data-id="${p.id}"><span>${icFor("penalty", p.emoji)} ${esc(p.title)}</span><span aria-label="${t("kid.starsAria", { n: p.stars })}">${ic("mk.broken", "", "bstar").repeat(p.stars)}</span></button></li>`).join("")}</ul>`
       : `<p class="empty">${t("malus.noPreset")}</p>`}
     <h3 class="grp">${t("malus.otherReason")}</h3>
     <div class="f two"><label>${t("malus.reason")}<input id="pen-title" maxlength="60" placeholder="${t("malus.reasonPlaceholder")}"></label><label>${t("form.stars")}<select id="pen-stars">${n13}</select></label></div>
@@ -85,8 +85,8 @@ A.penaltyCatalog = el => {
   const have = new Set(S.penalties.map(p => p.title.toLowerCase()));
   const sugg = TPL_P.map((x, i) => ({ ...x, i })).filter(x => !have.has(x.t.toLowerCase()));
   openSheet(`<h2>${t("malus.catalog")}</h2><p class="muted">${t("malus.catalogHelp")}</p>
-    ${S.penalties.length ? `<ul class="hist">${S.penalties.map(p => `<li><span>${esc(p.emoji)} ${esc(p.title)}</span><span>${fmtNum(p.stars)} ⭐</span><button class="link" data-act="delPenalty" data-id="${p.id}" aria-label="${t("a11y.delete", { name: p.title })}">${t("btn.delete")}</button></li>`).join("")}</ul>` : ""}
-    ${sugg.length ? `<h3 class="grp">${t("common.suggestions")}</h3><ul class="tpl">${sugg.map(x => `<li><label><input type="checkbox" value="${x.i}"><span>${x.e} ${esc(x.t)} (${fmtNum(x.s)} ⭐)</span></label></li>`).join("")}</ul>` : ""}
+    ${S.penalties.length ? `<ul class="hist">${S.penalties.map(p => `<li><span>${icFor("penalty", p.emoji)} ${esc(p.title)}</span><span>${starN(fmtNum(p.stars))}</span><button class="link" data-act="delPenalty" data-id="${p.id}" aria-label="${t("a11y.delete", { name: p.title })}">${t("btn.delete")}</button></li>`).join("")}</ul>` : ""}
+    ${sugg.length ? `<h3 class="grp">${t("common.suggestions")}</h3><ul class="tpl">${sugg.map(x => `<li><label><input type="checkbox" value="${x.i}"><span>${icFor("penalty", x.e)} ${esc(x.t)} (${starN(fmtNum(x.s))})</span></label></li>`).join("")}</ul>` : ""}
     <h3 class="grp">${t("malus.createTitle")}</h3>
     <div class="f two"><label>${t("malus.reason")}<input id="np-title" maxlength="60"></label><label>${t("form.stars")}<select id="np-stars">${[1, 2, 3].map(n => `<option value="${n}">${fmtNum(n)}</option>`).join("")}</select></label></div>
     <div class="sheet-actions"><button class="btn ghost" data-act="${S.penFrom === "family" ? "closeSheet" : "breakStar"}">${t("btn.back")}</button><button class="btn" data-act="savePenalties">${t("btn.save")}</button></div>`);
@@ -107,14 +107,14 @@ A.delPenalty = async el => {
 // Routines
 A.newRoutine = () => routineForm(null);
 A.editRoutine = el => routineForm(S.routines.find(r => r.id === el.dataset.id));
-A.pickEmoji = el => { const t = $("#" + (el.dataset.target || "f-emoji")); if (t) t.value = el.dataset.e; $$(".emo-box .emo", dlg).forEach(b => b.classList.toggle("on", b === el)); };
+A.pickEmoji = el => { const t = $("#" + (el.dataset.target || "f-emoji")); if (t) t.value = el.dataset.e; $$(".emo-box .emo", dlg).forEach(b => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", String(b === el)); }); };
 A.seg = el => { S.form[el.dataset.group] = el.dataset.v; $$("button", el.parentElement).forEach(b => { const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); };
 const syncDays = () => $$(".day", dlg).forEach(b => { const on = S.form.days.includes(+b.dataset.v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
 A.toggleDay = el => { const v = +el.dataset.v; S.form.days = S.form.days.includes(v) ? S.form.days.filter(d => d !== v) : [...S.form.days, v]; syncDays(); };
 A.daysPreset = el => { S.form.days = { all: [1, 2, 3, 4, 5, 6, 7], week: workDays(), we: weekendDays() }[el.dataset.v]; syncDays(); };
 // « Pour » (DEC-09) : à partir de deux enfants, hors vacances, la routine ou les modèles vont aux enfants cochés ; l'enfant affiché est coché d'office (au moins un reste coché)
 const forField = (firstId, id) => S.children.length < 2 || S.hctx ? "" : `<div class="f"><span id="${id}">${t("form.for")}</span><div class="chips wrap" role="group" aria-labelledby="${id}">${S.children.map(c =>
-  `<button type="button" class="chip for-chip ${c.id === firstId ? "on" : ""}" style="--c:${esc(c.color)};--cc:${esc(chipColor(c.color))}" aria-pressed="${c.id === firstId}" data-act="forToggle" data-id="${c.id}"><span aria-hidden="true">${esc(c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div></div>`;
+  `<button type="button" class="chip for-chip ${c.id === firstId ? "on" : ""}" style="--c:${kidVar(c.color)}" aria-pressed="${c.id === firstId}" data-act="forToggle" data-id="${c.id}"><span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div></div>`;
 const forIds = () => { const on = $$(".for-chip.on", dlg).map(b => b.dataset.id); return on.length ? S.children.map(c => c.id).filter(i => on.includes(i)) : [S.currentChild]; };
 A.forToggle = el => {
   if (el.classList.contains("on") && $$(".for-chip.on", dlg).length < 2) return;
@@ -161,12 +161,12 @@ function tplList(ids, checked) {
     return `<h3 class="grp">${t("tpl.cat." + k)}</h3><ul class="tpl">${list.map(x => {
       const by = ids.filter(i => hasTpl(have[i], x)), all = by.length === ids.length, part = !all && by.length > 0;
       const note = all ? t("sep") + t("common.alreadyAdded") : part ? t("sep") + t("quick.hadFor", { names: by.map(i => `<bdi>${esc(S.children.find(c => c.id === i).name)}</bdi>`).join(t("sep")) }) : "";
-      return `<li><label class="${all ? "had" : ""}"><input type="checkbox" value="${x.i}" ${all ? "disabled" : ""} ${!all && checked.has(x.i) ? "checked" : ""}><span>${x.e} ${esc(x.t)}${x.b ? " " + t("routine.bonusTag") : ""}${t("sep")}${momentLabel(x.m)}${x.d ? t("sep") + lower(t("days.week")) : ""}${note}</span></label></li>`; }).join("")}</ul>`;
+      return `<li><label class="${all ? "had" : ""}"><input type="checkbox" value="${x.i}" ${all ? "disabled" : ""} ${!all && checked.has(x.i) ? "checked" : ""}><span>${icFor("routine", x.e)} ${esc(x.t)}${x.b ? " " + t("routine.bonusTag") : ""}${t("sep")}${momentLabel(x.m)}${x.d ? t("sep") + lower(t("days.week")) : ""}${note}</span></label></li>`; }).join("")}</ul>`;
   }).join("");
 }
 A.routineTemplates = () => {
   const c = curChild();
-  openSheet(`<h2>${S.hctx ? "🏖️ " : ""}${t("routine.tplFor", { name: esc(c.name) })}</h2>${S.hctx ? `<p class="muted">${t("hol.tplHelp")}</p>` : `<p><button class="btn ghost sm" data-act="quickStart" data-id="${c.id}">⚡ ${t("quick.open")}</button></p>`}${forField(c.id, "for-l")}
+  openSheet(`<h2>${S.hctx ? ic("st.holiday") + " " : ""}${t("routine.tplFor", { name: esc(c.name) })}</h2>${S.hctx ? `<p class="muted">${t("hol.tplHelp")}</p>` : `<p><button class="btn ghost sm" data-act="quickStart" data-id="${c.id}">${ic("st.timer")} ${t("quick.open")}</button></p>`}${forField(c.id, "for-l")}
     <div id="tpl-list">${tplList([c.id], new Set())}</div><div class="sheet-actions"><button class="btn" data-act="addRoutineTpl">${t("common.addSelection")}</button></div>`);
   dlg.onForChange = () => { const keep = new Set($$("#tpl-list input:checked", dlg).map(i => +i.value)); $("#tpl-list").innerHTML = tplList(forIds(), keep); };
 };
@@ -182,7 +182,7 @@ A.addRoutineTpl = async () => {
   await afterHolidayEdit(t("routine.addedN", { n: rows.length }), !!S.hctx);
 };
 // Ligne de routine d'un modèle : ni catégorie ni tranche d'âge enregistrées (DEC-03, DEC-08)
-const tplRow = (x, cid, position) => ({ family_id: S.family.id, child_id: cid, title: x.t, emoji: x.e, moment: x.m, place: x.p != null ? PLACES()[x.p] : null,
+const tplRow = (x, cid, position) => ({ family_id: S.family.id, child_id: cid, title: x.t, emoji: x.e, moment: x.m, place: x.p != null ? PLACE_KEYS[x.p] : null,
   stars: x.s || 1, days: tplDays(x.d), is_bonus: !!x.b, timer_minutes: x.tm || null, position, holiday_period_id: S.hctx || null, template_key: x.k });
 
 // Démarrage rapide par âge (F04-10, R04-12, ADR-56) : la tranche sert à choisir l'ensemble et n'est jamais enregistrée
@@ -195,7 +195,7 @@ A.quickSelf = el => { S.currentChild = el.dataset.id; A.routineTemplates(); };
 A.quickAge = el => {
   const c = S.children.find(k => k.id === el.dataset.id), st = STARTERS[+el.dataset.i], haveR = haveTitles(c.id), haveW = haveRewards();
   const rs = st.r.map(k => TPL_R.findIndex(x => x.k === k)), ws = st.w.map(k => TPL_W.findIndex(x => x.k === k));
-  const line = (x, had, extra) => `<li><label class="${had ? "had" : ""}"><input type="checkbox" class="${extra.cls}" value="${extra.i}" ${had ? "disabled" : "checked"}><span>${x.e} ${esc(x.t)}${t("sep")}${extra.note}${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`;
+  const line = (x, had, extra) => `<li><label class="${had ? "had" : ""}"><input type="checkbox" class="${extra.cls}" value="${extra.i}" ${had ? "disabled" : "checked"}><span>${icFor(extra.cls === "qw" ? "reward" : "routine", x.e)} ${esc(x.t)}${t("sep")}${extra.note}${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`;
   openSheet(`<h2>${t("quick.setTitle", { name: `<bdi>${esc(c.name)}</bdi>`, age: t("quick.age." + el.dataset.i) })}</h2>
     <h3 class="grp">${t("quick.routines")}</h3><ul class="tpl">${rs.map(i => line(TPL_R[i], hasTpl(haveR, TPL_R[i]), { cls: "qr", i, note: momentLabel(TPL_R[i].m) })).join("")}</ul>
     <h3 class="grp">${t("quick.rewards")}</h3><ul class="tpl">${ws.map(i => line(TPL_W[i], hasTpl(haveW, TPL_W[i]), { cls: "qw", i, note: t(`tier.${TPL_W[i].tier}.name`) })).join("")}</ul>
@@ -278,7 +278,7 @@ A.rewardTemplates = () => {
   if (!ids.some(hasRhythm)) return noRhythmSheet([c.id]);   // DEC-47 : message à la place de la liste
   const pr = tplPrices(new Set());
   openSheet(`<h2>${t("reward.tplTitle")}</h2><p class="muted">${hasRhythm(c.id) ? t("reward.tplHelp", { name: esc(c.name), n: fmtNum(Math.round(rhythmOf(c.id) * 10) / 10) }) : t("reward.tplHelpNoRhythm", { name: esc(c.name) })}</p>
-    ${TIERS().filter(([k]) => k !== "event").map(([k, l, d]) => `<h3 class="tier-h">${l}<small>${d}</small></h3><ul class="tpl">${TPL_W.map((x, i) => ({ ...x, i })).filter(x => x.tier === k).map(x => { const had = hasTpl(have, x); return `<li><label class="${had ? "had" : ""}"><input type="checkbox" value="${x.i}" ${had ? "disabled" : ""}><span>${x.e} ${esc(x.t)} <span class="tp" data-i="${x.i}">${tplPriceText(pr[x.i], c)}</span>${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`; }).join("")}</ul>`).join("")}
+    ${TIERS().filter(([k]) => k !== "event").map(([k, l, d]) => `<h3 class="tier-h">${l}<small>${d}</small></h3><ul class="tpl">${TPL_W.map((x, i) => ({ ...x, i })).filter(x => x.tier === k).map(x => { const had = hasTpl(have, x); return `<li><label class="${had ? "had" : ""}"><input type="checkbox" value="${x.i}" ${had ? "disabled" : ""}><span>${icFor("reward", x.e)} ${esc(x.t)} <span class="tp" data-i="${x.i}">${tplPriceText(pr[x.i], c)}</span>${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`; }).join("")}</ul>`).join("")}
     <h3 class="tier-h">${t("tier.event.name")}<small>${t("tier.event.hint")}</small></h3><p class="muted">${t("reward.eventHelp")}</p>
     <div class="sheet-actions"><button class="btn ghost" data-act="newEvent">${t("reward.createEvent")}</button><button class="btn" data-act="addRewardTpl">${t("common.addSelection")}</button></div>`);
   // F06-02 CA9 : à chaque case cochée ou décochée, les prix affichés sont recalculés

@@ -22,7 +22,8 @@ def C(name, i):
 
 def fixtures():
     tr = json.load(open(f"{ROOT}/app/i18n/{LG}.json", encoding="utf-8"))
-    R, Wd, P, X, places = tr["tpl"]["r"], tr["tpl"]["w"], tr["tpl"]["p"], tr["tpl"]["x"], tr["places"]
+    R, Wd, P, X = tr["tpl"]["r"], tr["tpl"]["w"], tr["tpl"]["p"], tr["tpl"]["x"]
+    places = ["bedroom", "bathroom", "kitchen", "living", "hallway", "outside", "school"]   # EP-15 : le lieu enregistré est une clé (ADR-62)
     def routine(i, key, e, m, stars=1, days=(1, 2, 3, 4, 5, 6, 7), place=None, tm=None, bonus=False):
         return dict(id=f"R{i}", family_id="F", child_id="C1", title=R[key], emoji=e, moment=m, stars=stars, days=list(days), is_bonus=bonus,
                     timer_minutes=tm, place=places[place] if place is not None else None, kind="regular", active=True, created_at="2026-09-01T08:00:00Z", position=i)
@@ -47,7 +48,7 @@ async def route(r):
     body = open(f, "rb").read()
     if path == "js/config.js":
         body = body.decode().replace("__SUPABASE_URL__", "https://x.supabase.co").replace("__SUPABASE_KEY__", "k").encode()
-    ct = "text/html" if f.endswith(".html") else "application/json" if f.endswith(".json") else "text/css" if f.endswith(".css") else "image/png" if f.endswith(".png") else "application/javascript"
+    ct = "text/html" if f.endswith(".html") else "application/json" if f.endswith(".json") else "text/css" if f.endswith(".css") else "image/png" if f.endswith(".png") else "image/svg+xml" if f.endswith(".svg") else "font/woff2" if f.endswith(".woff2") else "application/javascript"
     await r.fulfill(body=body, content_type=ct)
 
 class Shots:

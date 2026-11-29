@@ -49,7 +49,7 @@ A.forgot = async () => {
 };
 A.closeSheet = () => closeSheet();
 // Langue : choisie sur l'appareil ; enregistrée aussi pour le membre connecté et pour les rappels de cet appareil
-A.pickLang = () => openSheet(`<h2>${t("lang.title")}</h2><ul class="tpl">${LANGS.map(l => `<li><button class="pen" data-act="setLang" data-v="${l}" lang="${l}"><span>${t("lang." + l)}${REVIEW.includes(l) ? ` <small class="muted">(${t("lang.toReview")})</small>` : ""}</span><span>${l === curLang() ? "✓" : ""}</span></button></li>`).join("")}</ul>
+A.pickLang = () => openSheet(`<h2>${t("lang.title")}</h2><ul class="tpl">${LANGS.map(l => `<li><button class="pen" data-act="setLang" data-v="${l}" lang="${l}"><span>${t("lang." + l)}${REVIEW.includes(l) ? ` <small class="muted">(${t("lang.toReview")})</small>` : ""}</span><span>${l === curLang() ? ic("ui.check") : ""}</span></button></li>`).join("")}</ul>
   <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.close")}</button></div>`);
 // Enregistre la langue de l'appareil pour le membre connecté et pour les rappels de ce téléphone (DT13-03 : avec 🌐 et à la connexion) ; un échec est sans suite
 async function saveLang() {
@@ -81,7 +81,7 @@ const introAddsChild = () => S.screen === "parent" && isParent() && !S.children.
 function introView(i) {
   const n = i + 1, last = i === INTRO_N - 1;
   const cta = last ? `<button class="btn" data-act="introEnd" data-autofocus>${t(introAddsChild() ? "intro.addChild" : "intro.start")}</button>` : `<button class="btn" data-act="introNext" data-autofocus>${t("intro.next")}</button>`;
-  openSheet(`<div class="intro"><div class="intro-art">${plantSVG([0, 1, 3, 5][i], "#E58358", t("intro.a" + n))}</div>
+  openSheet(`<div class="intro"><div class="intro-art">${plantSVG([0, 1, 3, 5][i], "var(--kid-1)", t("intro.a" + n))}</div>
     <h2>${t("intro.t" + n)}</h2><p>${t("intro.x" + n)}</p><p class="muted small">${t("intro.step", { i: n, n: INTRO_N })}</p>
     <div class="sheet-actions">${i > 0 ? `<button class="btn ghost" data-act="introBack">${t("intro.back")}</button>` : ""}${cta}${last ? "" : `<button class="btn ghost" data-act="closeSheet">${t("intro.skip")}</button>`}</div></div>`);
   const f = dlg.querySelector("[data-autofocus]"); if (f) f.focus();
@@ -132,7 +132,7 @@ A.createFamily = async () => {
 };
 A.joinFamily = async () => {
   const code = $("#o-code").value.trim(); if (code.length < 6) return toast(t("pair.need6"), true);
-  const { data, error } = await sb.rpc("join_family", { p_code: code, p_display_name: S.session.user.user_metadata?.display_name || "" }); if (error) throw error;
+  const { data, error } = await sb.rpc("join_family", { p_code: code, p_display_name: ($("#o-dn") && $("#o-dn").value.trim()) || myMemberName() }); if (error) throw error;
   if (!data) throw new Error("SF:bad_code");   // EP-09 : le serveur répond « vide » pour un code faux (l'échec reste compté)
   if (S.family) return openFamilyNow(data, "onboard.joined");   // R01-07 CA5 : la famille rejointe s'ouvre, l'autre reste
   store.set(famKey(S.session.user.id), data);
@@ -202,7 +202,7 @@ A.toggleAuto = async el => {
 function bloomCeremony(f) {
   const c = S.cs ? S.cs.child : null;
   const nm = SP[f.species] ? spName(f.species) : t("bloom.yourFlower");
-  openSheet(`<div class="center"><h2>${t("bloom.title")}</h2><div style="max-width:220px;margin:0 auto">${stageSVG(13, f.species, c ? c.color : "#E58358", nm, f.grade)}</div>
+  openSheet(`<div class="center"><h2>${t("bloom.title")}</h2><div style="max-width:220px;margin:0 auto">${stageSVG(13, f.species, c ? kidVar(c.color) : "var(--kid-1)", nm, f.grade)}</div>
     <p class="grade">${GRADE_NAME[f.grade]}</p><p>${t("bloom.text", { name: esc(nm), season: SEASON_NAME[f.season] })}</p>
     <div class="sheet-actions" style="justify-content:center"><button class="btn" data-act="closeSheet">${t("bloom.see")}</button></div></div>`);
   celebrate(f.grade >= 2); S.ctab = "garden"; render();
@@ -211,17 +211,17 @@ function bloomCeremony(f) {
 function badgeTeaser(c) {
   if (isPremium()) return "";
   const v = viewFor(c), free = BADGES.filter(b => FREE_BADGE(b.k)), got = free.filter(b => hasBadge(v, b)).length, more = BADGES.length - free.length;
-  return `<button class="teaser" data-act="upsell" data-key="badges" data-n="${more}"><span aria-hidden="true">🏅</span><span><b>${t("premium.badges.title", { n: more })}</b><small>${t("premium.badgesGot", { n: got, total: free.length, name: esc(c.name) })}</small></span></button>`;
+  return `<button class="teaser" data-act="upsell" data-key="badges" data-n="${more}"><span aria-hidden="true">${ic("tab.badges")}</span><span><b>${t("premium.badges.title", { n: more })}</b><small>${t("premium.badgesGot", { n: got, total: free.length, name: esc(c.name) })}</small></span></button>`;
 }
 A.showGarden = el => {
   const c = S.children.find(k => k.id === el.dataset.id), gd = S.gardens[c.id]; if (!gd) return;
   const n = gardenNow(gd), se = seasonOfISO(gd.today), yr = gardenYearOfISO(gd.today), fl = gd.flowers || [];
   openSheet(`<h2>${t("garden.gardenOf", { name: esc(c.name) })}</h2>
-    <div class="scene" style="max-width:240px;margin:0 auto">${stageSVG(n.stage, n.species, c.color)}<p>${n.waiting ? t("garden.firstFromDot", { date: fmtLong(n.start) }) : t("garden.status", { stage: STAGE_NAME[n.stage], d: n.dayIdx, len: n.len, n: n.good, date: fmtLong(n.end) })}</p></div>
+    <div class="scene" style="max-width:240px;margin:0 auto">${stageSVG(n.stage, n.species, kidVar(c.color))}<p>${n.waiting ? t("garden.firstFromDot", { date: fmtLong(n.start) }) : t("garden.status", { stage: STAGE_NAME[n.stage], d: n.dayIdx, len: n.len, n: n.good, date: fmtLong(n.end) })}</p></div>
     ${dots14(gd)}
     <h3 class="grp">${t("garden.bedOf", { season: SEASON_NAME[se] })}</h3><div class="scene">${parterreSVG(se, fl.filter(f => f.season === se && f.garden_year === yr), true)}</div>
     ${isPremium() ? `<h3 class="grp">${t("garden.gardenYear", { year: yr })}</h3><div class="scene">${gardenSVG(c.name, yr, fl.filter(f => f.garden_year === yr), { season: se })}</div>`
-      : `<button class="teaser" data-act="upsell" data-key="garden" data-n="${fl.filter(f => f.garden_year === yr).length}" data-y="${esc(yr)}"><span aria-hidden="true">🏞️</span><span><b>${t("premium.garden.title", { n: fl.filter(f => f.garden_year === yr).length, year: yr })}</b><small>${t("premium.tag")}</small></span></button>`}
+      : `<button class="teaser" data-act="upsell" data-key="garden" data-n="${fl.filter(f => f.garden_year === yr).length}" data-y="${esc(yr)}"><span aria-hidden="true">${ic("tab.garden")}</span><span><b>${t("premium.garden.title", { n: fl.filter(f => f.garden_year === yr).length, year: yr })}</b><small>${t("premium.tag")}</small></span></button>`}
     ${badgeTeaser(c)}
     <div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("btn.close")}</button></div>`);
 };
@@ -238,8 +238,8 @@ const reasonSelect = cur0 => { const cur = cur0 === "sick" ? "rest" : cur0; retu
 A.cAnyway = () => { S.kidAnyway = todayISO(); render(); };
 A.newPause = () => {
   const td = todayISO();
-  openSheet(`<h2>⏸️ ${t("pause.new")}</h2><p class="muted">${t("pause.during")}</p>
-    <div class="f"><span>${t("family.children")}</span><ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${esc(c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul></div>
+  openSheet(`<h2>${ic("st.pause")} ${t("pause.new")}</h2><p class="muted">${t("pause.during")}</p>
+    <div class="f"><span>${t("family.children")}</span><ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${icFor("child", c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul></div>
     <div class="f two"><label>${t("pause.from")}<input type="date" id="pz-from" value="${td}"></label><label>${t("pause.to")}<input type="date" id="pz-to" value="${addDays(td, 6)}"></label></div>
     ${reasonSelect("rest")}
     <div class="sheet-actions"><button class="btn" data-act="savePause">${t("btn.save")}</button></div>`);
@@ -256,7 +256,7 @@ A.editPause = el => {
   const p = (S.pauses || []).find(x => x.id === el.dataset.id); if (!p) return;
   const c = S.children.find(k => k.id === p.child_id) || { emoji: "", name: "" }, td = todayISO(), locked = pauseLocked(p);
   const help = locked ? t("pause.lockedHelp") : p.start_day < td ? t("pause.graceHelp") : "";
-  openSheet(`<h2>⏸️ ${t("pause.edit")}</h2><p class="muted">${esc(c.emoji + " " + c.name)}${t("sep")}${t("pause.state." + holState(p))}</p>
+  openSheet(`<h2>${ic("st.pause")} ${t("pause.edit")}</h2><p class="muted">${icFor("child", c.emoji) + " " + esc(c.name)}${t("sep")}${t("pause.state." + holState(p))}</p>
     ${help ? `<p class="muted small">${help}</p>` : ""}
     <div class="f two"><label>${t("pause.from")}<input type="date" id="pz-from" value="${p.start_day}" ${locked ? "disabled" : ""}></label><label>${t("pause.to")}<input type="date" id="pz-to" value="${p.end_day}" ${locked ? `min="${addDays(td, -1)}"` : ""}></label></div>
     ${reasonSelect(p.reason)}

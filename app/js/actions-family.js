@@ -39,12 +39,12 @@ A.cRedeem = async el => {
   const { error } = await sb.rpc("child_redeem", { p_token: store.get("childToken"), p_child: S.cs.child.id, p_reward: w.id });
   if (error) { if (isNetErr(error)) return toast(t("kid.needInternet"), true); throw error; }
   celebrate(true); await loadChild();
-  openSheet(`<h2>${t("kid.bravo")} ${esc(w.emoji)}</h2><p>${t("kid.showParents", { title: esc(w.title) })}</p><div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("kid.super")}</button></div>`);
+  openSheet(`<h2>${t("kid.bravo")} ${icFor("reward", w.emoji)}</h2><p>${t("kid.showParents", { title: esc(w.title) })}</p><div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("kid.super")}</button></div>`);
 };
 A.cTimer = el => {
   const r = S.cs.routines.find(x => x.id === el.dataset.id); const total = r.timer_minutes * 60; let left = total; let iv;
   const C = 2 * Math.PI * 92;
-  openSheet(`<div class="timer"><h2>${esc(r.emoji)} ${esc(r.title)}</h2><p>${t("timer.go")}</p>
+  openSheet(`<div class="timer"><h2>${icFor("routine", r.emoji)} ${esc(r.title)}</h2><p>${t("timer.go")}</p>
     <svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="none" stroke="var(--line)" stroke-width="18"/>
     <circle id="tc" cx="110" cy="110" r="92" fill="none" stroke="var(--sun)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg>
     <div class="tleft" id="tl" role="timer">${Math.floor(left / 60)}:${pad(left % 60)}</div>
@@ -57,7 +57,7 @@ A.cTimer = el => {
     if (left <= 0) { stop(); tl.textContent = t("timer.over"); $("#t-done").textContent = t("timer.doneAnyway"); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
   }, 1000);
   $("#t-stop").onclick = () => { stop(); closeSheet(); };
-  $("#t-done").onclick = () => { stop(); closeSheet(); childToggle(r.id, true, left > 0 ? "timer" : "child"); if (left > 0) toast(t("timer.success")); };
+  $("#t-done").onclick = () => { stop(); closeSheet(); childToggle(r.id, true, left > 0 ? "timer" : "child"); if (left > 0) toast(tp("timer.success")); };
   dlg.addEventListener("close", stop, { once: true });
 };
 A.sound = el => store.set("sound", el.checked);
@@ -67,7 +67,7 @@ A.sound = el => store.set("sound", el.checked);
 A.cReminders = el => {
   if (store.get("childFromParent")) return;   // Mode enfant ici : pas de rappels (DT11-08)
   const ask = el && el.ask, pushOn = store.get("cpushOn", false), ct = store.get("cpushTimes", ["07:30", "18:00"]);
-  openSheet(`<div id="rem-sheet"><h2>🔔 ${t("kid.reminders")}</h2><p class="muted">${ask ? t("kid.remindersAsk") : t("kid.remindersHelp")}</p>
+  openSheet(`<div id="rem-sheet"><h2>${ic("ui.bell")} ${t("kid.reminders")}</h2><p class="muted">${ask ? t("kid.remindersAsk") : t("kid.remindersHelp")}</p>
     <div class="f two"><label>${t("kid.remindMorning")}<input type="time" id="t1" max="23:45" value="${esc(ct[0] || "")}"></label><label>${t("kid.remindEvening")}<input type="time" id="t2" max="23:45" value="${esc(ct[1] || "")}"></label></div>
     ${ask ? "" : `<label class="check"><input type="checkbox" id="snd" data-act="sound" ${store.get("sound", true) ? "checked" : ""}> ${t("kid.sound")}</label>`}
     <div class="sheet-actions">${ask ? `<button class="btn ghost" data-act="closeSheet">${t("kid.later")}</button>` : pushOn ? `<button class="btn ghost" data-act="pushOff">${t("btn.disable")}</button>` : ""}<button class="btn" data-act="pushChild">${pushOn ? t("push.update") : t("push.enable")}</button></div></div>`);
@@ -166,7 +166,7 @@ A.saveWeek = async () => {
 };
 A.printPlan = () => {
   // DEC-48 : la fenêtre s'ouvre aussi pour un seul enfant (sans choix d'enfant), pour choisir d'imprimer ou non les récompenses
-  openSheet(`<h2>${t("print.title")}</h2>${S.children.length === 1 ? `<ul class="tpl" hidden><li><input type="checkbox" value="${S.children[0].id}" checked></li></ul>` : `<ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${esc(c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul>`}
+  openSheet(`<h2>${t("print.title")}</h2>${S.children.length === 1 ? `<ul class="tpl" hidden><li><input type="checkbox" value="${S.children[0].id}" checked></li></ul>` : `<ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${icFor("child", c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul>`}
     <label class="check"><input type="checkbox" id="pr-gifts" checked> ${t("print.printRewards")}</label>
     <div class="sheet-actions"><button class="btn" data-act="doPrint">${t("btn.print")}</button></div>`);
 };
