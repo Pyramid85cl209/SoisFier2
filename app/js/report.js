@@ -52,7 +52,7 @@ function repGrid() {
   }).join("");
   // Lignes de la feuille dont la routine est arrêtée depuis l'impression : grisées et signalées en texte, jamais reportées (CA15, DEC-12)
   const stopped = (REP.scan?.stopped || []).map(n => `<div class="rp-row rp-stopped"><div class="rp-name">${t("scan.line", { n: fmtNum(n) })}${t("sep")}${t("report.sStopped")}</div></div>`).join("");
-  return (unsure.size ? `<p class="rp-warn">${t("scan.unsureNote")}</p>` : "") + (body || `<p class="empty">${t("report.none")}</p>`) + stopped
+  return (unsure.size ? `<p class="rp-warn">${ic("ui.alert")} ${t("scan.unsureNote")}</p>` : "") + (body || `<p class="empty">${t("report.none")}</p>`) + stopped
     + (dates.some(d => d > td) ? `<p class="muted small">${t("report.futureNote")}</p>` : "");
 }
 // Bouton « Reporter » : nombre de coches de la semaine choisie ; inactif sans coche, en cours d'envoi ou hors ligne (DEC-07)

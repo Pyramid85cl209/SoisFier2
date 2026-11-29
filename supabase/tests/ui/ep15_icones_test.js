@@ -74,6 +74,10 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
     const shown = async n => { const t = await page.evaluate(() => (document.querySelector("dialog[open]") || document.body).innerText); ok(tag + " " + n + " : aucun emoji affiché", !EMOJI.test(t), (t.match(EMOJI) || [""])[0]); };
     await shown("Aujourd'hui");
     for (const tab of ["routines", "rewards", "history", "family"]) { await page.evaluate(t => { S.tab = t; render(); }, tab); await shown(tab); }
+    const fam = await page.evaluate(() => { S.tab = "family"; render(); return document.body.innerHTML; });
+    ok(tag + " titres Famille : membres, réglages, compte avec leur dessin", ["ui.members", "ui.settings", "ui.account"].every(k => fam.includes('href="#' + k + '"')), "");
+    const seven = await page.evaluate(() => ["ui.settings", "ui.account", "ui.members", "ui.tip", "ui.place", "ui.alert", "ui.print", "badge.bonus"].filter(k => !ICONS.has(k)));
+    ok(tag + " les 7 dessins du lot 1 bis et badge.bonus existent", seven.length === 0, seven.join(","));
     await page.evaluate(() => { S.tab = "routines"; render(); A.newRoutine({ dataset: {} }); }); await page.waitForTimeout(150);
     const g = await page.evaluate(() => ({ btn: document.querySelectorAll(".emo-box .emo").length, named: [...document.querySelectorAll(".emo-box .emo")].every(b => (b.getAttribute("aria-label") || "").length > 1 && (b.getAttribute("aria-label") !== t("icon.generic") || /1f3a8/.test(b.innerHTML))), input: !!document.querySelector("input.emo-in"), hidden: document.querySelector("#f-emoji").type }));
     ok(tag + " grille des routines : 108 dessins nommés, aucun champ de saisie d'emoji", g.btn === 108 && g.named && !g.input && g.hidden === "hidden", JSON.stringify(g));
@@ -91,7 +95,7 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
         place: [placeLabel("bathroom"), placeLabel("Salon")], couleur: [kidVar("#2E9E5B"), kidVar("#E8484F")] }));
       ok(tag + " R00-13 : valeur inconnue = dessin par défaut du type", r.inconnu === "2b50" && r.defR === "2b50" && r.defW === "1f381" && r.defC === "1f9d2" && r.defP === "1f494", JSON.stringify(r));
       ok(tag + " « 🧺 » : pique-nique (récompense), panier de linge (routine) ; lettres arabes en arabe seulement", r.panier[0] === "w.1f9fa" && r.panier[1] === "1f9fa" && r.lettres === true, JSON.stringify(r.panier));
-      ok(tag + " 286 dessins ; listes, modèles, badges et images du code ont leur dessin", r.dessins === 286 && r.listes === 0 && r.modeles.length === 0 && r.badges.length === 0 && r.kid.length === 0, JSON.stringify([r.dessins, r.listes, r.modeles, r.badges, r.kid]));
+      ok(tag + " 293 dessins ; listes, modèles, badges et images du code ont leur dessin", r.dessins === 293 && r.listes === 0 && r.modeles.length === 0 && r.badges.length === 0 && r.kid.length === 0, JSON.stringify([r.dessins, r.listes, r.modeles, r.badges, r.kid]));
       ok(tag + " jeton {star} : mot en texte seul, dessin et nom masqué en HTML ; aucun jeton restant", !/\{|⭐/.test(r.star) && /<svg/.test(r.starHtml) && /vh/.test(r.starHtml) && !r.qpsLeft, r.star + " | " + r.starHtml);
       ok(tag + " lieu : clé traduite, texte ancien tel quel ; couleur inconnue = kid-1", r.place[1] === "Salon" && r.place[0] !== "bathroom" && r.couleur[0] === "var(--kid-1)" && r.couleur[1] === "var(--kid-2)", JSON.stringify([r.place, r.couleur]));
     }

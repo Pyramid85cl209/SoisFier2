@@ -1,5 +1,5 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v34-ep15a";
+const CACHE = "soisfier-v34-ep15b";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
 // Aperçu d'une branche (/preview/) : jamais servi par le service worker de la production (il a le sien).
@@ -94,28 +94,35 @@ self.addEventListener("fetch", e => {
 // v28c : l'app demande la version qui la sert (affichée dans Famille › Compte et sauvegarde)
 self.addEventListener("message", e => { if (e.data === "version" && e.source) e.source.postMessage({ version: CACHE }); });
 
-// Texte de secours d'une notification sans texte (DT11-02) : clé push.fallback du dictionnaire de la langue de l'appareil (lue dans ./sf-lang), anglais à défaut
+// Textes de secours d'une notification (DT11-02) : clés push.fallback (texte) et app.name (titre) du dictionnaire de la langue de l'appareil (lue dans ./sf-lang), anglais à défaut
 async function fallbackText() {
-  const NEUTRAL = "Today's routines";
+  const NEUTRAL = { body: "Today's routines", title: "Gentle Seed" };
   try {
     const l = await (await caches.open(LANGCACHE)).match("./sf-lang");
     const lang = l ? (await l.text()).trim() : "en";
-    const c = await caches.open(CACHE);
+    const c = await caches.open(CACHE); const out = {};
     for (const code of [/^\w{2}$/.test(lang) ? lang : "en", "en"]) {
       const r = await c.match("./i18n/" + code + ".json"); if (!r) continue;
-      const j = await r.json(); if (j.push && j.push.fallback) return j.push.fallback;
+      const j = await r.json();
+      if (!out.body && j.push && j.push.fallback) out.body = j.push.fallback;
+      if (!out.title && j.app && j.app.name) out.title = j.app.name;
     }
+    return { body: out.body || NEUTRAL.body, title: out.title || NEUTRAL.title };
   } catch (_) {}
   return NEUTRAL;
 }
+
+// Dessin de la routine dans la notification (ADR-63) : icon_key (identifiant résolu, éventuellement ar.<id>) → img/notif/<clé>.png ; forme vérifiée, sinon logo
+const ICON_KEY = /^(ar\.)?[0-9a-f]{1,6}(-[0-9a-f]{1,6}){0,6}$/;
 
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   e.waitUntil((async () => {
-    const body = d.body || await fallbackText();
-    await self.registration.showNotification(d.title || "SoisFier", {
-      body, icon: "icon-192.png", badge: "icon-192.png", tag: "soisfier-rappel", renotify: true, vibrate: [80, 40, 80]
+    const fb = d.body && d.title ? null : await fallbackText();
+    const body = d.body || fb.body, icon = typeof d.icon_key === "string" && ICON_KEY.test(d.icon_key) ? "img/notif/" + d.icon_key + ".png" : "icon-192.png";
+    await self.registration.showNotification(d.title || fb.title, {
+      body, icon, badge: "icon-192.png", tag: "soisfier-rappel", renotify: true, vibrate: [80, 40, 80]
     });
   })());
 });
