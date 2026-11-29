@@ -6,7 +6,7 @@
 <title>بذرة الهدوء – أزمات أقل، وزهور أكثر</title>
 <meta name="description" content="يساعد بذرة الهدوء العائلات على ترسيخ الأنشطة اليومية: يحدّد الطفل ما أنجزه، ويؤكّده أحد الكبار، فتُنمّي النجوم زهرة وتُستبدل بمكافآت.">
 <meta name="robots" content="noindex, nofollow"><!-- vitrine provisoire : à retirer au passage au domaine -->
-<meta name="theme-color" content="#237A49">
+<meta name="theme-color" content="#FFF8E5">
 <link rel="icon" href="../../icons/app.svg" type="image/svg+xml">
 <link rel="icon" href="../../icons/app-192.png" type="image/png" sizes="192x192">
 <link rel="alternate" hreflang="fr" href="../">
@@ -15,15 +15,10 @@
 <!-- Généré par tools/vitrine/build.py : modifier les textes là-bas -->
 <style>
 :root{
-  --sky:#E3F1FB; --paper:#FFFFFF; --leaf:#237A49; --leaf-d:#1F6B41; --leaf-l:#DDF2E5;
-  --sun:#FFC233; --sun-l:#FFF1C9; --earth:#4A2E1F; --muted:#6B5C52; --poppy:#C8323A; --line:#CFE2EF;
+  /* Palette C2 Lucioles (tokens.css, clair et sombre par prefers-color-scheme) ; noms propres au guide et à la vitrine */
+  --sky:var(--bg); --paper:var(--surface); --leaf:var(--primary); --leaf-d:var(--link); --leaf-l:var(--primary-soft);
+  --sun:var(--accent); --sun-l:var(--accent-soft); --earth:var(--text); --poppy:var(--danger); --line:var(--sunken); --shade:var(--scrim);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --sky:#0F2219; --paper:#18322A; --leaf:#5CC48A; --leaf-d:#7FD6A5; --leaf-l:#1E4535;
-    --sun:#FFCB4D; --sun-l:#3A3318; --earth:#F1ECE4; --muted:#A9B8AF; --poppy:#FF6B70; --line:#24463A; }
-}
-:root[data-theme="dark"]{ --sky:#0F2219; --paper:#18322A; --leaf:#5CC48A; --leaf-d:#7FD6A5; --leaf-l:#1E4535;
-  --sun:#FFCB4D; --sun-l:#3A3318; --earth:#F1ECE4; --muted:#A9B8AF; --poppy:#FF6B70; --line:#24463A; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--sky);color:var(--earth);font:17px/1.6 var(--body);-webkit-tap-highlight-color:transparent}
@@ -38,12 +33,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--earth);text-decoration:none;flex:1;min-width:0}
 .brand img{width:32px;height:32px;border-radius:8px}
 .pill{font:700 .75rem var(--body);padding:2px 8px;border-radius:999px;background:var(--sun-l);color:var(--earth)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--leaf);color:#fff;
-  font:700 1rem var(--body);padding:12px 24px;text-decoration:none;box-shadow:0 2px 0 rgba(74,46,31,.12);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--leaf);color:var(--on-primary);
+  font:700 1rem var(--body);padding:12px 24px;text-decoration:none;box-shadow:0 2px 0 var(--ill-shade);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--leaf-d);box-shadow:inset 0 0 0 2px var(--leaf)}
 .btn.sm{padding:8px 16px;font-size:.92rem}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn:not(.ghost){color:#0F2219} }
-:root[data-theme="dark"] .btn:not(.ghost){color:#0F2219}
 
 /* Accroche */
 .hero{padding:48px 0 24px}
@@ -52,7 +45,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
 .hero h1 span{color:var(--leaf-d)}
 .hero p.lead{font-size:1.15rem;margin:16px 0 24px;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.phone{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 10px 30px rgba(74,46,31,.18)}
+.phone{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 10px 30px var(--ill-shade)}
 .hero .phone{transform:rotate(2deg)}
 
 section{padding:48px 0}
@@ -63,7 +56,7 @@ section > .wrap > h2{font-size:clamp(1.6rem,4.5vw,2.1rem);margin-bottom:8px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
 .steps li{background:var(--paper);border-radius:20px;padding:16px 16px 24px;counter-increment:s;position:relative}
 .steps li::before{content:counter(s);position:absolute;top:14px;inset-inline-end:14px;width:28px;height:28px;border-radius:50%;
-  display:grid;place-items:center;background:var(--leaf);color:#fff;font:600 .9rem var(--display)}
+  display:grid;place-items:center;background:var(--leaf);color:var(--on-primary);font:600 .9rem var(--display)}
 .steps .ico{font-size:2rem;line-height:1}
 .steps h3{font-size:1.15rem;margin:12px 0 8px}
 .steps p{margin:0;color:var(--muted);font-size:.97rem}
@@ -103,18 +96,25 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
   section{padding:32px 0}
 }
 .bar .lang-menu{position:relative}.lang-menu>summary{list-style:none;cursor:pointer}.lang-menu>summary::-webkit-details-marker{display:none}
-.lang-pop{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:40;min-width:150px;display:flex;flex-direction:column;gap:2px;background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lang-pop{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:40;min-width:150px;display:flex;flex-direction:column;gap:2px;background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 4px 14px var(--ill-shade)}
 .lang-pop a{padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--earth)}.lang-pop a:hover{background:var(--leaf-l)}.lang-pop a[aria-current]{font-weight:700;color:var(--leaf-d)}
 [dir="rtl"] .hero .phone{transform:rotate(-2deg)}
 @media (max-width:560px){ .bar .pill,.bar .long{display:none} .bar .short{display:inline} .bar .wrap{gap:8px} }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .hero .phone{transform:none} }
+
+/* Dessins d'EP-15 à la place des emoji (R00-11 CA3) */
+.ic{width:1.2em;height:1.2em;flex:none;vertical-align:-.25em;overflow:visible}
+.steps .ico .ic{width:48px;height:48px}
+.why .ico .ic{width:44px;height:44px}
+.rules li > span .ic{width:32px;height:32px}
+.end h3 .ic{vertical-align:-.2em}
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../../icons/app-192.png" alt="" width="32" height="32">Gentle Seed <span class="pill">تجريبي</span></a>
-    <details class="lang-menu"><summary class="btn ghost sm" aria-label="Language / Langue / اللغة">🌐<span class="long">&nbsp;AR</span></summary><div class="lang-pop"><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" aria-current="page">العربية</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../" hreflang="fr" lang="fr">Français</a></div></details>
+    <a class="brand" href="./"><img src="../../icons/app.svg" alt="" width="32" height="32">بذرة الهدوء <span class="pill">تجريبي</span></a>
+    <details class="lang-menu"><summary class="btn ghost sm" aria-label="Language / Langue / اللغة"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg><span class="long">&nbsp;AR</span></summary><div class="lang-pop"><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" aria-current="page">العربية</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../" hreflang="fr" lang="fr">Français</a></div></details>
     <a class="btn ghost sm" href="../../guide/ar/" aria-label="دليل الاستخدام"><span class="long">دليل الاستخدام</span><span class="short" aria-hidden="true">?</span></a>
     <a class="btn sm" href="../../" aria-label="فتح التطبيق"><span class="long">فتح التطبيق</span><span class="short">فتح</span></a>
   </div>
@@ -142,8 +142,8 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <ol class="steps">
         <li><div class="ico" aria-hidden="true">📋</div><h3>تختارون الأنشطة</h3><p>نماذج جاهزة أو أنشطتكم الخاصة، مع عدد النجوم لكل منها.</p></li>
         <li><div class="ico" aria-hidden="true">✅</div><h3>يحدّد طفلكم ما أنجزه</h3><p>على هاتفه الخاص دون حساب، أو على هاتفكم في وضع الطفل.</p></li>
-        <li><div class="ico" aria-hidden="true">⭐</div><h3>أحد الكبار يؤكّد</h3><p>كل نشاط مؤكَّد يمنح نجومه. والأيام الجيدة تُنمّي زهرة.</p></li>
-        <li><div class="ico" aria-hidden="true">🎁</div><h3>يختار مكافأته</h3><p>تُستبدل النجوم بمكافآت صغيرة أو كبيرة، حسب وتيرته.</p></li>
+        <li><div class="ico" aria-hidden="true"><svg class="ic" role="img" aria-label="نجمة" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></div><h3>أحد الكبار يؤكّد</h3><p>كل نشاط مؤكَّد يمنح نجومه. والأيام الجيدة تُنمّي زهرة.</p></li>
+        <li><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f381"/></svg></div><h3>يختار مكافأته</h3><p>تُستبدل النجوم بمكافآت صغيرة أو كبيرة، حسب وتيرته.</p></li>
       </ol>
       <div class="shots">
         <figure><img class="phone" src="img/aujourdhui.jpg" alt="شاشة «اليوم» لدى الوالدين، مع أنشطة اليوم" width="440" height="914" loading="lazy" decoding="async"><figcaption>أنشطة اليوم</figcaption></figure>
@@ -158,17 +158,17 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
       <h2>لماذا ينجح ذلك</h2>
       <p class="sub">تحفيز مرئي، وقواعد بسيطة وموحّدة لجميع الكبار.</p>
       <div class="why">
-        <div><div class="ico" aria-hidden="true">🌻</div><h3>يرى تقدّمه</h3><p>كل يوم جيد يُنمّي زهرته.</p></div>
-        <div><div class="ico" aria-hidden="true">🐷</div><h3>يتعلّم الصبر والادّخار</h3><p>يدّخر نجومه لمكافآت صغيرة أو كبيرة.</p></div>
-        <div><div class="ico" aria-hidden="true">🤝</div><h3>صوت واحد</h3><p>الوالدان والأجداد والمربّية يتابعون الأنشطة نفسها ويؤكّدونها.</p></div>
+        <div><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f33b"/></svg></div><h3>يرى تقدّمه</h3><p>كل يوم جيد يُنمّي زهرته.</p></div>
+        <div><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f437"/></svg></div><h3>يتعلّم الصبر والادّخار</h3><p>يدّخر نجومه لمكافآت صغيرة أو كبيرة.</p></div>
+        <div><div class="ico" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f91d"/></svg></div><h3>صوت واحد</h3><p>الوالدان والأجداد والمربّية يتابعون الأنشطة نفسها ويؤكّدونها.</p></div>
       </div>
       <ul class="rules">
-        <li><span aria-hidden="true">✔️</span><div><strong>أحد الكبار يؤكّد</strong>لا تُحتسب النجمة إلا بعد تأكيدها. افتراضيًا، يُؤكَّد ما حدّده الطفل بعد منتصف الليل إن لم يُرفض.</div></li>
-        <li><span aria-hidden="true">💪</span><div><strong>لا داعي للكمال</strong>اليوم الجيد هو 75% على الأقل من نجوم اليوم.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg></span><div><strong>أحد الكبار يؤكّد</strong>لا تُحتسب النجمة إلا بعد تأكيدها. افتراضيًا، يُؤكَّد ما حدّده الطفل بعد منتصف الليل إن لم يُرفض.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#badge.bonus"/></svg></span><div><strong>لا داعي للكمال</strong>اليوم الجيد هو 75% على الأقل من نجوم اليوم.</div></li>
         <li><span aria-hidden="true">🌷</span><div><strong>زهرة لكل فترة من أسبوعين</strong>أجمل كلما زادت الأيام الجيدة. تشكّل الزهور حوضًا في كل فصل وحديقة في كل سنة دراسية.</div></li>
         <li><span aria-hidden="true">⚖️</span><div><strong>مكافآت على مقاسه</strong>يتبع سعرها وتيرة كل طفل.</div></li>
-        <li><span aria-hidden="true">🏖️</span><div><strong>الطوارئ لا تُعاقَب</strong>عطلة أو راحة: نبرمج توقّفًا، فتكون تلك الأيام محايدة.</div></li>
-        <li><span aria-hidden="true">📱</span><div><strong>لا حساب للطفل</strong>يكفي رمز يعطيه أحد الوالدين لربط هاتفه.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg></span><div><strong>الطوارئ لا تُعاقَب</strong>عطلة أو راحة: نبرمج توقّفًا، فتكون تلك الأيام محايدة.</div></li>
+        <li><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f4f1"/></svg></span><div><strong>لا حساب للطفل</strong>يكفي رمز يعطيه أحد الوالدين لربط هاتفه.</div></li>
       </ul>
     </div>
   </section>
@@ -177,7 +177,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
     <div class="wrap">
       <div class="end">
         <div>
-          <h3>📖 دليل الاستخدام</h3>
+          <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f4d6"/></svg> دليل الاستخدام</h3>
           <p>التثبيت، والأنشطة، والمكافآت، وجهة الطفل، والإعدادات، خطوة بخطوة وبالصور.</p>
           <a class="btn ghost" href="../../guide/ar/">قراءة الدليل</a>
         </div>

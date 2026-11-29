@@ -1,6 +1,8 @@
 """Vitrine provisoire : génère vitrine/index.html (fr), vitrine/ar/index.html et vitrine/en/index.html.
 Usage : python3 tools/vitrine/build.py   (textes ci-dessous ; captures : tools/vitrine/shots.py)."""
-import os, html
+import os, sys, html
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "icons"))
+from swap import swap   # emoji -> dessins d'EP-15 (R00-11 CA3)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 LANGS = ["fr", "ar", "en"]
@@ -120,7 +122,7 @@ def page(lg):
 <title>{html.escape(t["title"])}</title>
 <meta name="description" content="{html.escape(t["desc"])}">
 <meta name="robots" content="noindex, nofollow"><!-- vitrine provisoire : à retirer au passage au domaine -->
-<meta name="theme-color" content="#237A49">
+<meta name="theme-color" content="#FFF8E5">
 <link rel="icon" href="{up}icons/app.svg" type="image/svg+xml">
 <link rel="icon" href="{up}icons/app-192.png" type="image/png" sizes="192x192">
 {alt}
@@ -132,7 +134,7 @@ def page(lg):
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="{up}icons/app-192.png" alt="" width="32" height="32">Gentle Seed <span class="pill">{t["beta"]}</span></a>
+    <a class="brand" href="./"><img src="{up}icons/app.svg" alt="" width="32" height="32">{t["name"]} <span class="pill">{t["beta"]}</span></a>
     <details class="lang-menu"><summary class="btn ghost sm" aria-label="Language / Langue / اللغة">🌐<span class="long">&nbsp;{lg.upper()}</span></summary><div class="lang-pop">{menu}</div></details>
     <a class="btn ghost sm" href="{guide}" aria-label="{t["guide"]}"><span class="long">{t["guide"]}</span><span class="short" aria-hidden="true">?</span></a>
     <a class="btn sm" href="{up}" aria-label="{t["open_long"]}"><span class="long">{t["open_long"]}</span><span class="short">{t["open"]}</span></a>
@@ -210,4 +212,5 @@ document.addEventListener("click", e => {{ const m = document.querySelector(".la
 for lg in LANGS:
     out = os.path.join(ROOT, "vitrine", "" if lg == "fr" else lg, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8").write(page(lg)); print(out)
+    txt, miss = swap(page(lg), "../" if lg == "fr" else "../../", lg)
+    open(out, "w", encoding="utf-8").write(txt); print(out, "sans dessin :", sorted(set(miss)))
