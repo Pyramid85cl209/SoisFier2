@@ -26,7 +26,7 @@ function renderParent() {
   let body;
   if (!S.children.length && S.tab !== "family") body = `<section class="card center">${plantSVG(0)}<h1>${t("parent.startTitle")}</h1><p>${t("parent.startText")}</p><button class="btn" data-act="newChild">${t("child.add")}</button></section>`;
   else body = { today: pToday, routines: pRoutines, rewards: pRewards, history: pHistory, family: pFamily }[S.tab]();
-  app.innerHTML = `<header class="top"><div class="brand">${miniLogo()}<span>${esc(S.family ? famName(S.family) : "SoisFier")}</span></div><div class="top-r">${S.offline ? `<span class="pill">${t("offline")}</span>` : ""}${langBtn()}<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a></div></header>
+  app.innerHTML = `<header class="top"><div class="brand">${miniLogo()}<span>${esc(S.family ? famName(S.family) : t("app.name"))}</span></div><div class="top-r">${S.offline ? `<span class="pill">${t("offline")}</span>` : ""}${langBtn()}<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a></div></header>
     <main class="wrap">${body}</main>
     <nav class="tabbar" aria-label="${t("nav")}">${tabs.map(([k, l, e]) => `<button data-act="tab" data-tab="${k}" class="${S.tab === k ? "on" : ""}" aria-label="${l}" aria-current="${S.tab === k ? "page" : "false"}"><span class="tb-ic" aria-hidden="true">${e}</span><span class="tb-l">${t("tab.short." + k)}</span></button>`).join("")}</nav>`;
 }

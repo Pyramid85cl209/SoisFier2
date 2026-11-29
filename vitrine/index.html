@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SoisFier – Les routines des enfants, une étoile à la fois</title>
-<meta name="description" content="SoisFier aide les familles à installer les routines du quotidien : l&#x27;enfant coche, un adulte valide, les étoiles font pousser une fleur et s&#x27;échangent contre des récompenses.">
+<title>Graine de Calme – Moins de crises, plus de fleurs</title>
+<meta name="description" content="Graine de Calme aide les familles à installer les routines du quotidien : l&#x27;enfant coche, un adulte valide, les étoiles font pousser une fleur et s&#x27;échangent contre des récompenses.">
 <meta name="robots" content="noindex, nofollow"><!-- vitrine provisoire : à retirer au passage au domaine -->
 <meta name="theme-color" content="#237A49">
-<link rel="icon" href="../icon-192.png">
+<link rel="icon" href="../icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/app-192.png" type="image/png" sizes="192x192">
 <link rel="alternate" hreflang="ar" href="ar/">
 <link rel="alternate" hreflang="en" href="en/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
 <!-- Généré par tools/vitrine/build.py : modifier les textes là-bas -->
 <style>
 :root{
   --sky:#E3F1FB; --paper:#FFFFFF; --leaf:#237A49; --leaf-d:#1F6B41; --leaf-l:#DDF2E5;
   --sun:#FFC233; --sun-l:#FFF1C9; --earth:#4A2E1F; --muted:#6B5C52; --poppy:#C8323A; --line:#CFE2EF;
-  --display:"Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --sky:#0F2219; --paper:#18322A; --leaf:#5CC48A; --leaf-d:#7FD6A5; --leaf-l:#1E4535;
@@ -116,7 +113,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../icon-192.png" alt="" width="32" height="32">SoisFier <span class="pill">Bêta</span></a>
+    <a class="brand" href="./"><img src="../icons/app-192.png" alt="" width="32" height="32">Gentle Seed <span class="pill">Bêta</span></a>
     <details class="lang-menu"><summary class="btn ghost sm" aria-label="Language / Langue / اللغة">🌐<span class="long">&nbsp;FR</span></summary><div class="lang-pop"><a href="ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><a href="en/" hreflang="en" lang="en">English</a><a href="./" hreflang="fr" lang="fr" aria-current="page">Français</a></div></details>
     <a class="btn ghost sm" href="../guide/" aria-label="Mode d'emploi"><span class="long">Mode d'emploi</span><span class="short" aria-hidden="true">?</span></a>
     <a class="btn sm" href="../" aria-label="Ouvrir l'application"><span class="long">Ouvrir l'application</span><span class="short">Ouvrir</span></a>
@@ -127,7 +124,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
   <div class="hero">
     <div class="wrap">
       <div>
-        <h1>Les routines des enfants, <span>une étoile à la fois.</span></h1>
+        <h1>Moins de crises, <span>plus de fleurs.</span></h1>
         <p class="lead">Se brosser les dents, préparer son cartable, se coucher à l'heure : ton enfant coche ce qu'il a fait, un adulte valide, et ses efforts deviennent visibles. Des étoiles, une fleur qui pousse, des récompenses qu'il attend avec impatience.</p>
         <div class="cta">
           <a class="btn" href="../">Ouvrir l'application</a>
@@ -194,7 +191,7 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
   </section>
 </main>
 
-<footer>SoisFier · version bêta · captures sur données fictives</footer>
+<footer>Graine de Calme · version bêta · captures sur données fictives</footer>
 <script>
 // Ferme le menu de langue au clic à l'extérieur
 document.addEventListener("click", e => { const m = document.querySelector(".lang-menu"); if (m && m.open && !m.contains(e.target)) m.open = false; });

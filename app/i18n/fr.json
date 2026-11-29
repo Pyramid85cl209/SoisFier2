@@ -1,5 +1,6 @@
 {
-  "app": { "name": "Graine de Calme" },
+  "app": { "name": "Graine de Calme", "tagline": "Moins de crises, plus de fleurs" },
+  "rename": {"title": "SoisFier devient Graine de Calme", "text": "Rien ne change pour votre famille : même adresse, mêmes comptes, mêmes routines et mêmes étoiles. Seuls le nom et le dessin de l'application changent.", "guide": "Lire l'explication", "ok": "Compris"},
  "common": {
   "none": "Aucune.",
   "by": "par {who}",
@@ -510,7 +511,7 @@
   "inviteWho": "Inviter {who}",
   "aMemberLower": "un membre",
   "thePerson": "La personne",
-  "inviteHelp": "{who} crée son compte SoisFier, puis choisit « Rejoindre une famille » et saisit ce code. Il est valable 48 heures. Droits : {role}.",
+  "inviteHelp": "{who} crée son compte Graine de Calme, puis choisit « Rejoindre une famille » et saisit ce code. Il est valable 48 heures. Droits : {role}.",
   "member": "Membre",
   "remove": "Retirer de la famille",
   "saved": "Membre enregistré.",
@@ -519,7 +520,7 @@
   "removeText": "Cette personne n'aura plus accès à la famille. L'historique de ses validations est conservé.",
   "removeBtn": "Retirer",
   "removed": "Membre retiré.",
-  "shareText": "Rejoignez notre famille sur SoisFier avec le code {code} : {url}",
+  "shareText": "Rejoignez notre famille sur Graine de Calme avec le code {code} : {url}",
   "username": "Nom d'utilisateur"
  },
  "sep": ", ",
@@ -992,7 +993,7 @@
  "device": {
   "phoneOf": "Téléphone de {name}",
   "codeAria": "Code {code}",
-  "help": "Sur son téléphone, ouvrez SoisFier, touchez « J'ai un code enfant » et saisissez ce code. Il expire dans 15 minutes.",
+  "help": "Sur son téléphone, ouvrez Graine de Calme, touchez « J'ai un code enfant » et saisissez ce code. Il expire dans 15 minutes.",
   "revokeTitle": "Déconnecter cet appareil ?",
   "revokeText": "Il faudra un nouveau code pour le reconnecter.",
   "revokeShared": "Cet appareil est relié à plusieurs enfants ({names}) : il sera déconnecté pour tous.",
@@ -1017,7 +1018,7 @@
   "success": "Défi réussi ! {timer}"
  },
  "meta": {
-  "title": "SoisFier",
+  "title": "Graine de Calme",
   "description": "Routines, étoiles et récompenses pour les enfants."
  },
  "dialog": "Fenêtre",
@@ -1078,7 +1079,7 @@
   "planHelp": {
    "free": "Un enfant, deux parents, routines, étoiles, fleur et récompenses.",
    "premium": "Toutes les fonctions, pour toute la famille.",
-   "founder": "Premium à vie. Merci d'avoir accompagné SoisFier depuis le début !"
+   "founder": "Premium à vie. Merci d'avoir accompagné Graine de Calme depuis le début !"
   },
   "nudge": {
    "flower": "Une fleur a éclos ! Avec le Premium, gardez le jardin de toute l'année et débloquez tous les badges.",

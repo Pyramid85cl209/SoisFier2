@@ -126,7 +126,7 @@ const stageArt = (st, key = "tournesol", color = "var(--kid-1)", final = null) =
 const stageSVG = (st, key, color, label, final) => `<svg viewBox="0 -44 200 264" role="img" aria-label="${esc(label || STAGE_NAME[Math.max(0, Math.min(13, st | 0))])}"><g class="sway">${stageArt(st, key, color, final)}</g></svg>`;
 /* Compatibilité : petites illustrations des écrans d'accueil */
 function plantSVG(level, color = "var(--kid-1)", label) { return stageSVG([0, 2, 5, 7, 12, 13][Math.max(0, Math.min(5, level | 0))], "tournesol", color, label || t("garden.plant")); }
-const miniLogo = () => `<svg viewBox="0 -44 200 264" aria-hidden="true">${stageArt(13, "tournesol", "var(--kid-2)")}</svg>`;
+const miniLogo = () => `<img src="icons/app.svg" alt="" width="30" height="30">`;   // logo L2 (R00-12)
 
 /* Fleur plantée dans un parterre */
 function bedFlower(x, y, f) {

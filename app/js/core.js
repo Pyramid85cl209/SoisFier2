@@ -125,7 +125,7 @@ async function loadI18n() {
   I18N.d = I18N.lang === "qps" ? pseudo(I18N.fr) : I18N.lang === "fr" ? I18N.fr : I18N.lang === "en" ? I18N.en : await get(I18N.lang).catch(() => I18N.en);
   document.documentElement.lang = I18N.lang === "qps" ? "fr" : I18N.lang;
   document.documentElement.dir = RTL.includes(I18N.lang) ? "rtl" : "ltr";
-  document.title = t("meta.title");
+  document.title = t("meta.title"); document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute("content", tp("app.name"));
   document.querySelector('meta[name="description"]').setAttribute("content", t("meta.description"));
   $("#sheet").setAttribute("aria-label", t("dialog"));
   BADGES = buildBadges();
@@ -287,7 +287,7 @@ function errMsg(e) {
   if (/Password should be at least/i.test(m)) return t("err.passwordShort");
   if (/rate limit/i.test(m)) return t("err.rateLimit");
   // DT00-01 : jamais de texte technique à l'écran ; le détail reste dans la console
-  try { console.warn("SoisFier : erreur non reconnue :", m); } catch {}
+  try { console.warn("Graine de Calme : erreur non reconnue :", m); } catch {}
   return t("err.generic");
 }
 const isNetErr = e => /Failed to fetch|NetworkError|Load failed|fetch/i.test((e && e.message) || String(e)) || !navigator.onLine;

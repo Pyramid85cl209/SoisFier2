@@ -127,6 +127,7 @@ A.createFamily = async () => {
     p_week_start: w.start, p_weekend: w.weekend, p_timezone: w.tz, p_another: another }); if (error) throw error;
   await sb.from("family_members").update({ relation: rel }).eq("family_id", fid).eq("user_id", S.session.user.id);
   if (another) return openFamilyNow(fid);
+  store.set("renameSeen", 1); S.renameDue = false;   // famille créée après la mise à jour : pas d'annonce (F00-06 CA4)
   store.set(famKey(S.session.user.id), fid);
   await enterParent();
 };

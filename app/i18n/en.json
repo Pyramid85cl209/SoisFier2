@@ -1,5 +1,6 @@
 {
-  "app": { "name": "Gentle Seed" },
+  "app": { "name": "Gentle Seed", "tagline": "Fewer meltdowns, more flowers" },
+  "rename": {"title": "SoisFier becomes Gentle Seed", "text": "Nothing changes for your family: same address, same accounts, same routines and same stars. Only the name and the look of the app are new.", "guide": "Read more", "ok": "Got it"},
  "common": {
   "none": "None.",
   "by": "by {who}",
@@ -519,7 +520,7 @@
   "inviteWho": "Invite {who}",
   "aMemberLower": "a member",
   "thePerson": "The person",
-  "inviteHelp": "{who} creates a SoisFier account, then chooses “Join a family” and enters this code. It is valid for 48 hours. Rights: {role}.",
+  "inviteHelp": "{who} creates a Gentle Seed account, then chooses “Join a family” and enters this code. It is valid for 48 hours. Rights: {role}.",
   "member": "Member",
   "remove": "Remove from the family",
   "saved": "Member saved.",
@@ -528,7 +529,7 @@
   "removeText": "This person will no longer have access to the family. The history of their approvals is kept.",
   "removeBtn": "Remove",
   "removed": "Member removed.",
-  "shareText": "Join our family on SoisFier with the code {code}: {url}",
+  "shareText": "Join our family on Gentle Seed with the code {code}: {url}",
   "username": "Username"
  },
  "sep": ", ",
@@ -1001,7 +1002,7 @@
  "device": {
   "phoneOf": "{name}'s phone",
   "codeAria": "Code {code}",
-  "help": "On their phone, open SoisFier, tap “I have a child code” and enter this code. It expires in 15 minutes.",
+  "help": "On their phone, open Gentle Seed, tap “I have a child code” and enter this code. It expires in 15 minutes.",
   "revokeTitle": "Disconnect this device?",
   "revokeText": "A new code will be needed to reconnect it.",
   "revokeShared": "This device is linked to several children ({names}): it will be disconnected for all of them.",
@@ -1026,7 +1027,7 @@
   "success": "Challenge won! {timer}"
  },
  "meta": {
-  "title": "SoisFier",
+  "title": "Gentle Seed",
   "description": "Routines, stars and rewards for children."
  },
  "dialog": "Dialog",
@@ -1087,7 +1088,7 @@
   "planHelp": {
    "free": "One child, two parents, routines, stars, flower and rewards.",
    "premium": "Every feature, for the whole family.",
-   "founder": "Premium for life. Thank you for supporting SoisFier from the start!"
+   "founder": "Premium for life. Thank you for supporting Gentle Seed from the start!"
   },
   "nudge": {
    "flower": "A flower has bloomed! With Premium, keep the whole year's garden and unlock every badge.",

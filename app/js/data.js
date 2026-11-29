@@ -181,6 +181,7 @@ async function enterParent() {
   }
   render();
   if (typeof maybeIntro === "function") maybeIntro();
+  maybeRename();
   if (S.screen === "parent") syncHereEndpoint();
 }
 async function reloadParent(msg, parts) { if (parts) await refreshParts(parts); else await refreshParent(); render(); if (msg) toast(msg); if (!parts || parts.includes("r")) priceNewcomers(); }

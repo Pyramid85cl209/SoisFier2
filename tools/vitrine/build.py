@@ -8,10 +8,11 @@ NAMES = {"fr": "Français", "ar": "العربية", "en": "English"}
 
 T = {
 "fr": dict(
-  title="SoisFier – Les routines des enfants, une étoile à la fois",
-  desc="SoisFier aide les familles à installer les routines du quotidien : l'enfant coche, un adulte valide, les étoiles font pousser une fleur et s'échangent contre des récompenses.",
+  name="Graine de Calme",
+  title="Graine de Calme – Moins de crises, plus de fleurs",
+  desc="Graine de Calme aide les familles à installer les routines du quotidien : l'enfant coche, un adulte valide, les étoiles font pousser une fleur et s'échangent contre des récompenses.",
   beta="Bêta", lang_label="Langue", guide="Mode d'emploi", open="Ouvrir", open_long="Ouvrir l'application", how_btn="Comment ça marche",
-  h1="Les routines des enfants, <span>une étoile à la fois.</span>",
+  h1="Moins de crises, <span>plus de fleurs.</span>",
   lead="Se brosser les dents, préparer son cartable, se coucher à l'heure : ton enfant coche ce qu'il a fait, un adulte valide, et ses efforts deviennent visibles. Des étoiles, une fleur qui pousse, des récompenses qu'il attend avec impatience.",
   hero_alt="L'onglet Mon jardin de l'enfant : la fleur en cours dans son pot, puis son parterre de saison",
   how_h="Comment ça marche", how_sub="Quatre étapes, du choix des routines à la récompense.",
@@ -34,12 +35,13 @@ T = {
          ("📱", "Pas de compte pour l'enfant", "Un code donné par un parent suffit pour connecter son téléphone.")],
   guide_h="Mode d'emploi", guide_p="Installation, routines, récompenses, côté enfant et réglages, pas à pas et en images.", guide_btn="Lire le mode d'emploi",
   contact_h="Contact", contact_p="Une adresse de contact arrive bientôt.", soon="À venir",
-  footer="SoisFier · version bêta · captures sur données fictives"),
+  footer="Graine de Calme · version bêta · captures sur données fictives"),
 "ar": dict(
-  title="SoisFier – أنشطة الأطفال اليومية، نجمة بعد نجمة",
-  desc="يساعد SoisFier العائلات على ترسيخ الأنشطة اليومية: يحدّد الطفل ما أنجزه، ويؤكّده أحد الكبار، فتُنمّي النجوم زهرة وتُستبدل بمكافآت.",
+  name="بذرة الهدوء",
+  title="بذرة الهدوء – أزمات أقل، وزهور أكثر",
+  desc="يساعد بذرة الهدوء العائلات على ترسيخ الأنشطة اليومية: يحدّد الطفل ما أنجزه، ويؤكّده أحد الكبار، فتُنمّي النجوم زهرة وتُستبدل بمكافآت.",
   beta="تجريبي", lang_label="اللغة", guide="دليل الاستخدام", open="فتح", open_long="فتح التطبيق", how_btn="كيف يعمل",
-  h1="أنشطة الأطفال اليومية، <span>نجمة بعد نجمة.</span>",
+  h1="أزمات أقل، <span>وزهور أكثر.</span>",
   lead="تنظيف الأسنان، تجهيز الحقيبة المدرسية، النوم في الموعد: يحدّد طفلكم ما أنجزه، ويؤكّده أحد الكبار، فتصبح جهوده مرئية: نجوم، وزهرة تنمو، ومكافآت ينتظرها بشوق.",
   hero_alt="تبويب «حديقتنا» لدى الطفل: الزهرة الحالية في أصيصها، ثم حوض الفصل",
   how_h="كيف يعمل", how_sub="أربع خطوات، من اختيار الأنشطة إلى المكافأة.",
@@ -62,12 +64,13 @@ T = {
          ("📱", "لا حساب للطفل", "يكفي رمز يعطيه أحد الوالدين لربط هاتفه.")],
   guide_h="دليل الاستخدام", guide_p="التثبيت، والأنشطة، والمكافآت، وجهة الطفل، والإعدادات، خطوة بخطوة وبالصور.", guide_btn="قراءة الدليل",
   contact_h="التواصل", contact_p="عنوان للتواصل قريبًا.", soon="قريبًا",
-  footer="SoisFier · نسخة تجريبية · الصور ببيانات وهمية · هذه الترجمة العربية في مرحلة المراجعة"),
+  footer="بذرة الهدوء · نسخة تجريبية · الصور ببيانات وهمية · هذه الترجمة العربية في مرحلة المراجعة"),
 "en": dict(
-  title="SoisFier – Children's routines, one star at a time",
-  desc="SoisFier helps families build everyday routines: the child ticks them off, an adult approves, and the stars grow a flower and are exchanged for rewards.",
+  name="Gentle Seed",
+  title="Gentle Seed – Fewer meltdowns, more flowers",
+  desc="Gentle Seed helps families build everyday routines: the child ticks them off, an adult approves, and the stars grow a flower and are exchanged for rewards.",
   beta="Beta", lang_label="Language", guide="User guide", open="Open", open_long="Open the app", how_btn="How it works",
-  h1="Children's routines, <span>one star at a time.</span>",
+  h1="Fewer meltdowns, <span>more flowers.</span>",
   lead="Brushing teeth, packing the school bag, going to bed on time: your child ticks off what they've done, an adult approves it, and their efforts become visible. Stars, a growing flower, and rewards they look forward to.",
   hero_alt="The child's My garden tab: the current flower in its pot, then the seasonal flower bed",
   how_h="How it works", how_sub="Four steps, from choosing the routines to the reward.",
@@ -90,7 +93,7 @@ T = {
          ("📱", "No account for the child", "A code given by a parent is enough to connect their phone.")],
   guide_h="User guide", guide_p="Installation, routines, rewards, the child's side and settings, step by step with screenshots.", guide_btn="Read the user guide",
   contact_h="Contact", contact_p="A contact address is coming soon.", soon="Coming soon",
-  footer="SoisFier · beta · screenshots use fictitious data · This English translation is being reviewed"),
+  footer="Gentle Seed · beta · screenshots use fictitious data · This English translation is being reviewed"),
 }
 
 CSS = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
@@ -118,11 +121,10 @@ def page(lg):
 <meta name="description" content="{html.escape(t["desc"])}">
 <meta name="robots" content="noindex, nofollow"><!-- vitrine provisoire : à retirer au passage au domaine -->
 <meta name="theme-color" content="#237A49">
-<link rel="icon" href="{up}icon-192.png">
+<link rel="icon" href="{up}icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="{up}icons/app-192.png" type="image/png" sizes="192x192">
 {alt}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}css/tokens.css">
 <!-- Généré par tools/vitrine/build.py : modifier les textes là-bas -->
 <style>
 {CSS}</style>
@@ -130,7 +132,7 @@ def page(lg):
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="{up}icon-192.png" alt="" width="32" height="32">SoisFier <span class="pill">{t["beta"]}</span></a>
+    <a class="brand" href="./"><img src="{up}icons/app-192.png" alt="" width="32" height="32">Gentle Seed <span class="pill">{t["beta"]}</span></a>
     <details class="lang-menu"><summary class="btn ghost sm" aria-label="Language / Langue / اللغة">🌐<span class="long">&nbsp;{lg.upper()}</span></summary><div class="lang-pop">{menu}</div></details>
     <a class="btn ghost sm" href="{guide}" aria-label="{t["guide"]}"><span class="long">{t["guide"]}</span><span class="short" aria-hidden="true">?</span></a>
     <a class="btn sm" href="{up}" aria-label="{t["open_long"]}"><span class="long">{t["open_long"]}</span><span class="short">{t["open"]}</span></a>

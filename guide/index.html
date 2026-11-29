@@ -3,31 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mode d'emploi SoisFier</title>
-<meta name="description" content="Le mode d'emploi complet de SoisFier : installation, routines, récompenses, malus, membres, quotidien, côté enfant et réglages.">
+<title>Mode d'emploi Graine de Calme</title>
+<meta name="description" content="Le mode d'emploi complet de Graine de Calme : installation, routines, récompenses, malus, membres, quotidien, côté enfant et réglages.">
 <meta name="theme-color" content="#237A49">
-<link rel="icon" href="../icon-192.png">
+<link rel="icon" href="../icons/app-192.png">
 <link rel="alternate" hreflang="ar" href="ar/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <header class="bar">
   <button class="btn menu-btn" id="menu" aria-expanded="false" aria-controls="toc">☰ Sommaire</button>
-  <span class="logo" aria-hidden="true">🌻</span>
-  <h1>Mode d'emploi SoisFier</h1>
+  <img class="logo" src="../icons/app.svg" alt="" width="28" height="28">
+  <h1>Mode d'emploi Graine de Calme</h1>
   <details class="lang-menu"><summary class="btn" aria-label="Language / Langue / اللغة">🌐 FR</summary><div class="lang-pop"><a href="ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><a href="en/" hreflang="en" lang="en">English</a><a href="" hreflang="fr" lang="fr" aria-current="page">Français</a></div></details>
   <a class="btn" href="../" aria-label="Retour à l'application">←<span class="back-txt"> Retour à l'application</span></a>
 </header>
 <div class="scrim" id="scrim"></div>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Sommaire" data-none="Aucun résultat." data-one="1 résultat" data-many="{n} résultats" data-open="Déplier" data-close="Replier"><form class="gsearch" id="gsearch" role="search" onsubmit="return false"><label for="gq">Rechercher dans le guide</label><input id="gq" type="search" autocomplete="off" enterkeyhint="search"><p class="gstat" id="gstat" role="status" aria-live="polite"></p><ul class="gres" id="gres"></ul></form><ol><li><a href="#p0" class="p"><span class="num">🌻</span>Présentation</a><ul><li><a href="#p0-why">Pourquoi ça marche</a></li><li><a href="#p0-principles">Les principes</a></li></ul></li><li><a href="#p1" class="p"><span class="num">1</span>Installation et compte</a><ul><li><a href="#p1-before">Avant de commencer</a></li><li><a href="#p1-home">L&#x27;écran d&#x27;accueil</a></li><li><a href="#p1-lang">Choisir la langue</a></li><li><a href="#p1-install">Étape 1 : installer l&#x27;application</a></li><li><a href="#p1-account">Étape 2 : créer son compte</a></li><li><a href="#p1-family">Étape 3 : créer ou rejoindre sa famille</a></li><li><a href="#p1-first">Étape 4 : premiers réglages</a></li><li><a href="#p1-problems">En cas de problème</a></li></ul></li><li><a href="#p2a" class="p"><span class="num">2a</span>La page Famille et le premier enfant</a><ul><li><a href="#p2a-page">La page Famille</a></li><li><a href="#p2a-child">Étape 1 : ajouter un enfant</a></li><li><a href="#p2a-routines">Étape 2 : choisir ses premières routines</a></li><li><a href="#p2a-next">Et ensuite</a></li></ul></li><li><a href="#p2b" class="p"><span class="num">2b</span>Les routines</a><ul><li><a href="#p2b-tab">L&#x27;onglet Routines</a></li><li><a href="#p2b-more">Ajouter d&#x27;autres modèles</a></li><li><a href="#p2b-create">Créer une routine</a></li><li><a href="#p2b-edit">Modifier ou supprimer une routine</a></li><li><a href="#p2b-oneoff">Ajouter une routine exceptionnelle</a></li><li><a href="#p2b-print">Imprimer la semaine</a></li><li><a href="#p2b-report">Scanner la feuille ou reporter la semaine (Premium)</a></li><li><a href="#p2b-today">Le résultat dans l&#x27;onglet Aujourd&#x27;hui</a></li></ul></li><li><a href="#p2c" class="p"><span class="num">2c</span>Récompenses et historique</a><ul><li><a href="#p2c-tab">L&#x27;onglet Récompenses</a></li><li><a href="#p2c-catalog">Choisir dans le référentiel</a></li><li><a href="#p2c-create">Créer une récompense ou un événement</a></li><li><a href="#p2c-history">L'onglet Historique</a></li><li><a href="#p2c-malus">Les malus (étoiles cassées)</a></li></ul></li><li><a href="#p2d" class="p"><span class="num">2d</span>Membres et téléphone de l&#x27;enfant</a><ul><li><a href="#p2d-invite">Inviter un membre</a></li><li><a href="#p2d-join">Côté invité : rejoindre la famille</a></li><li><a href="#p2d-members">Modifier ou retirer un membre</a></li><li><a href="#p2d-device">Connecter le téléphone de l&#x27;enfant</a></li><li><a href="#p2d-childmode">Mode enfant sur votre téléphone</a></li><li><a href="#p2d-editchild">Modifier un enfant</a></li></ul></li><li><a href="#p3" class="p"><span class="num">3</span>Le quotidien du parent</a><ul><li><a href="#p3-today">L&#x27;écran Aujourd&#x27;hui</a></li><li><a href="#p3-validate">Cocher et valider les routines</a></li><li><a href="#p3-redeem">Échanger une récompense</a></li><li><a href="#p3-pause-day">Un jour en pause</a></li></ul></li><li><a href="#p4" class="p"><span class="num">4</span>Côté enfant</a><ul><li><a href="#p4-routines">Mes routines</a></li><li><a href="#p4-pause-day">Un jour de pause</a></li><li><a href="#p4-timer">Le défi chrono</a></li><li><a href="#p4-gifts">Les récompenses côté enfant</a></li><li><a href="#p4-garden">Mon jardin</a></li><li><a href="#p4-reminders">Mes rappels</a></li><li><a href="#p4-badges">Les badges</a></li></ul></li><li><a href="#p5" class="p"><span class="num">5</span>Les réglages</a><ul><li><a href="#p5-week">Semaine et fuseau horaire</a></li><li><a href="#p5-auto">Validation automatique après minuit</a></li><li><a href="#p5-push">Rappels</a></li><li><a href="#p5-account">Code parent, sauvegarde et compte</a></li></ul></li><li><a href="#p6" class="p"><span class="num">6</span>Vacances et absences</a><ul><li><a href="#p6-why">Pause ou mode vacances ?</a></li><li><a href="#p6-pause">Programmer une pause</a></li><li><a href="#p6-edit-pause">Modifier ou arrêter une pause</a></li><li><a href="#p6-schedule">Programmer le mode vacances</a></li><li><a href="#p6-settings">Régler les routines</a></li><li><a href="#p6-during">Pendant les vacances</a></li><li><a href="#p6-stop">Modifier ou arrêter des vacances</a></li></ul></li><li><a href="#premium" class="p"><span class="num">7</span>Gratuit et Premium</a><ul><li><a href="#p7-nothing-is-lost">Rien n'est perdu</a></li><li><a href="#p7-on-the-childs-side">Côté enfant</a></li><li><a href="#p7-my-plan">Mon offre</a></li></ul></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Sommaire" data-none="Aucun résultat." data-one="1 résultat" data-many="{n} résultats" data-open="Déplier" data-close="Replier"><form class="gsearch" id="gsearch" role="search" onsubmit="return false"><label for="gq">Rechercher dans le guide</label><input id="gq" type="search" autocomplete="off" enterkeyhint="search"><p class="gstat" id="gstat" role="status" aria-live="polite"></p><ul class="gres" id="gres"></ul></form><ol><li><a href="#p0" class="p"><span class="num">🌻</span>Présentation</a><ul><li><a href="#p0-why">Pourquoi ça marche</a></li><li><a href="#p0-principles">Les principes</a></li><li><a href="#rename">L'application change de nom</a></li></ul></li><li><a href="#p1" class="p"><span class="num">1</span>Installation et compte</a><ul><li><a href="#p1-before">Avant de commencer</a></li><li><a href="#p1-home">L&#x27;écran d&#x27;accueil</a></li><li><a href="#p1-lang">Choisir la langue</a></li><li><a href="#p1-install">Étape 1 : installer l&#x27;application</a></li><li><a href="#p1-account">Étape 2 : créer son compte</a></li><li><a href="#p1-family">Étape 3 : créer ou rejoindre sa famille</a></li><li><a href="#p1-first">Étape 4 : premiers réglages</a></li><li><a href="#p1-problems">En cas de problème</a></li></ul></li><li><a href="#p2a" class="p"><span class="num">2a</span>La page Famille et le premier enfant</a><ul><li><a href="#p2a-page">La page Famille</a></li><li><a href="#p2a-child">Étape 1 : ajouter un enfant</a></li><li><a href="#p2a-routines">Étape 2 : choisir ses premières routines</a></li><li><a href="#p2a-next">Et ensuite</a></li></ul></li><li><a href="#p2b" class="p"><span class="num">2b</span>Les routines</a><ul><li><a href="#p2b-tab">L&#x27;onglet Routines</a></li><li><a href="#p2b-more">Ajouter d&#x27;autres modèles</a></li><li><a href="#p2b-create">Créer une routine</a></li><li><a href="#p2b-edit">Modifier ou supprimer une routine</a></li><li><a href="#p2b-oneoff">Ajouter une routine exceptionnelle</a></li><li><a href="#p2b-print">Imprimer la semaine</a></li><li><a href="#p2b-report">Scanner la feuille ou reporter la semaine (Premium)</a></li><li><a href="#p2b-today">Le résultat dans l&#x27;onglet Aujourd&#x27;hui</a></li></ul></li><li><a href="#p2c" class="p"><span class="num">2c</span>Récompenses et historique</a><ul><li><a href="#p2c-tab">L&#x27;onglet Récompenses</a></li><li><a href="#p2c-catalog">Choisir dans le référentiel</a></li><li><a href="#p2c-create">Créer une récompense ou un événement</a></li><li><a href="#p2c-history">L'onglet Historique</a></li><li><a href="#p2c-malus">Les malus (étoiles cassées)</a></li></ul></li><li><a href="#p2d" class="p"><span class="num">2d</span>Membres et téléphone de l&#x27;enfant</a><ul><li><a href="#p2d-invite">Inviter un membre</a></li><li><a href="#p2d-join">Côté invité : rejoindre la famille</a></li><li><a href="#p2d-members">Modifier ou retirer un membre</a></li><li><a href="#p2d-device">Connecter le téléphone de l&#x27;enfant</a></li><li><a href="#p2d-childmode">Mode enfant sur votre téléphone</a></li><li><a href="#p2d-editchild">Modifier un enfant</a></li></ul></li><li><a href="#p3" class="p"><span class="num">3</span>Le quotidien du parent</a><ul><li><a href="#p3-today">L&#x27;écran Aujourd&#x27;hui</a></li><li><a href="#p3-validate">Cocher et valider les routines</a></li><li><a href="#p3-redeem">Échanger une récompense</a></li><li><a href="#p3-pause-day">Un jour en pause</a></li></ul></li><li><a href="#p4" class="p"><span class="num">4</span>Côté enfant</a><ul><li><a href="#p4-routines">Mes routines</a></li><li><a href="#p4-pause-day">Un jour de pause</a></li><li><a href="#p4-timer">Le défi chrono</a></li><li><a href="#p4-gifts">Les récompenses côté enfant</a></li><li><a href="#p4-garden">Mon jardin</a></li><li><a href="#p4-reminders">Mes rappels</a></li><li><a href="#p4-badges">Les badges</a></li></ul></li><li><a href="#p5" class="p"><span class="num">5</span>Les réglages</a><ul><li><a href="#p5-week">Semaine et fuseau horaire</a></li><li><a href="#p5-auto">Validation automatique après minuit</a></li><li><a href="#p5-push">Rappels</a></li><li><a href="#p5-account">Code parent, sauvegarde et compte</a></li></ul></li><li><a href="#p6" class="p"><span class="num">6</span>Vacances et absences</a><ul><li><a href="#p6-why">Pause ou mode vacances ?</a></li><li><a href="#p6-pause">Programmer une pause</a></li><li><a href="#p6-edit-pause">Modifier ou arrêter une pause</a></li><li><a href="#p6-schedule">Programmer le mode vacances</a></li><li><a href="#p6-settings">Régler les routines</a></li><li><a href="#p6-during">Pendant les vacances</a></li><li><a href="#p6-stop">Modifier ou arrêter des vacances</a></li></ul></li><li><a href="#premium" class="p"><span class="num">7</span>Gratuit et Premium</a><ul><li><a href="#p7-nothing-is-lost">Rien n'est perdu</a></li><li><a href="#p7-on-the-childs-side">Côté enfant</a></li><li><a href="#p7-my-plan">Mon offre</a></li></ul></li></ol></nav>
   <main id="haut">
     <section class="part" id="p0"><h2><span class="num">🌻</span> Présentation</h2>
+<p class="tagline">Moins de crises, plus de fleurs</p>
 <div class="lead">
-<p><strong>Bienvenue dans SoisFier.</strong> SoisFier aide votre famille à installer les routines du quotidien : se brosser les dents, préparer son cartable, se coucher à l'heure. Votre enfant coche ce qu'il a fait, un adulte valide, et ses efforts deviennent visibles : des étoiles, une fleur qui pousse, des récompenses qu'il attend avec impatience.</p>
+<p><strong>Bienvenue dans Graine de Calme.</strong> Graine de Calme aide votre famille à installer les routines du quotidien : se brosser les dents, préparer son cartable, se coucher à l'heure. Votre enfant coche ce qu'il a fait, un adulte valide, et ses efforts deviennent visibles : des étoiles, une fleur qui pousse, des récompenses qu'il attend avec impatience.</p>
 </div>
 <h3 id="p0-why">Pourquoi ça marche</h3>
 <ul>
@@ -46,9 +45,16 @@
 <li><strong>Le téléphone de l'enfant n'a pas besoin de compte.</strong> Un code donné par un parent suffit (<a href="#p2d-device">partie 2d</a>).</li>
 </ol>
 <p>Pour démarrer, suivez les parties <a href="#p1">1</a>, <a href="#p2a">2a</a> et <a href="#p2b">2b</a> dans l'ordre. Les autres se lisent au besoin. Touchez une capture pour l'agrandir.</p>
+<h3 id="rename">L'application change de nom</h3>
+<p>SoisFier s'appelle désormais <strong>Graine de Calme</strong>. L'adresse reste la même : rien n'est à refaire, ni compte à recréer, ni rappels à réactiver.</p>
+<ul>
+<li><strong>Android</strong> : le nom et l'icône changent d'eux-mêmes sous quelques jours, quand Chrome met l'application à jour.</li>
+<li><strong>iPhone</strong> : le nom et l'icône sur l'écran d'accueil restent les anciens. Les rappels peuvent aussi montrer l'ancienne icône.</li>
+</ul>
+<p>Sur iPhone, ne supprimez pas l'icône pour la rajouter : vous devriez vous reconnecter et relier de nouveau le téléphone de l'enfant, avec un nouveau code.</p>
 </section>
     <section class="part" id="p1"><h2><span class="num">1</span> Installation et compte</h2>
-<p>Cette partie installe SoisFier sur un téléphone Android et crée le compte d'un parent, en 10 minutes environ.</p>
+<p>Cette partie installe Graine de Calme sur un téléphone Android et crée le compte d'un parent, en 10 minutes environ.</p>
 <h3 id="p1-before">Avant de commencer</h3>
 <ul>
 <li>Un téléphone Android avec Chrome.</li>
@@ -59,25 +65,25 @@
 <p>Au premier lancement, une présentation en quatre écrans, « Comment démarrer », explique les premiers gestes : ajouter son enfant, le laisser cocher, valider, voir sa fleur grandir. Elle s'affiche une seule fois, après la création ou l'adhésion à une famille. Pour la revoir : <a href="../?intro=1">Revoir la présentation</a>.</p>
 <h3 id="p1-home">L'écran d'accueil</h3>
 <p>L'écran d'accueil regroupe tout ce qu'il faut pour démarrer : se connecter, créer un compte, connecter le téléphone d'un enfant ou installer l'application.</p>
-<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="Écran d'accueil de SoisFier, avec les zones numérotées" width="660" height="1625" loading="lazy" decoding="async"></a><figcaption>Écran d'accueil de SoisFier, avec les zones numérotées</figcaption></figure>
+<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="Écran d'accueil de Graine de Calme, avec les zones numérotées" width="660" height="1625" loading="lazy" decoding="async"></a><figcaption>Écran d'accueil de Graine de Calme, avec les zones numérotées</figcaption></figure>
 <ol>
 <li><strong>Connexion / Créer un compte</strong> : bascule entre les deux formulaires.</li>
 <li><strong>E-mail et mot de passe</strong> : les identifiants du parent.</li>
 <li><strong>Me connecter</strong> : ouvre l'espace parent.</li>
 <li><strong>Mot de passe oublié</strong> : envoie un lien de réinitialisation à l'adresse saisie.</li>
 <li><strong>J'ai un code enfant</strong> : uniquement sur le téléphone de l'enfant (voir l'étape 4).</li>
-<li><strong>Installer l'application sur ce téléphone</strong> : ajoute SoisFier à l'écran d'accueil du téléphone.</li>
+<li><strong>Installer l'application sur ce téléphone</strong> : ajoute Graine de Calme à l'écran d'accueil du téléphone.</li>
 </ol>
 <h3 id="p1-lang">Choisir la langue</h3>
 <p>Côté adulte, le bouton 🌐 se trouve en haut de chaque écran, à côté du « ? ». Sur l'écran où l'on saisit le code enfant, il est seul ; en mode enfant, il est à côté du cadenas. La langue choisie s'applique tout de suite, sur cet appareil seulement, et sert aussi pour les rappels qu'il reçoit. Chaque membre de la famille, comme le téléphone de l'enfant, peut utiliser une langue différente. Le mode d'emploi existe aussi en <a href="ar/" lang="ar" hreflang="ar">العربية</a> et en <a href="en/" lang="en" hreflang="en">English</a> (bouton 🌐 en haut de cette page).</p>
 <figure><a href="img/l1.jpg" target="_blank" rel="noopener"><img src="img/l1.jpg" alt="Le bouton de langue, puis le choix de la langue" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Le bouton de langue, puis le choix de la langue</figcaption></figure>
 <h3 id="p1-install">Étape 1 : installer l'application</h3>
-<p>Une fois installée, SoisFier s'ouvre comme une application, sans barre d'adresse.</p>
+<p>Une fois installée, Graine de Calme s'ouvre comme une application, sans barre d'adresse.</p>
 <ol>
 <li>Ouvrez https://pyramid85cl209.github.io/SoisFier2/ dans <strong>Chrome</strong>.</li>
 <li>En bas de l'écran d'accueil, touchez <strong>Installer l'application sur ce téléphone</strong> (6). Si le bouton n'apparaît pas : menu ⋮ de Chrome, puis <strong>Ajouter à l'écran d'accueil</strong>.</li>
 <li>Dans la fenêtre qui s'ouvre, touchez <strong>Installer</strong>.</li>
-<li>L'icône SoisFier apparaît sur l'écran d'accueil du téléphone. Ouvrez-la : c'est elle qu'il faut utiliser ensuite.</li>
+<li>L'icône Graine de Calme apparaît sur l'écran d'accueil du téléphone. Ouvrez-la : c'est elle qu'il faut utiliser ensuite.</li>
 </ol>
 <figure><a href="img/m2.jpg" target="_blank" rel="noopener"><img src="img/m2.jpg" alt="Installation depuis Chrome, puis icône sur l'écran d'accueil" width="1270" height="1386" loading="lazy" decoding="async"></a><figcaption>Installation depuis Chrome, puis icône sur l'écran d'accueil</figcaption></figure>
 <h3 id="p1-account">Étape 2 : créer son compte</h3>
@@ -87,7 +93,7 @@
 <li>Saisissez votre <strong>prénom</strong> (2), votre <strong>e-mail</strong> (3) et un <strong>mot de passe</strong> d'au moins 6 caractères (4).</li>
 <li>Touchez <strong>Créer mon compte</strong> (5). Le message « Vérifiez votre boîte mail » s'affiche : touchez <strong>Compris</strong>.</li>
 <li>Ouvrez l'e-mail <strong>« Confirm your email address »</strong> envoyé par Supabase Auth (il est en anglais) et touchez le lien <strong>Confirm email address</strong>.</li>
-<li>Revenez dans SoisFier, onglet <strong>Connexion</strong>, et connectez-vous avec votre e-mail et votre mot de passe.</li>
+<li>Revenez dans Graine de Calme, onglet <strong>Connexion</strong>, et connectez-vous avec votre e-mail et votre mot de passe.</li>
 </ol>
 <figure><a href="img/m3.jpg" target="_blank" rel="noopener"><img src="img/m3.jpg" alt="Formulaire de création de compte, message de confirmation et e-mail reçu" width="1270" height="1243" loading="lazy" decoding="async"></a><figcaption>Formulaire de création de compte, message de confirmation et e-mail reçu</figcaption></figure>
 <p>Le lien de confirmation peut ouvrir une page dans le navigateur au lieu de l'application. Ce n'est pas grave : le compte est confirmé, il suffit de revenir dans l'application pour se connecter.</p>
@@ -203,7 +209,7 @@
 <figure><a href="img/a2.jpg" target="_blank" rel="noopener"><img src="img/a2.jpg" alt="Formulaire d'ajout d'un enfant" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>Formulaire d'ajout d'un enfant</figcaption></figure>
 <p>Le prénom, l'avatar et la couleur restent modifiables ensuite : Famille, puis <strong>Modifier</strong> à côté de l'enfant.</p>
 <h3 id="p2a-routines">Étape 2 : choisir ses premières routines</h3>
-<p>Juste après l'ajout, SoisFier demande <strong>Quel âge a l'enfant ?</strong> et propose trois tranches : 3-5 ans, 6-7 ans et 8-10 ans. Touchez-en une : un ensemble de routines et de récompenses adaptées s'affiche, déjà coché. Gardez ou retirez ce que vous voulez, puis touchez <strong>Ajouter</strong>. L'âge n'est pas enregistré. Les récompenses sont communes à tous les enfants de la famille.</p>
+<p>Juste après l'ajout, Graine de Calme demande <strong>Quel âge a l'enfant ?</strong> et propose trois tranches : 3-5 ans, 6-7 ans et 8-10 ans. Touchez-en une : un ensemble de routines et de récompenses adaptées s'affiche, déjà coché. Gardez ou retirez ce que vous voulez, puis touchez <strong>Ajouter</strong>. L'âge n'est pas enregistré. Les récompenses sont communes à tous les enfants de la famille.</p>
 <p>Pour tout choisir vous-même, touchez <strong>Choisir moi-même</strong> : la liste des 32 modèles de routines s'ouvre, rangés en six catégories (Hygiène, Autonomie, École, Maison, Comportement, Spiritualité) puis, dans chacune, par moment : le matin, le midi, la journée et le soir.</p>
 <ol>
 <li>Faites défiler la liste et cochez les routines qui correspondent à la journée de l'enfant.</li>
@@ -525,7 +531,7 @@
 <p>La personne invitée fait ces étapes sur son propre téléphone.</p>
 <figure><a href="img/e3.jpg" target="_blank" rel="noopener"><img src="img/e3.jpg" alt="Bienvenue, Rejoindre une famille, premier écran" width="1400" height="1028" loading="lazy" decoding="async"></a><figcaption>Bienvenue, Rejoindre une famille, premier écran</figcaption></figure>
 <ol>
-<li>Elle installe SoisFier et crée son compte, comme dans la <a href="#p1">partie 1</a>.</li>
+<li>Elle installe Graine de Calme et crée son compte, comme dans la <a href="#p1">partie 1</a>.</li>
 <li>Sur l'écran <strong>Bienvenue</strong>, elle ignore « Créer ma famille » et descend jusqu'à <strong>Rejoindre une famille</strong>.</li>
 <li>Elle saisit le <strong>code d'invitation</strong> (1) puis touche <strong>Rejoindre</strong> (2).</li>
 <li>Elle arrive sur l'écran Aujourd'hui, avec les enfants et les routines déjà en place. Le lien et les droits choisis à l'invitation sont appliqués automatiquement.</li>
@@ -553,9 +559,9 @@
 <figure><a href="img/e5.jpg" target="_blank" rel="noopener"><img src="img/e5.jpg" alt="Code sur le téléphone parent, saisie sur celui de l'enfant, écran de l'enfant" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>Code sur le téléphone parent, saisie sur celui de l'enfant, écran de l'enfant</figcaption></figure>
 <ol>
 <li>Sur votre téléphone : <strong>Famille</strong>, puis <strong>Connecter son appareil</strong> sous l'enfant. Un code à 6 caractères s'affiche.</li>
-<li>Sur le téléphone de l'enfant : ouvrez SoisFier et touchez <strong>J'ai un code enfant</strong> sur l'écran de connexion (voir la <a href="#p1">partie 1</a>).</li>
+<li>Sur le téléphone de l'enfant : ouvrez Graine de Calme et touchez <strong>J'ai un code enfant</strong> sur l'écran de connexion (voir la <a href="#p1">partie 1</a>).</li>
 <li>Saisissez le code puis touchez <strong>Connecter ce téléphone</strong>.</li>
-<li>L'enfant arrive sur son écran : son prénom, ses étoiles, son pot et ses routines du jour. Le <strong>cadenas</strong> (1) en haut à droite permet à un parent de déconnecter ce téléphone. Si le code est oublié, le lien <strong>Code oublié ?</strong> demande le mot de passe du compte ; après trop d'essais, il faut patienter. Hors connexion, si des coches n'ont pas encore été envoyées, une confirmation prévient qu'elles seraient perdues. Juste après, SoisFier lui propose d'activer ses rappels (<a href="#p4-reminders">partie 4</a>).</li>
+<li>L'enfant arrive sur son écran : son prénom, ses étoiles, son pot et ses routines du jour. Le <strong>cadenas</strong> (1) en haut à droite permet à un parent de déconnecter ce téléphone. Si le code est oublié, le lien <strong>Code oublié ?</strong> demande le mot de passe du compte ; après trop d'essais, il faut patienter. Hors connexion, si des coches n'ont pas encore été envoyées, une confirmation prévient qu'elles seraient perdues. Juste après, Graine de Calme lui propose d'activer ses rappels (<a href="#p4-reminders">partie 4</a>).</li>
 <li>Sur votre téléphone, touchez <strong>Terminé</strong>. Le téléphone apparaît sous l'enfant dans la page Famille.</li>
 </ol>
 <p>Pour retirer un téléphone (perdu, remplacé, ancien test) : <strong>Déconnecter</strong> sur sa ligne, puis confirmez. Il faudra un nouveau code pour le reconnecter.</p>
@@ -922,7 +928,7 @@
 <p><strong>Nom et dates</strong> change le nom et la fin (et le début, tant que les vacances n'ont pas commencé). <strong>Arrêter</strong> met fin à des vacances en cours : un message confirme que le dernier jour devient hier et que les routines habituelles reprennent dès aujourd'hui. Les étoiles déjà gagnées restent.</p></section>
 <section class="part" id="premium"><a id="p7"></a><h2><span class="num">7</span> Gratuit et Premium</h2>
 <p class="lead"><em>Ce qui reste gratuit, ce qu'apporte le Premium</em></p>
-<p>SoisFier est gratuit et sans publicité. Ce qui fait progresser votre enfant au quotidien reste gratuit : routines, étoiles, validation, fleur, récompenses, rappels, pauses et planning à imprimer. Le Premium, rattaché à la famille, ajoute de quoi suivre toute la fratrie et des outils avancés pour les parents.</p>
+<p>Graine de Calme est gratuit et sans publicité. Ce qui fait progresser votre enfant au quotidien reste gratuit : routines, étoiles, validation, fleur, récompenses, rappels, pauses et planning à imprimer. Le Premium, rattaché à la famille, ajoute de quoi suivre toute la fratrie et des outils avancés pour les parents.</p>
 <div class="tbl"><table>
 <thead><tr><th>Fonction</th><th>Gratuit</th><th>Premium</th></tr></thead>
 <tbody>

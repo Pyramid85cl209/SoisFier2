@@ -1,5 +1,5 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v34-ep15b";
+const CACHE = "soisfier-v34-ep15c";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
 // Aperçu d'une branche (/preview/) : jamais servi par le service worker de la production (il a le sien).
@@ -10,7 +10,7 @@ const GUIDE = new URL("guide/", self.registration.scope).pathname;
 const GUIDE_FILES = ["./guide/", "./guide/en/", "./guide/ar/", "./guide/guide.js", "./guide/guide.css"];
 const LANGCACHE = "soisfier-lang";   // langue de l'appareil (écrite par l'application, entrée ./sf-lang) : survit aux changements de version
 const CORE = ["./", "./index.html", "./css/tokens.css", "./css/app.css", "./js/config.js", "./js/core.js", "./js/garden.js", "./js/rules.js", "./js/ui.js", "./js/premium.js", "./js/parent.js", "./js/child.js", "./js/data.js", "./js/forms.js", "./js/report.js", "./js/scan.js", "./vendor/qrcode.min.js", "./vendor/jsqr.min.js", "./js/actions.js", "./js/holidays.js", "./js/actions-parent.js", "./js/actions-family.js", "./js/boot.js",
-  "./i18n/fr.json", "./i18n/en.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+  "./i18n/fr.json", "./i18n/en.json", "./manifest.webmanifest", "./icons/app-192.png", "./icons/app-512.png", "./icons/app.svg"];
 // EP-15 : dessins et polices, fichiers immuables (nom = version), aussi gardés pour le hors ligne ; à l'installation, recopiés de l'ancien cache s'ils y sont, sinon téléchargés
 const IMMUTABLE = ["./img/icons-1.svg", "./fonts/baloo-2-latin-600-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-700-normal.woff2",
   "./fonts/baloo-bhaijaan-2-arabic-400-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-600-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-700-normal.woff2"];
@@ -120,9 +120,9 @@ self.addEventListener("push", e => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   e.waitUntil((async () => {
     const fb = d.body && d.title ? null : await fallbackText();
-    const body = d.body || fb.body, icon = typeof d.icon_key === "string" && ICON_KEY.test(d.icon_key) ? "img/notif/" + d.icon_key + ".png" : "icon-192.png";
+    const body = d.body || fb.body, icon = typeof d.icon_key === "string" && ICON_KEY.test(d.icon_key) ? "img/notif/" + d.icon_key + ".png" : "icons/app-192.png";
     await self.registration.showNotification(d.title || fb.title, {
-      body, icon, badge: "icon-192.png", tag: "soisfier-rappel", renotify: true, vibrate: [80, 40, 80]
+      body, icon, badge: "icons/badge-96.png", tag: "soisfier-rappel", renotify: true, vibrate: [80, 40, 80]
     });
   })());
 });

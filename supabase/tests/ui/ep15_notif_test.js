@@ -29,8 +29,11 @@ ok("icon_key : « 🔤 » = ar.1f524 en arabe, 1f524 ailleurs", k("🔤", "ar") 
 ok("icon_key : emoji inconnu ou vide = pas de clé (logo)", k("🛸", "fr") === undefined && k("", "fr") === undefined && k(undefined, "en") === undefined);
 const sw = fs.readFileSync(path.join(APP, "sw.js"), "utf8"), re = new RegExp(sw.match(/const ICON_KEY = \/(.*)\/;/)[1]);
 ok("sw.js : forme de icon_key vérifiée (chemins et injections refusés)", ["1f9fa", "ar.1f524", "1f9d1-200d-1f373"].every(x => re.test(x)) && ["../x", "a/b", "1f9fa.png", "AR.1f524", "", "javascript:1", "ar.ar.1f524"].every(x => !re.test(x)));
-ok("sw.js : titre de secours app.name, icône du logo en repli", /j\.app && j\.app\.name/.test(sw) && /"icon-192\.png"/.test(sw));
+ok("sw.js : titre de secours app.name, icône du logo en repli", /j\.app && j\.app\.name/.test(sw) && /"icons\/app-192\.png"/.test(sw) && /badge: "icons\/badge-96\.png"/.test(sw));
 const fr = JSON.parse(fs.readFileSync(path.join(APP, "i18n/fr.json"), "utf8")), en = JSON.parse(fs.readFileSync(path.join(APP, "i18n/en.json"), "utf8")), arj = JSON.parse(fs.readFileSync(path.join(APP, "i18n/ar.json"), "utf8"));
+const man = JSON.parse(fs.readFileSync(path.join(APP, "manifest.webmanifest"), "utf8"));
+ok("manifeste : nom, noms localisés, icônes du logo présentes, adresse inchangée", man.name === "Graine de Calme" && man.short_name === "Graine de Calme" && man.name_localized.en.value === "Gentle Seed" && man.name_localized.ar.dir === "rtl" && man.icons.every(i => fs.existsSync(path.join(APP, i.src))) && man.start_url === "./" && man.scope === "./" && !("id" in man), JSON.stringify(man.icons.map(i => i.src)));
+ok("les 6 fichiers du logo existent", ["app.svg", "app-192.png", "app-512.png", "app-maskable-512.png", "apple-180.png", "badge-96.png"].every(f => fs.existsSync(path.join(APP, "icons", f))));
 ok("app.name dans les trois langues", fr.app.name === "Graine de Calme" && en.app.name === "Gentle Seed" && arj.app.name === "بذرة الهدوء");
 ok("push.fallback sans emoji", ![fr, en, arj].some(d => /[\u{1F000}-\u{1FAFF}]/u.test(d.push.fallback)));
 console.log("poids : " + sizes.reduce((a, b) => a + b, 0) + " octets, " + Math.round(sizes.reduce((a, b) => a + b, 0) / sizes.length) + " en moyenne");

@@ -139,7 +139,7 @@ A.removeMember = async el => {
   S.members = S.members.filter(x => x.user_id !== m.user_id); saveParentCache(); render(); toast(t("member.removed"));
   refreshParts(["m"]).then(render).catch(() => {});
 };
-A.shareInvite = async el => { try { await navigator.share({ title: "SoisFier", text: t("member.shareText", { code: el.dataset.code, url: location.origin + location.pathname }) }); } catch {} };
+A.shareInvite = async el => { try { await navigator.share({ title: tp("app.name"), text: t("member.shareText", { code: el.dataset.code, url: location.origin + location.pathname }) }); } catch {} };
 A.setPin = async () => {
   const p = await pinSheet(t("pin.title"), t("pin.chooseText"));
   if (p === null) return; if (!/^\d{4}$/.test(p)) return toast(t("pin.need4"), true);

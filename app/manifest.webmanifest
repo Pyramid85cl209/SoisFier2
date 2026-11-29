@@ -1,16 +1,47 @@
 {
-  "name": "SoisFier",
-  "short_name": "SoisFier",
+  "name": "Graine de Calme",
+  "short_name": "Graine de Calme",
+  "name_localized": {
+    "en": {
+      "value": "Gentle Seed"
+    },
+    "ar": {
+      "value": "بذرة الهدوء",
+      "dir": "rtl"
+    }
+  },
+  "short_name_localized": {
+    "en": {
+      "value": "Gentle Seed"
+    },
+    "ar": {
+      "value": "بذرة الهدوء",
+      "dir": "rtl"
+    }
+  },
   "description": "Routines, stars and rewards for children.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#E3F1FB",
-  "theme_color": "#237A49",
+  "background_color": "#FFF8E5",
+  "theme_color": "#FFF8E5",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

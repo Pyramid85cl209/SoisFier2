@@ -3,31 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دليل استخدام SoisFier</title>
-<meta name="description" content="دليل استخدام SoisFier الكامل: التثبيت، الأنشطة، المكافآت، النجوم المكسورة، الأفراد، اليوميات، جهة الطفل والإعدادات.">
+<title>دليل استخدام بذرة الهدوء</title>
+<meta name="description" content="دليل استخدام بذرة الهدوء الكامل: التثبيت، الأنشطة، المكافآت، النجوم المكسورة، الأفراد، اليوميات، جهة الطفل والإعدادات.">
 <meta name="theme-color" content="#237A49">
-<link rel="icon" href="../../icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../../icons/app-192.png">
+<link rel="stylesheet" href="../../css/tokens.css">
 <link rel="stylesheet" href="../guide.css">
 
 </head>
 <body>
 <header class="bar">
   <button class="btn menu-btn" id="menu" aria-expanded="false" aria-controls="toc">☰ المحتويات</button>
-  <span class="logo" aria-hidden="true">🌻</span>
-  <h1>دليل استخدام SoisFier</h1>
+  <img class="logo" src="../../icons/app.svg" alt="" width="28" height="28">
+  <h1>دليل استخدام بذرة الهدوء</h1>
   <details class="lang-menu"><summary class="btn" aria-label="Language / Langue / اللغة">🌐 AR</summary><div class="lang-pop"><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" aria-current="page">العربية</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../" hreflang="fr" lang="fr">Français</a></div></details>
   <a class="btn" href="../../" aria-label="العودة إلى التطبيق">→<span class="back-txt"> العودة إلى التطبيق</span></a>
 </header>
 <div class="scrim" id="scrim"></div>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="المحتويات" data-none="لا توجد نتائج." data-one="نتيجة واحدة" data-many="{n} نتيجة" data-open="توسيع" data-close="طيّ"><form class="gsearch" id="gsearch" role="search" onsubmit="return false"><label for="gq">ابحث في الدليل</label><input id="gq" type="search" autocomplete="off" enterkeyhint="search"><p class="gstat" id="gstat" role="status" aria-live="polite"></p><ul class="gres" id="gres"></ul></form><ol><li><a href="#p0" class="p"><span class="num">🌻</span>تقديم</a><ul><li><a href="#p0-why">لماذا ينجح ذلك</a></li><li><a href="#p0-principles">المبادئ</a></li></ul></li><li><a href="#p1" class="p"><span class="num">1</span>التثبيت والحساب</a><ul><li><a href="#p1-before">قبل البدء</a></li><li><a href="#p1-home">شاشة البداية</a></li><li><a href="#p1-lang">اختيار اللغة</a></li><li><a href="#p1-install">الخطوة 1: تثبيت التطبيق</a></li><li><a href="#p1-account">الخطوة 2: إنشاء الحساب</a></li><li><a href="#p1-family">الخطوة 3: إنشاء العائلة أو الانضمام إليها</a></li><li><a href="#p1-first">الخطوة 4: الإعدادات الأولى</a></li><li><a href="#p1-problems">عند حدوث مشكلة</a></li></ul></li><li><a href="#p2a" class="p"><span class="num">2أ</span>صفحة العائلة والطفل الأول</a><ul><li><a href="#p2a-page">صفحة العائلة</a></li><li><a href="#p2a-child">الخطوة 1: إضافة طفل</a></li><li><a href="#p2a-routines">الخطوة 2: اختيار أنشطته الأولى</a></li><li><a href="#p2a-next">وبعد ذلك</a></li></ul></li><li><a href="#p2b" class="p"><span class="num">2ب</span>الأنشطة</a><ul><li><a href="#p2b-tab">تبويب الأنشطة</a></li><li><a href="#p2b-more">إضافة نماذج أخرى</a></li><li><a href="#p2b-create">إنشاء نشاط</a></li><li><a href="#p2b-edit">تعديل نشاط أو حذفه</a></li><li><a href="#p2b-oneoff">إضافة نشاط استثنائي</a></li><li><a href="#p2b-print">طباعة الأسبوع</a></li><li><a href="#p2b-report">مسح الورقة أو ترحيل الأسبوع (بريميوم)</a></li><li><a href="#p2b-today">النتيجة في تبويب اليوم</a></li></ul></li><li><a href="#p2c" class="p"><span class="num">2ج</span>المكافآت والسجلّ</a><ul><li><a href="#p2c-tab">تبويب المكافآت</a></li><li><a href="#p2c-catalog">الاختيار من القائمة</a></li><li><a href="#p2c-create">إنشاء مكافأة أو مناسبة</a></li><li><a href="#p2c-history">تبويب السجلّ</a></li><li><a href="#p2c-malus">النجوم المكسورة</a></li></ul></li><li><a href="#p2d" class="p"><span class="num">2د</span>الأفراد وهاتف الطفل</a><ul><li><a href="#p2d-invite">دعوة فرد</a></li><li><a href="#p2d-join">من جهة المدعوّ: الانضمام إلى العائلة</a></li><li><a href="#p2d-members">تعديل فرد أو إزالته</a></li><li><a href="#p2d-device">ربط هاتف الطفل</a></li><li><a href="#p2d-childmode">وضع الطفل على هاتفكم</a></li><li><a href="#p2d-editchild">تعديل طفل</a></li></ul></li><li><a href="#p3" class="p"><span class="num">3</span>يوميات الوالدين</a><ul><li><a href="#p3-today">شاشة اليوم</a></li><li><a href="#p3-validate">تحديد الأنشطة وتأكيدها</a></li><li><a href="#p3-redeem">استبدال مكافأة</a></li><li><a href="#p3-pause-day">يوم توقّف</a></li></ul></li><li><a href="#p4" class="p"><span class="num">4</span>من جهة الطفل</a><ul><li><a href="#p4-routines">أنشطتنا</a></li><li><a href="#p4-pause-day">يوم توقّف</a></li><li><a href="#p4-timer">التحدّي المؤقّت</a></li><li><a href="#p4-gifts">المكافآت من جهة الطفل</a></li><li><a href="#p4-garden">حديقتنا</a></li><li><a href="#p4-reminders">تذكيراتنا</a></li><li><a href="#p4-badges">الأوسمة</a></li></ul></li><li><a href="#p5" class="p"><span class="num">5</span>الإعدادات</a><ul><li><a href="#p5-week">الأسبوع والمنطقة الزمنية</a></li><li><a href="#p5-auto">التأكيد التلقائي بعد منتصف الليل</a></li><li><a href="#p5-push">التذكيرات</a></li><li><a href="#p5-account">رمز الوالدين والنسخ الاحتياطي والحساب</a></li></ul></li><li><a href="#p6" class="p"><span class="num">6</span>العطلات والغيابات</a><ul><li><a href="#p6-why">توقّف أم وضع العطلة؟</a></li><li><a href="#p6-pause">برمجة توقّف</a></li><li><a href="#p6-edit-pause">تعديل توقّف أو إيقافه</a></li><li><a href="#p6-schedule">برمجة وضع العطلة</a></li><li><a href="#p6-settings">ضبط الأنشطة</a></li><li><a href="#p6-during">خلال العطلة</a></li><li><a href="#p6-stop">تعديل العطلة أو إيقافها</a></li></ul></li><li><a href="#premium" class="p"><span class="num">7</span>المجاني وبريميوم</a><ul><li><a href="#p7-nothing-is-lost">لا شيء يضيع</a></li><li><a href="#p7-on-the-childs-side">من جهة الطفل</a></li><li><a href="#p7-my-plan">اشتراكي</a></li></ul></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="المحتويات" data-none="لا توجد نتائج." data-one="نتيجة واحدة" data-many="{n} نتيجة" data-open="توسيع" data-close="طيّ"><form class="gsearch" id="gsearch" role="search" onsubmit="return false"><label for="gq">ابحث في الدليل</label><input id="gq" type="search" autocomplete="off" enterkeyhint="search"><p class="gstat" id="gstat" role="status" aria-live="polite"></p><ul class="gres" id="gres"></ul></form><ol><li><a href="#p0" class="p"><span class="num">🌻</span>تقديم</a><ul><li><a href="#p0-why">لماذا ينجح ذلك</a></li><li><a href="#p0-principles">المبادئ</a></li><li><a href="#rename">التطبيق يغيّر اسمه</a></li></ul></li><li><a href="#p1" class="p"><span class="num">1</span>التثبيت والحساب</a><ul><li><a href="#p1-before">قبل البدء</a></li><li><a href="#p1-home">شاشة البداية</a></li><li><a href="#p1-lang">اختيار اللغة</a></li><li><a href="#p1-install">الخطوة 1: تثبيت التطبيق</a></li><li><a href="#p1-account">الخطوة 2: إنشاء الحساب</a></li><li><a href="#p1-family">الخطوة 3: إنشاء العائلة أو الانضمام إليها</a></li><li><a href="#p1-first">الخطوة 4: الإعدادات الأولى</a></li><li><a href="#p1-problems">عند حدوث مشكلة</a></li></ul></li><li><a href="#p2a" class="p"><span class="num">2أ</span>صفحة العائلة والطفل الأول</a><ul><li><a href="#p2a-page">صفحة العائلة</a></li><li><a href="#p2a-child">الخطوة 1: إضافة طفل</a></li><li><a href="#p2a-routines">الخطوة 2: اختيار أنشطته الأولى</a></li><li><a href="#p2a-next">وبعد ذلك</a></li></ul></li><li><a href="#p2b" class="p"><span class="num">2ب</span>الأنشطة</a><ul><li><a href="#p2b-tab">تبويب الأنشطة</a></li><li><a href="#p2b-more">إضافة نماذج أخرى</a></li><li><a href="#p2b-create">إنشاء نشاط</a></li><li><a href="#p2b-edit">تعديل نشاط أو حذفه</a></li><li><a href="#p2b-oneoff">إضافة نشاط استثنائي</a></li><li><a href="#p2b-print">طباعة الأسبوع</a></li><li><a href="#p2b-report">مسح الورقة أو ترحيل الأسبوع (بريميوم)</a></li><li><a href="#p2b-today">النتيجة في تبويب اليوم</a></li></ul></li><li><a href="#p2c" class="p"><span class="num">2ج</span>المكافآت والسجلّ</a><ul><li><a href="#p2c-tab">تبويب المكافآت</a></li><li><a href="#p2c-catalog">الاختيار من القائمة</a></li><li><a href="#p2c-create">إنشاء مكافأة أو مناسبة</a></li><li><a href="#p2c-history">تبويب السجلّ</a></li><li><a href="#p2c-malus">النجوم المكسورة</a></li></ul></li><li><a href="#p2d" class="p"><span class="num">2د</span>الأفراد وهاتف الطفل</a><ul><li><a href="#p2d-invite">دعوة فرد</a></li><li><a href="#p2d-join">من جهة المدعوّ: الانضمام إلى العائلة</a></li><li><a href="#p2d-members">تعديل فرد أو إزالته</a></li><li><a href="#p2d-device">ربط هاتف الطفل</a></li><li><a href="#p2d-childmode">وضع الطفل على هاتفكم</a></li><li><a href="#p2d-editchild">تعديل طفل</a></li></ul></li><li><a href="#p3" class="p"><span class="num">3</span>يوميات الوالدين</a><ul><li><a href="#p3-today">شاشة اليوم</a></li><li><a href="#p3-validate">تحديد الأنشطة وتأكيدها</a></li><li><a href="#p3-redeem">استبدال مكافأة</a></li><li><a href="#p3-pause-day">يوم توقّف</a></li></ul></li><li><a href="#p4" class="p"><span class="num">4</span>من جهة الطفل</a><ul><li><a href="#p4-routines">أنشطتنا</a></li><li><a href="#p4-pause-day">يوم توقّف</a></li><li><a href="#p4-timer">التحدّي المؤقّت</a></li><li><a href="#p4-gifts">المكافآت من جهة الطفل</a></li><li><a href="#p4-garden">حديقتنا</a></li><li><a href="#p4-reminders">تذكيراتنا</a></li><li><a href="#p4-badges">الأوسمة</a></li></ul></li><li><a href="#p5" class="p"><span class="num">5</span>الإعدادات</a><ul><li><a href="#p5-week">الأسبوع والمنطقة الزمنية</a></li><li><a href="#p5-auto">التأكيد التلقائي بعد منتصف الليل</a></li><li><a href="#p5-push">التذكيرات</a></li><li><a href="#p5-account">رمز الوالدين والنسخ الاحتياطي والحساب</a></li></ul></li><li><a href="#p6" class="p"><span class="num">6</span>العطلات والغيابات</a><ul><li><a href="#p6-why">توقّف أم وضع العطلة؟</a></li><li><a href="#p6-pause">برمجة توقّف</a></li><li><a href="#p6-edit-pause">تعديل توقّف أو إيقافه</a></li><li><a href="#p6-schedule">برمجة وضع العطلة</a></li><li><a href="#p6-settings">ضبط الأنشطة</a></li><li><a href="#p6-during">خلال العطلة</a></li><li><a href="#p6-stop">تعديل العطلة أو إيقافها</a></li></ul></li><li><a href="#premium" class="p"><span class="num">7</span>المجاني وبريميوم</a><ul><li><a href="#p7-nothing-is-lost">لا شيء يضيع</a></li><li><a href="#p7-on-the-childs-side">من جهة الطفل</a></li><li><a href="#p7-my-plan">اشتراكي</a></li></ul></li></ol></nav>
   <main id="haut">
 <section class="part" id="p0"><h2><span class="num">🌻</span> تقديم</h2>
+<p class="tagline">أزمات أقل، وزهور أكثر</p>
 <div class="lead">
-<p><strong>أهلًا بكم في SoisFier.</strong> يساعد SoisFier عائلتكم على ترسيخ الأنشطة اليومية: تنظيف الأسنان، تجهيز الحقيبة المدرسية، النوم في الموعد. يحدّد طفلكم ما أنجزه، ويؤكّده أحد الكبار، فتصبح جهوده مرئية: نجوم، وزهرة تنمو، ومكافآت ينتظرها بشوق.</p>
+<p><strong>أهلًا بكم في بذرة الهدوء.</strong> يساعد بذرة الهدوء عائلتكم على ترسيخ الأنشطة اليومية: تنظيف الأسنان، تجهيز الحقيبة المدرسية، النوم في الموعد. يحدّد طفلكم ما أنجزه، ويؤكّده أحد الكبار، فتصبح جهوده مرئية: نجوم، وزهرة تنمو، ومكافآت ينتظرها بشوق.</p>
 </div>
 <h3 id="p0-why">لماذا ينجح ذلك</h3>
 <ul>
@@ -47,10 +46,17 @@
 </ol>
 <p>للبدء، اتّبعوا الأجزاء <a href="#p1">1</a> و<a href="#p2a">2أ</a> و<a href="#p2b">2ب</a> بالترتيب. تُقرأ الأجزاء الأخرى عند الحاجة. المسوا أي صورة لتكبيرها.</p>
 <p class="note">هذه الترجمة العربية في مرحلة المراجعة. في الصور، الأسبوع يبدأ يوم السبت والعطلة يوما الجمعة والسبت، والبيانات وهمية.</p>
+<h3 id="rename">التطبيق يغيّر اسمه</h3>
+<p>صار اسم SoisFier الآن <strong>بذرة الهدوء</strong>. العنوان نفسه، فلا شيء عليكم إعادته: لا حساب جديد ولا تذكيرات تُفعَّل من جديد.</p>
+<ul>
+<li><strong>Android</strong>: يتغيّر الاسم والأيقونة من تلقاء نفسيهما خلال أيام قليلة، عندما يحدّث Chrome التطبيق.</li>
+<li><strong>iPhone</strong>: يبقى الاسم والأيقونة القديمان على الشاشة الرئيسية، وقد تعرض التذكيرات الأيقونة القديمة أيضًا.</li>
+</ul>
+<p>على iPhone، لا تحذفوا الأيقونة لإضافتها من جديد: سيلزمكم تسجيل الدخول مرة أخرى وربط هاتف الطفل برمز جديد.</p>
 </section>
 
 <section class="part" id="p1"><h2><span class="num">1</span> التثبيت والحساب</h2>
-<p>يثبّت هذا الجزء SoisFier على هاتف أندرويد وينشئ حساب أحد الوالدين، في حوالي 10 دقائق.</p>
+<p>يثبّت هذا الجزء بذرة الهدوء على هاتف أندرويد وينشئ حساب أحد الوالدين، في حوالي 10 دقائق.</p>
 <h3 id="p1-before">قبل البدء</h3>
 <ul>
 <li>هاتف أندرويد مع متصفّح Chrome.</li>
@@ -61,26 +67,26 @@
 <p>عند أول فتح للتطبيق، يشرح تقديم من أربع شاشات، «كيف نبدأ»، الخطوات الأولى: إضافة طفلكم، وتركه يحدّد أنشطته، ثم التأكيد، ومشاهدة زهرته تنمو. يظهر مرة واحدة، بعد إنشاء عائلة أو الانضمام إليها. لمشاهدته من جديد: <a href="../../?intro=1">عرض التقديم</a>.</p>
 <h3 id="p1-home">شاشة البداية</h3>
 <p>تجمع شاشة البداية كل ما يلزم للبدء: تسجيل الدخول، إنشاء حساب، ربط هاتف طفل أو تثبيت التطبيق.</p>
-<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="شاشة البداية في SoisFier مع المناطق المرقّمة" width="660" height="1474" loading="lazy" decoding="async"></a><figcaption>شاشة البداية في SoisFier مع المناطق المرقّمة</figcaption></figure>
+<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="شاشة البداية في بذرة الهدوء مع المناطق المرقّمة" width="660" height="1474" loading="lazy" decoding="async"></a><figcaption>شاشة البداية في بذرة الهدوء مع المناطق المرقّمة</figcaption></figure>
 <ol>
 <li><strong>تسجيل الدخول / إنشاء حساب</strong>: للتبديل بين النموذجين.</li>
 <li><strong>البريد الإلكتروني وكلمة المرور</strong>: بيانات دخول الوالد.</li>
 <li><strong>دخول</strong>: يفتح مساحة الوالدين.</li>
 <li><strong>نسيت كلمة المرور</strong>: يرسل رابط إعادة تعيين إلى البريد المُدخَل.</li>
 <li><strong>لدي رمز الطفل</strong>: على هاتف الطفل فقط (انظروا الخطوة 4).</li>
-<li><strong>تثبيت التطبيق على هذا الهاتف</strong>: يضيف SoisFier إلى الشاشة الرئيسية للهاتف.</li>
+<li><strong>تثبيت التطبيق على هذا الهاتف</strong>: يضيف بذرة الهدوء إلى الشاشة الرئيسية للهاتف.</li>
 <li><strong>🌐 اللغة</strong>: لاختيار لغة التطبيق على هذا الجهاز (انظروا أدناه).</li>
 </ol>
 <h3 id="p1-lang">اختيار اللغة</h3>
 <p>في جهة الكبار، يظهر الزر 🌐 أعلى كل شاشة، بجانب زر «?». وفي شاشة إدخال رمز الطفل يظهر وحده؛ وفي وضع الطفل يكون بجانب القفل. تُطبَّق اللغة المختارة فورًا على هذا الجهاز فقط، وتُستعمل أيضًا للتذكيرات التي يتلقاها. يمكن لكل فرد من العائلة، ولهاتف الطفل، استعمال لغة مختلفة.</p>
 <figure><a href="img/l1.jpg" target="_blank" rel="noopener"><img src="img/l1.jpg" alt="زر اللغة واختيار اللغة" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>زر اللغة واختيار اللغة</figcaption></figure>
 <h3 id="p1-install">الخطوة 1: تثبيت التطبيق</h3>
-<p>بعد التثبيت، يُفتح SoisFier كتطبيق، دون شريط العنوان.</p>
+<p>بعد التثبيت، يُفتح بذرة الهدوء كتطبيق، دون شريط العنوان.</p>
 <ol>
 <li>افتحوا https://pyramid85cl209.github.io/SoisFier2/ في <strong>Chrome</strong>.</li>
 <li>أسفل شاشة البداية، المسوا <strong>تثبيت التطبيق على هذا الهاتف</strong> (6). إن لم يظهر الزر: قائمة ⋮ في Chrome، ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
 <li>في النافذة التي تُفتح، المسوا <strong>تثبيت</strong>.</li>
-<li>تظهر أيقونة SoisFier على الشاشة الرئيسية للهاتف. افتحوها: هي التي تُستعمل بعد ذلك.</li>
+<li>تظهر أيقونة بذرة الهدوء على الشاشة الرئيسية للهاتف. افتحوها: هي التي تُستعمل بعد ذلك.</li>
 </ol>
 <figure><a href="../img/m2.jpg" target="_blank" rel="noopener"><img src="../img/m2.jpg" alt="التثبيت من Chrome، ثم الأيقونة على الشاشة الرئيسية (لقطة بالفرنسية)" width="1270" height="1386" loading="lazy" decoding="async"></a><figcaption>التثبيت من Chrome، ثم الأيقونة على الشاشة الرئيسية (لقطة بالفرنسية)</figcaption></figure>
 <h3 id="p1-account">الخطوة 2: إنشاء الحساب</h3>
@@ -90,7 +96,7 @@
 <li>أدخلوا <strong>الاسم الأول</strong> (2) و<strong>البريد الإلكتروني</strong> (3) و<strong>كلمة مرور</strong> من 6 أحرف على الأقل (4).</li>
 <li>المسوا <strong>إنشاء حسابي</strong> (5). تظهر رسالة «تحقّقوا من بريدكم»: المسوا <strong>فهمت</strong>.</li>
 <li>افتحوا رسالة <strong>«Confirm your email address»</strong> المرسلة من Supabase Auth (وهي بالإنجليزية) والمسوا الرابط <strong>Confirm email address</strong>.</li>
-<li>عودوا إلى SoisFier، تبويب <strong>تسجيل الدخول</strong>، وادخلوا ببريدكم وكلمة المرور.</li>
+<li>عودوا إلى بذرة الهدوء، تبويب <strong>تسجيل الدخول</strong>، وادخلوا ببريدكم وكلمة المرور.</li>
 </ol>
 <figure><a href="img/m3.jpg" target="_blank" rel="noopener"><img src="img/m3.jpg" alt="نموذج إنشاء الحساب ورسالة التأكيد" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>نموذج إنشاء الحساب ورسالة التأكيد</figcaption></figure>
 <p>قد يفتح رابط التأكيد صفحة في المتصفّح بدل التطبيق. لا بأس: الحساب مؤكَّد، ويكفي العودة إلى التطبيق لتسجيل الدخول.</p>
@@ -181,7 +187,7 @@
 <figure><a href="img/a2.jpg" target="_blank" rel="noopener"><img src="img/a2.jpg" alt="نموذج إضافة طفل" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>نموذج إضافة طفل</figcaption></figure>
 <p>يبقى الاسم والصورة الرمزية واللون قابلة للتعديل: العائلة، ثم <strong>تعديل</strong> بجانب الطفل.</p>
 <h3 id="p2a-routines">الخطوة 2: اختيار أنشطته الأولى</h3>
-<p>بعد الإضافة مباشرة، يسأل SoisFier <strong>كم عمر الطفل؟</strong> ويقترح ثلاث فئات: 3-5 سنوات و6-7 سنوات و8-10 سنوات. المسوا إحداها: تظهر مجموعة من الأنشطة والمكافآت المناسبة، وهي محدَّدة مسبقًا. أبقوا ما تريدون واحذفوا الباقي، ثم المسوا <strong>إضافة</strong>. لا يُحفظ العمر. المكافآت مشتركة بين جميع أطفال العائلة.</p>
+<p>بعد الإضافة مباشرة، يسأل بذرة الهدوء <strong>كم عمر الطفل؟</strong> ويقترح ثلاث فئات: 3-5 سنوات و6-7 سنوات و8-10 سنوات. المسوا إحداها: تظهر مجموعة من الأنشطة والمكافآت المناسبة، وهي محدَّدة مسبقًا. أبقوا ما تريدون واحذفوا الباقي، ثم المسوا <strong>إضافة</strong>. لا يُحفظ العمر. المكافآت مشتركة بين جميع أطفال العائلة.</p>
 <p>لاختيار كل شيء بأنفسكم، المسوا <strong>سأختار بنفسي</strong>: تُفتح قائمة نماذج الأنشطة الـ32، مرتّبة في ست فئات (النظافة، الاستقلالية، المدرسة، البيت، السلوك، الروحانيات) ثم، في كل فئة، حسب الوقت: الصباح، الظهر، النهار والمساء.</p>
 <ol>
 <li>مرّروا القائمة وحدّدوا الأنشطة التي تناسب يوم الطفل.</li>
@@ -436,7 +442,7 @@
 <h3 id="p2d-join">من جهة المدعوّ: الانضمام إلى العائلة</h3>
 <p>يقوم الشخص المدعو بهذه الخطوات على هاتفه.</p>
 <ol>
-<li>يثبّت SoisFier وينشئ حسابه كما في <a href="#p1">الجزء 1</a>.</li>
+<li>يثبّت بذرة الهدوء وينشئ حسابه كما في <a href="#p1">الجزء 1</a>.</li>
 <li>في شاشة <strong>أهلًا وسهلًا</strong>، يتجاهل «إنشاء عائلتي» وينزل إلى <strong>الانضمام إلى عائلة</strong> (انظروا صورة الخطوة 3 في الجزء 1).</li>
 <li>يُدخل <strong>رمز الدعوة</strong> ثم يلمس <strong>انضمام</strong>.</li>
 <li>يصل إلى شاشة اليوم، والأطفال والأنشطة في مكانها. تُطبَّق الصلة والصلاحيات المختارة عند الدعوة تلقائيًا.</li>
@@ -464,9 +470,9 @@
 <figure><a href="img/e5.jpg" target="_blank" rel="noopener"><img src="img/e5.jpg" alt="الرمز على هاتف الوالد، الإدخال على هاتف الطفل، شاشة الطفل" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>الرمز على هاتف الوالد، الإدخال على هاتف الطفل، شاشة الطفل</figcaption></figure>
 <ol>
 <li>على هاتفكم: <strong>العائلة</strong>، ثم <strong>ربط جهازه</strong> تحت الطفل. يظهر رمز من 6 أحرف.</li>
-<li>على هاتف الطفل: افتحوا SoisFier والمسوا <strong>لدي رمز الطفل</strong> في شاشة الدخول (انظروا <a href="#p1">الجزء 1</a>).</li>
+<li>على هاتف الطفل: افتحوا بذرة الهدوء والمسوا <strong>لدي رمز الطفل</strong> في شاشة الدخول (انظروا <a href="#p1">الجزء 1</a>).</li>
 <li>أدخلوا الرمز ثم المسوا <strong>ربط هذا الهاتف</strong>.</li>
-<li>يصل الطفل إلى شاشته: اسمه ونجومه وأصيصه وأنشطة اليوم. يتيح <strong>القفل</strong> (1) لأحد الوالدين فصل هذا الهاتف. وإذا نُسي الرمز، يطلب رابط <strong>نسيتم الرمز؟</strong> كلمة مرور الحساب؛ وبعد محاولات كثيرة عليكم الانتظار. وعند انقطاع الاتصال، إن وُجدت علامات لم تُرسَل بعد، تحذّر رسالة تأكيد من ضياعها. ويتيح الزر 🌐 (2) اختيار لغة هذا الهاتف. بعد ذلك مباشرة، يقترح SoisFier تفعيل تذكيراته (<a href="#p4-reminders">الجزء 4</a>).</li>
+<li>يصل الطفل إلى شاشته: اسمه ونجومه وأصيصه وأنشطة اليوم. يتيح <strong>القفل</strong> (1) لأحد الوالدين فصل هذا الهاتف. وإذا نُسي الرمز، يطلب رابط <strong>نسيتم الرمز؟</strong> كلمة مرور الحساب؛ وبعد محاولات كثيرة عليكم الانتظار. وعند انقطاع الاتصال، إن وُجدت علامات لم تُرسَل بعد، تحذّر رسالة تأكيد من ضياعها. ويتيح الزر 🌐 (2) اختيار لغة هذا الهاتف. بعد ذلك مباشرة، يقترح بذرة الهدوء تفعيل تذكيراته (<a href="#p4-reminders">الجزء 4</a>).</li>
 <li>على هاتفكم، المسوا <strong>تم</strong>. يظهر الهاتف تحت الطفل في صفحة العائلة.</li>
 </ol>
 <p>لإزالة هاتف (ضائع، مستبدل، تجربة قديمة): <strong>فصل</strong> في سطره، ثم أكّدوا. سيلزم رمز جديد لإعادة ربطه.</p>
@@ -760,7 +766,7 @@
 <p><strong>الاسم والتواريخ</strong> يغيّر الاسم والنهاية (والبداية ما دامت العطلة لم تبدأ). <strong>إيقاف</strong> ينهي عطلة جارية: تؤكّد رسالة أنّ آخر يوم يصبح أمس وأنّ الأنشطة المعتادة تعود ابتداءً من اليوم. تُحفظ النجوم المكتسبة.</p></section>
 <section class="part" id="premium"><a id="p7"></a><h2><span class="num">7</span> المجاني وبريميوم</h2>
 <p class="lead"><em>ما يبقى مجانيًا وما يضيفه بريميوم</em></p>
-<p>SoisFier مجاني وبلا إعلانات. كلّ ما يساعد طفلكم على التقدّم يوميًا يبقى مجانيًا: الأنشطة والنجوم والتأكيد والزهرة والمكافآت والتذكيرات والتوقّفات والجدول المطبوع. بريميوم، المرتبط بالعائلة، يتيح متابعة جميع الإخوة ويضيف أدوات متقدّمة لأولياء الأمور.</p>
+<p>بذرة الهدوء مجاني وبلا إعلانات. كلّ ما يساعد طفلكم على التقدّم يوميًا يبقى مجانيًا: الأنشطة والنجوم والتأكيد والزهرة والمكافآت والتذكيرات والتوقّفات والجدول المطبوع. بريميوم، المرتبط بالعائلة، يتيح متابعة جميع الإخوة ويضيف أدوات متقدّمة لأولياء الأمور.</p>
 <div class="tbl"><table>
 <thead><tr><th>الميزة</th><th>مجاني</th><th>بريميوم</th></tr></thead>
 <tbody>
