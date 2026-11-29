@@ -104,7 +104,7 @@ function rewardForm(w, preset) {
 function childForm(c) {
   const isNew = !c;
   c = c || { name: "", emoji: "🧒", color: COLORS[S.children.length % COLORS.length] };
-  S.form = { color: c.color };
+  S.form = { color: COLORS[kidN(c.color) - 1] };   // toujours un des 6 codes (solution §5.3)
   openSheet(`<h2>${isNew ? t("child.add") : t("btn.edit")}</h2>
     <label class="f">${t("child.firstName")}<input id="k-name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></label>
     <div class="f"><span>${t("child.avatar")}</span><input type="hidden" id="k-emoji" value="${esc(c.emoji)}">${emoPicker("k-emoji", [["", EMO_K]], "child", c.emoji)}</div>

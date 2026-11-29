@@ -101,6 +101,18 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
     }
     await ctx.close();
   }
+  // KO-1 (R00-11 CA1) : aucun « .emoji » ni « .e » collé à un texte hors icFor, iconId, iconField (fenêtres et annonces en texte seul)
+  const bad = [];
+  for (const f of fs.readdirSync(ROOT + "/js").filter(x => x.endsWith(".js"))) fs.readFileSync(ROOT + "/js/" + f, "utf8").split("\n").forEach((l, i) => {
+    if (/icFor\(|iconId\(|iconField\(|emoPicker\(/.test(l)) l = l.replace(/\$\{emoPicker\([^}]*\}/g, ""); if (/icFor\(|iconId\(|iconField\(/.test(l)) return;
+    l = l.replace(/value="\$\{esc\(\w+\.(emoji|e)\)\}"/g, "");   // champ caché de la grille : valeur, jamais affichée
+    if (/\$\{[^}]*\b\w+\.(emoji|e)\b[^}]*\}|\+\s*\w+\.(emoji|e)\b(?!\w)|\b\w+\.(emoji|e)\s*\+/.test(l)) bad.push(f + ":" + (i + 1));
+  });
+  ok("aucun emoji (.emoji, .e) concaténé à un texte hors icFor, iconId, iconField", bad.length === 0, bad.join(" "));
+  // KO-2 : le formulaire de l'enfant écrit toujours un des 6 codes
+  { const { page, ctx } = await open({ kids: 1, seen: true, tab: "family" });
+    const cc = await page.evaluate(() => { childForm({ id: "k1", name: "X", emoji: "🐻", color: "#2E9E5B" }); const a = S.form.color; closeSheet(); childForm({ name: "", emoji: "🧒", color: "#123456" }); const b = S.form.color; closeSheet(); return [a, b, COLORS.includes(a), COLORS.includes(b)]; });
+    ok("couleur ancienne ou inconnue : S.form.color est un des 6 codes", cc[2] && cc[3] && cc[0] === "#2E8B57", JSON.stringify(cc)); await ctx.close(); }
   // Polices et dessins servis par le site, aucun appel à Google (ST-04, C-09)
   const { page, ctx } = await open({ kids: 1, seen: true }); const reqs = [];
   page.on("request", q => reqs.push(q.url())); await page.reload(); await page.waitForTimeout(900);

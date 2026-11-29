@@ -244,7 +244,7 @@ async function loadChild(cid) {
     const shown = nb.map(k => visibleBadges().find(b => b.k === k)).filter(Boolean);
     if (gain || shown.length) setTimeout(() => {
       celebrate(true);
-      const names = shown.map(b => b.e + " " + b.n).join(t("sep"));
+      const names = shown.map(b => b.n).join(t("sep"));
       toast(gain ? tp("kid.gain", { n: gain.diff }) : t("kid.newBadge", { names }));
       if (gain && shown.length) setTimeout(() => toast(t("kid.newBadge", { names })), 3000);
     }, 400);

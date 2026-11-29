@@ -34,7 +34,7 @@ A.kidImg = async el => {
 };
 A.cRedeem = async el => {
   const w = S.cs.rewards.find(x => x.id === el.dataset.id);
-  if (!await confirmSheet(`${w.emoji} ${w.title}`, t("kid.exchangeConfirm", { n: w.cost }), t("kid.yesChoose"))) return;
+  if (!await confirmSheet(w.title, t("kid.exchangeConfirm", { n: w.cost }), t("kid.yesChoose"))) return;
   await flushQueue();
   const { error } = await sb.rpc("child_redeem", { p_token: store.get("childToken"), p_child: S.cs.child.id, p_reward: w.id });
   if (error) { if (isNetErr(error)) return toast(t("kid.needInternet"), true); throw error; }
