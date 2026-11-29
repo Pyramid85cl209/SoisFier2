@@ -69,6 +69,14 @@ function render() {
 }
 
 /* ---------- Langue et aide ---------- */
+// F00-06 : fenêtre « SoisFier devient … », une seule fois par appareil ; fermée par « Compris », Échap ou un clic à côté (repère local, rien en base)
+function maybeRename() {
+  if (!S.renameDue || S.screen !== "parent" || dlg.open) return;
+  S.renameDue = false;
+  openSheet(`<h2 id="rn-t" tabindex="-1">${t("rename.title")}</h2><p>${t("rename.text")}</p><div class="sheet-actions"><a class="btn ghost" href="${guideHref()}#rename" target="_blank" rel="noopener">${t("rename.guide")}</a><button class="btn" id="rn-ok">${t("rename.ok")}</button></div>`);
+  dlg.addEventListener("close", () => store.set("renameSeen", 1), { once: true });
+  $("#rn-ok").onclick = closeSheet; dlg.querySelector("h2").focus();
+}
 const guideHref = () => curLang() === "fr" ? PATHS.guide : `${PATHS.guide}${curLang()}/`;
 const langBtn = () => `<button class="lang-btn" data-act="pickLang" aria-label="${t("lang.title")}">${ic("ui.lang")}</button>`;
 const topButtons = (help = true) => `<div class="help-float">${langBtn()}${help ? `<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a>` : ""}</div>`;
@@ -82,7 +90,7 @@ const installBtn = () => installEvt ? `<button class="btn ghost wide" data-act="
 function renderAuth() {
   const m = S.authMode;
   app.innerHTML = `<main class="wrap auth">${topButtons()}
-    <div class="auth-hero">${plantSVG(4, "var(--kid-2)", "SoisFier")}<h1>SoisFier</h1><p>${t("auth.tagline")}</p></div>
+    <div class="auth-hero">${plantSVG(4, "var(--kid-2)", t("app.name"))}<h1>${t("app.name")}</h1><p>${t("auth.tagline")}</p></div>
     <div class="seg wide" role="tablist">
       <button role="tab" aria-selected="${m === "login"}" class="${m === "login" ? "on" : ""}" data-act="authMode" data-v="login">${t("auth.login")}</button>
       <button role="tab" aria-selected="${m === "signup"}" class="${m === "signup" ? "on" : ""}" data-act="authMode" data-v="signup">${t("auth.signup")}</button>

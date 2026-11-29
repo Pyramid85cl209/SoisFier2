@@ -26,7 +26,7 @@ function renderParent() {
   let body;
   if (!S.children.length && S.tab !== "family") body = `<section class="card center">${plantSVG(0)}<h1>${t("parent.startTitle")}</h1><p>${t("parent.startText")}</p><button class="btn" data-act="newChild">${t("child.add")}</button></section>`;
   else body = { today: pToday, routines: pRoutines, rewards: pRewards, history: pHistory, family: pFamily }[S.tab]();
-  app.innerHTML = `<header class="top"><div class="brand">${miniLogo()}<span>${esc(S.family ? famName(S.family) : "SoisFier")}</span></div><div class="top-r">${S.offline ? `<span class="pill">${t("offline")}</span>` : ""}${langBtn()}<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a></div></header>
+  app.innerHTML = `<header class="top"><div class="brand">${miniLogo()}<span>${esc(S.family ? famName(S.family) : t("app.name"))}</span></div><div class="top-r">${S.offline ? `<span class="pill">${t("offline")}</span>` : ""}${langBtn()}<a class="help" href="${guideHref()}" aria-label="${t("help")}">?</a></div></header>
     <main class="wrap">${body}</main>
     <nav class="tabbar" aria-label="${t("nav")}">${tabs.map(([k, l, e]) => `<button data-act="tab" data-tab="${k}" class="${S.tab === k ? "on" : ""}" aria-label="${l}" aria-current="${S.tab === k ? "page" : "false"}"><span class="tb-ic" aria-hidden="true">${e}</span><span class="tb-l">${t("tab.short." + k)}</span></button>`).join("")}</nav>`;
 }
@@ -63,7 +63,7 @@ function pendingBlock() {
 function pToday() {
   const day = S.day, td = todayISO();
   const nav = `<div class="daynav"><button data-act="dayPrev" aria-label="${t("day.prev")}" ${day <= addDays(td, -6) ? "disabled" : ""}>‹</button><h1>${fmtDay(day)}</h1><button data-act="dayNext" aria-label="${t("day.next")}" ${day >= td ? "disabled" : ""}>›</button></div>`;
-  const tip = S.tip && day === td ? `<aside class="tip"><span aria-hidden="true"></span><p>${esc(S.tip)}</p></aside>` : "";
+  const tip = S.tip && day === td ? `<aside class="tip"><span aria-hidden="true">${ic("ui.tip")}</span><p>${esc(S.tip)}</p></aside>` : "";
   const blocks = shownKids().map(c => {
     const v = viewFor(c), due = dueOn(S.routinesAll || S.routines, c.id, day, S.completions);
     const main = due.filter(r => !r.is_bonus), bonus = due.filter(r => r.is_bonus), ring = ringOf(main, day, S.completions);   // compteur : DEC-32
@@ -108,7 +108,7 @@ function pRoutines() {
       <span class="rt-txt"><b>${esc(r.title)}</b><small>${parts.join(t("sep"))}</small></span>
       <span class="rt-stars">${starN(fmtNum(r.stars))}</span></button></li>`; }).join("")}</ul>`;
   }).join("");
-  return chips() + `<div class="actions print-row"><button class="btn sm ghost" data-act="printPlan">${t("routine.print")}</button><button class="btn sm ghost" data-act="scanSheet">${ic("ui.scan")} ${t("scan.btn")}${ptag()}</button><button class="link small" data-act="reportWeek">${t("scan.manual")}</button></div>` + banner + `<div class="actions"><button class="btn" data-act="routineTemplates">${t("routine.chooseTpl")}</button><button class="btn ghost" data-act="newRoutine">${vac ? t("hol.newRoutine") : t("routine.create")}</button></div>`
+  return chips() + `<div class="actions print-row"><button class="btn sm ghost" data-act="printPlan">${ic("ui.print")} ${t("routine.print")}</button><button class="btn sm ghost" data-act="scanSheet">${ic("ui.scan")} ${t("scan.btn")}${ptag()}</button><button class="link small" data-act="reportWeek">${t("scan.manual")}</button></div>` + banner + `<div class="actions"><button class="btn" data-act="routineTemplates">${t("routine.chooseTpl")}</button><button class="btn ghost" data-act="newRoutine">${vac ? t("hol.newRoutine") : t("routine.create")}</button></div>`
     + (groups || `<p class="empty">${t("routine.none", { name: esc(c.name) })}</p>`) + extra;   // exceptionnelles en cours visibles aussi en vue vacances
 }
 function pRewards() {
@@ -116,7 +116,7 @@ function pRewards() {
   const list = S.rewards.filter(w => (!w.child_id || w.child_id === c.id) && (!w.event_date || w.event_date >= td));
   const drift = r > 0 && c.price_rhythm && Math.abs(r - c.price_rhythm) / c.price_rhythm > .2;
   const P = isParent(), rnd = x => fmtNum(Math.round(x * 10) / 10);
-  const row = w => { const cost = costFor(w, c.id); return `<li class="gift"><button class="gift-main" ${P ? `data-act="editReward" data-id="${w.id}"` : "disabled"}><span class="g-emo" aria-hidden="true">${icFor("reward", w.emoji)}</span><span><b>${esc(w.title)}</b><small>${w.child_id ? t("reward.for", { name: esc(c.name) }) : t("reward.forAll")}${t("sep")}${daysLabelFor(cost, c.id)}</small>${w.event_date || w.place ? `<small class="when">${w.event_date ? ic("1f4c5") + " " + fmtLong(w.event_date) : ""}${w.event_date && w.place ? t("sep") : ""}${w.place ? "" + esc(w.place) : ""}</small>` : ""}</span></button>
+  const row = w => { const cost = costFor(w, c.id); return `<li class="gift"><button class="gift-main" ${P ? `data-act="editReward" data-id="${w.id}"` : "disabled"}><span class="g-emo" aria-hidden="true">${icFor("reward", w.emoji)}</span><span><b>${esc(w.title)}</b><small>${w.child_id ? t("reward.for", { name: esc(c.name) }) : t("reward.forAll")}${t("sep")}${daysLabelFor(cost, c.id)}</small>${w.event_date || w.place ? `<small class="when">${w.event_date ? ic("1f4c5") + " " + fmtLong(w.event_date) : ""}${w.event_date && w.place ? t("sep") : ""}${w.place ? ic("ui.place") + " " + esc(w.place) : ""}</small>` : ""}</span></button>
       <button class="btn sm ${v.balance >= cost ? "" : "ghost"}" data-act="pRedeem" data-id="${w.id}" ${v.balance >= cost ? "" : "disabled"} aria-label="${t("reward.exchangeN", { n: cost })}">${starN(fmtNum(cost))}</button></li>`; };
   const groups = TIERS().map(([k, l, d]) => { const ws = list.filter(w => (w.tier || "moment") === k).sort((a, b) => costFor(a, c.id) - costFor(b, c.id)); return ws.length ? `<h3 class="tier-h">${l}<small>${d}</small></h3><ul class="glist">${ws.map(row).join("")}</ul>` : ""; }).join("");
   return chips() + `<div class="balance"><span class="big">${starL(fmtNum(v.balance))}</span><span>${t("reward.balanceFor", { n: v.balance, name: esc(c.name) })}</span>${v.pendingStars ? `<span class="muted">${t("reward.pending", { n: v.pendingStars })}</span>` : ""}${r > 0 ? `<span class="muted">${t("reward.rhythm", { n: rnd(r) })}</span>` : `<span class="muted">${t("reward.rhythmNone")}</span>`}</div>
@@ -147,17 +147,17 @@ function pFamily() {
   return fsec("kids", ic("1f9d2") + " " + t("family.children"), `${kids || `<p class="muted">${t("family.noChild")}</p>`}${P ? `<div class="actions"><button class="btn" data-act="newChild">${t("child.add")}${S.children.length >= 1 ? ptag() : ""}</button></div>` : ""}`, true)
     + famList
     + (P ? fsec("vac", ic("st.holiday") + " " + t("vac.title"), vacSection(), true) : "")
-    + fsec("members", "" + t("family.members"), `${members}${P ? `<p class="muted small">${t("family.rolesHelp")}</p><div class="actions"><button class="btn ghost" data-act="invite">${t("family.invite")}${!isPremium() && S.members.filter(m => m.role !== "helper").length >= 2 ? ptag() : ""}</button></div>` : ""}`)
+    + fsec("members", ic("ui.members") + " " + t("family.members"), `${members}${P ? `<p class="muted small">${t("family.rolesHelp")}</p><div class="actions"><button class="btn ghost" data-act="invite">${t("family.invite")}${!isPremium() && S.members.filter(m => m.role !== "helper").length >= 2 ? ptag() : ""}</button></div>` : ""}`)
     + fsec("push", ic("ui.bell") + " " + t("push.title"), `<p class="muted">${t("push.parentHelp")}</p>
       <div class="f two"><label>${t("push.morning")}<input type="time" id="t1" max="23:45" value="${esc(times[0] || "")}"></label><label>${t("push.evening")}<input type="time" id="t2" max="23:45" value="${esc(times[1] || "")}"></label></div>
       <div class="actions"><button class="btn" data-act="pushParent">${pushOn ? t("push.update") : t("push.enable")}</button>${pushOn ? `<button class="btn ghost" data-act="pushOff">${t("btn.disable")}</button>` : ""}</div>`)
     + (P ? fsec("malus", ic("1f494") + " " + t("family.malus"), malusSection()) : "")
-    + fsec("settings", "" + t("family.settings"), `<h3 class="grp">${t("week.title")}</h3><p class="muted">${esc(weekSummary(WEEK))}</p><p class="muted small">${t("week.help")}</p>${P ? `<div class="actions"><button class="btn ghost" data-act="editWeek" data-mode="family">${t("btn.edit")}</button></div>` : ""}
+    + fsec("settings", ic("ui.settings") + " " + t("family.settings"), `<h3 class="grp">${t("week.title")}</h3><p class="muted">${esc(weekSummary(WEEK))}</p><p class="muted small">${t("week.help")}</p>${P ? `<div class="actions"><button class="btn ghost" data-act="editWeek" data-mode="family">${t("btn.edit")}</button></div>` : ""}
       ${P ? `<h3 class="grp">${t("validate.section")}</h3><p class="muted">${t("validate.sectionHelp")}</p>
       <label class="check"><input type="checkbox" data-act="toggleAuto" ${S.autoValidate ? "checked" : ""}> ${t("validate.autoLabel")}</label>` : ""}
       <h3 class="grp">${t("pin.title")}</h3><p class="muted">${t("pin.help")}</p><div class="actions"><button class="btn ghost" data-act="setPin">${hasPin() ? t("pin.change") : t("pin.create")}</button></div>`)
     + (P ? fsec("plan", ic("mk.star") + " " + t("premium.myPlan"), planSection()) : "")
-    + fsec("account", "" + t("family.account"), `<p class="muted">${esc(S.session?.user.email || "")}</p>${installBtn() || P ? `<div class="actions">${installBtn()}${P ? `<button class="btn ghost" data-act="renameFamily">${t("account.rename")}</button>` : ""}</div>` : ""}
+    + fsec("account", ic("ui.account") + " " + t("family.account"), `<p class="muted">${esc(S.session?.user.email || "")}</p>${installBtn() || P ? `<div class="actions">${installBtn()}${P ? `<button class="btn ghost" data-act="renameFamily">${t("account.rename")}</button>` : ""}</div>` : ""}
       ${fams.length < 2 ? `<div class="actions">${anotherBtn}</div>` : ""}
       <h3 class="grp">${t("backup.title")}</h3><p class="muted">${t("backup.help")}</p><div class="actions"><button class="btn ghost" data-act="exportData">${t("backup.btn")}</button></div>
       <div class="actions"><button class="btn danger ghost" data-act="logout">${t("btn.logout")}</button></div>

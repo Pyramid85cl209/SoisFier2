@@ -25,7 +25,7 @@ shots.route = route
 OUT = f"{ROOT}/vitrine/img" if LG == "fr" else f"{ROOT}/vitrine/{LG}/img"; os.makedirs(OUT, exist_ok=True)
 FRAME = """<!doctype html><meta charset="utf-8"><style>body{margin:0}
 .ph{width:300px;border:10px solid #232326;border-radius:30px;overflow:hidden;background:#000;display:inline-block}
-.sb{height:26px;background:#2E8B57;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:600 12px system-ui,sans-serif}
+.sb{height:26px;background:#FFF8E5;color:#2B1F3D;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:600 12px system-ui,sans-serif}
 .ph img{display:block;width:100%}.nav{height:34px;display:flex;justify-content:space-around;align-items:center;color:#fff;font:16px system-ui,sans-serif}
 </style><div class="ph"><div class="sb"><span>9:41</span><span>▂▄▆ ▮</span></div><img src="data:image/png;base64,IMG"><div class="nav"><span>◁</span><span>○</span><span>□</span></div></div>"""
 def d(n): return (datetime.date.today() + datetime.timedelta(days=n)).isoformat()
