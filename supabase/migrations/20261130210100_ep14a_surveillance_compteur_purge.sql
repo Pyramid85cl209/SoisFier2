@@ -10,6 +10,10 @@ create table if not exists private.client_errors (
 );
 alter table private.client_errors enable row level security;   -- aucune politique : seul le propriétaire (fonctions) y accède
 create index if not exists client_errors_at_idx on private.client_errors (at);
+-- Limitation de log_error : table à part (code_failures n'accepte que 'invite' et 'pair') ; effacée par purge_daily après 1 jour
+create table if not exists private.log_error_rate (k text not null, at timestamptz not null default now());
+alter table private.log_error_rate enable row level security;
+create index if not exists log_error_rate_k_idx on private.log_error_rate (k, at);
 
 -- log_error : avec ou sans compte ; au plus 20 envois par heure et par téléphone (empreinte de l'adresse, ADR-36, effacée par purge_daily après 1 jour)
 create or replace function public.log_error(p_message text, p_stack text default null, p_version text default null, p_agent text default null)
@@ -17,9 +21,9 @@ returns void language plpgsql security definer set search_path = '' as $$
 declare ck text := private.client_key(); n int; mail constant text := '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}';
 begin
   if p_message is null or length(trim(p_message)) = 0 then return; end if;
-  select count(*) into n from private.code_failures f where f.kind = 'log_error' and f.k = ck and f.at > now() - interval '1 hour';
+  select count(*) into n from private.log_error_rate f where f.k = ck and f.at > now() - interval '1 hour';
   if n >= 20 then return; end if;
-  insert into private.code_failures(kind, k) values ('log_error', ck);
+  insert into private.log_error_rate(k) values (ck);
   insert into private.client_errors(version, message, stack, agent) values (
     left(p_version, 40),
     left(regexp_replace(regexp_replace(p_message, '"[^"]*"|''[^'']*''', '""', 'g'), mail, '', 'g'), 2000),
@@ -66,6 +70,7 @@ create or replace function private.purge_daily()
 returns void language plpgsql security definer set search_path = '' as $$
 begin
   delete from private.code_failures where at < now() - interval '1 day';
+  delete from private.log_error_rate where at < now() - interval '1 day';
   delete from public.child_devices where coalesce(last_seen, created_at) < now() - interval '3 months';
   delete from public.invites where expires_at < now() - interval '30 days';
   delete from public.child_device_codes where expires_at < now() - interval '30 days';
