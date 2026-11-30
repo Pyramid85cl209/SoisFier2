@@ -81,12 +81,12 @@ const toast = page => page.evaluate(() => ({ cls: document.querySelector("#toast
   // A6 : invitation « Autre… » vide
   { const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "family", rpc: { create_invite: "ABC234" } });
     await page.evaluate(() => A.invite()); await wait(page); await page.selectOption("#inv-sel", "__autre"); await page.click('[data-act="makeInvite"]'); await wait(page);
-    const r = await seen(page, "inv-txt"); ok("A6 : lien « Autre… » vide, erreur sous le champ, focus, aucun code créé", r.inv === "true" && r.msg === "Précisez le lien." && r.focus === "inv-txt" && (await T.calls(page, "create_invite")).length === 0, JSON.stringify(r));
+    const r = await seen(page, "inv-txt"); ok("A6 : lien « Autre… » vide, erreur sous le champ, focus, aucun code créé", r.inv === "true" && r.msg === "Indiquez le lien." && r.focus === "inv-txt" && (await T.calls(page, "create_invite")).length === 0, JSON.stringify(r));
     await page.fill("#inv-txt", "Voisin"); await page.click('[data-act="makeInvite"]'); await wait(page);
     const c = await T.calls(page, "create_invite"); ok("A6 : avec un lien saisi, le code est créé", c.length === 1 && c[0].p_relation === "Voisin", JSON.stringify(c)); await ctx.close(); }
   { const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "family", locale: "ar", q: "?lang=ar", rpc: { create_invite: "ABC234" } });
     await page.evaluate(() => A.invite()); await wait(page); await page.selectOption("#inv-sel", "__autre"); await page.click('[data-act="makeInvite"]'); await wait(page);
-    const r = await seen(page, "inv-txt"); ok("A6 ar : message sous le champ", r.msg === "حدّدوا الصلة." && r.inv === "true", JSON.stringify(r)); await ctx.close(); }
+    const r = await seen(page, "inv-txt"); ok("A6 ar : message sous le champ", r.msg === "اكتبوا الصلة." && r.inv === "true", JSON.stringify(r)); await ctx.close(); }
 
   srv.close(); await T.closeAll(); console.log(T.fails ? "ECHECS : " + T.fails : "Tout est bon"); process.exit(T.fails ? 1 : 0);
 })();

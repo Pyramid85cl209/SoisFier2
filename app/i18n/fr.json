@@ -515,7 +515,7 @@
   "relation": "Lien avec les enfants",
   "otherRel": "Autre…",
   "customLabel": "Précisez le lien",
-  "customNeed": "Précisez le lien.",
+  "customNeed": "Indiquez le lien.",
   "customPlaceholder": "Grand-mère, Marraine, Voisin…",
   "rights": "Droits",
   "makeCode": "Créer le code",

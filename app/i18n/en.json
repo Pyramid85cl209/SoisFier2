@@ -524,7 +524,7 @@
   "relation": "Relationship to the children",
   "otherRel": "Other…",
   "customLabel": "Specify the relationship",
-  "customNeed": "Specify the relationship.",
+  "customNeed": "Enter the relationship.",
   "customPlaceholder": "Grandmother, Godmother, Neighbour…",
   "rights": "Rights",
   "makeCode": "Create the code",
