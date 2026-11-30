@@ -1546,7 +1546,7 @@
   "famNameBad": "That is not the family's name.",
   "famOk": "Delete the family",
   "famDone": "Family deleted.",
-  "famGone": "This family has been deleted.",
+  "famGone": "This family is no longer accessible.",
   "accBtn": "Delete my account",
   "accHelp": "Erases your account and your place in all your families.",
   "accTitle": "Delete your account?",

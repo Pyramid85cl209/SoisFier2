@@ -111,7 +111,7 @@ const click = async (page, sel) => { await page.click(sel); await wait(page, 350
   { const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "today" });
     await page.evaluate(() => { window.__db.families.push({ id: "fB", name: "Famille fB", created_by: "u9", plan: "free", week_start: 1, weekend_days: [6, 7], timezone: "Europe/Paris" }); window.__db.family_members.push({ family_id: "fB", user_id: "u1", display_name: "Parent Test", role: "parent", created_at: "2026-02-01T10:00:00Z" }); window.__db.family_members = window.__db.family_members.filter(m => m.family_id !== "fA"); });
     await page.evaluate(() => loadParent().catch(() => {})); await wait(page, 900);
-    ok("famille supprimée : « Cette famille a été supprimée. » puis une autre s'ouvre", /a été supprimée/.test(await page.textContent("#toast")) , await page.textContent("#toast")); await ctx.close(); }
+    ok("famille inaccessible : « Cette famille n'est plus accessible. » puis une autre s'ouvre", /n.est plus accessible/.test(await page.textContent("#toast")) , await page.textContent("#toast")); await ctx.close(); }
 
   // 10. Aides et erreurs sous les champs (R00-14, R00-15)
   { const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "routines" });

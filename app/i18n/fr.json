@@ -1538,7 +1538,7 @@
   "famNameBad": "Ce n'est pas le nom de la famille.",
   "famOk": "Supprimer la famille",
   "famDone": "Famille supprimée.",
-  "famGone": "Cette famille a été supprimée.",
+  "famGone": "Cette famille n'est plus accessible.",
   "accBtn": "Supprimer mon compte",
   "accHelp": "Efface votre compte et votre place dans toutes vos familles.",
   "accTitle": "Supprimer votre compte ?",
