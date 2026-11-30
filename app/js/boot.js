@@ -22,7 +22,14 @@ document.addEventListener("visibilitychange", () => {
     const nt = todayISO(); if (S.lastToday && S.lastToday !== nt && S.day === S.lastToday) S.day = nt; S.lastToday = nt;
     if (S.day > nt) S.day = nt; loadParent().then(render).catch(() => {}); }   // loadParent : une famille perdue ouvre une autre famille (R01-07 CA3)
 });
+// EP-14 (F01-12, ADR-39) : la base ferme une session trop ancienne ; une déconnexion non demandée ramène à la connexion avec un message, sauf sur l'écran enfant (qui n'en dépend pas)
+function sessionLost() {
+  ["parentCache", "pushOn", "pushFamily", "hereSync"].forEach(k => store.del(k));
+  Object.assign(S, { session: null, family: null, families: [], children: [], routines: [], tab: "today", wk: null, authMsg: "auth.sessionExpired", screen: "auth" });
+  closeSheet(); render();
+}
 if (sb) sb.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" && !S.loggingOut && S.session && S.screen !== "child") return sessionLost();
   if (event === "PASSWORD_RECOVERY") {
     S.session = session;
     setTimeout(async () => {
@@ -76,7 +83,7 @@ async function boot() {
     await loadChild(null); return;
   }
   const { data } = await sb.auth.getSession();
-  S.session = data.session;
+  S.session = data.session; if (S.session && S.session.user.email) store.set("lastEmail", S.session.user.email);
   if (!S.session) { S.screen = "auth"; render(); introFromLink(); return; }
   await enterParent(); introFromLink(); flashToast();
 }

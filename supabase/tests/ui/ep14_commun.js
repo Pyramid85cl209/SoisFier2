@@ -12,7 +12,7 @@ function serve(port) {
 // Double : chaque requête retient ses filtres « eq » ; le résultat vient de window.__db[table] filtré ; family_members avec la jointure « families ».
 const STUB = `const m = (x, f, v) => v && v.in ? v.in.includes(x[f]) : x[f] === v;
 window.supabase = { createClient() {
-  const sb = { auth: { getSession: async () => ({ data: { session: window.__session } }), onAuthStateChange() {}, signInWithPassword: async () => ({ data: {}, error: null }), updateUser: async () => ({}), signOut: async () => ({}) },
+  const sb = { auth: { getSession: async () => ({ data: { session: window.__session } }), onAuthStateChange(cb) { window.__authcb = cb; }, signInWithPassword: async () => ({ data: {}, error: null }), updateUser: async () => ({}), signOut: async () => ({}) },
     rpc: async (n, a) => { try { const l = JSON.parse(sessionStorage.getItem("calls") || "[]"); l.push([n, a]); sessionStorage.setItem("calls", JSON.stringify(l)); } catch {} return window.__rpc(n, a); },
     from(table) { const eqs = []; let op = null, rows = null, wantRows = false, one = false; const c = new Proxy({}, { get(_, k) {
       if (k === "eq") return (f, v) => { eqs.push([f, v]); return c; };

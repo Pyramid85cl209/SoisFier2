@@ -95,9 +95,10 @@ function renderAuth() {
       <button role="tab" aria-selected="${m === "login"}" class="${m === "login" ? "on" : ""}" data-act="authMode" data-v="login">${t("auth.login")}</button>
       <button role="tab" aria-selected="${m === "signup"}" class="${m === "signup" ? "on" : ""}" data-act="authMode" data-v="signup">${t("auth.signup")}</button>
     </div>
+    ${S.authMsg ? `<p class="rp-warn" role="status">${ic("ui.alert")} ${t(S.authMsg)}</p>` : ""}
     <form class="card" novalidate>
       ${m === "signup" ? `<label class="f">${t("auth.firstName")}<input id="a-name" autocomplete="given-name" maxlength="40"></label>` : ""}
-      <label class="f">${t("auth.email")}<input id="a-email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="f">${t("auth.email")}<input id="a-email" type="email" autocomplete="email" inputmode="email" required value="${esc(store.get("lastEmail", ""))}"></label>
       <label class="f">${t("auth.password")}<input id="a-pass" type="password" minlength="6" autocomplete="${m === "signup" ? "new-password" : "current-password"}" required></label>
       <button class="btn wide" data-act="${m === "signup" ? "signup" : "login"}">${m === "signup" ? t("auth.createAccount") : t("auth.connect")}</button>
       ${m === "login" ? `<p class="center"><button class="link" data-act="forgot">${t("auth.forgot")}</button></p>` : ""}
@@ -119,7 +120,7 @@ function renderOnboard() {
     ${limit ? `<div class="card"><h2>${t("onboard.create")}</h2><p role="status">${t("srv.family_limit")}</p></div>` : `<form class="card" novalidate><h2>${t("onboard.create")}</h2><label class="f">${t("onboard.familyName")}<input id="o-name" placeholder="${t("onboard.familyPlaceholder")}" maxlength="40"></label><label class="f">${t("onboard.iAm")}<select id="o-rel">${RELATIONS().map(k => `<option value="${k}">${t("rel." + k)}</option>`).join("")}</select></label>
     <p class="muted small"><span id="o-week">${esc(weekSummary(S.wk))}</span> <button type="button" class="link" data-act="editWeek" data-mode="onboard">${t("btn.edit")}</button></p>
     <button class="btn wide" data-act="createFamily">${t("btn.create")}</button></form>`}
-    <form class="card" novalidate><h2>${t("onboard.join")}</h2><label class="f">${t("onboard.yourName")}<input id="o-dn" maxlength="40" value="${esc(myMemberName())}" autocomplete="off"></label><label class="f">${t("onboard.inviteCode")}<input id="o-code" class="pin" maxlength="6" autocapitalize="characters" autocomplete="off"></label>
+    <form class="card" novalidate><h2>${t("onboard.join")}</h2><label class="f">${t("onboard.yourName")}<input id="o-dn" maxlength="40" value="${esc(myMemberName())}" autocomplete="off"></label><label class="f">${t("onboard.inviteCode")}<input id="o-code" class="pin" maxlength="6" autocapitalize="characters" autocomplete="off" aria-describedby="o-code-h"></label><p class="muted small" id="o-code-h">${t("onboard.joinInfo")}</p>
     <button class="btn ghost wide" data-act="joinFamily">${t("onboard.joinBtn")}</button></form>
     <p class="center">${another ? `<button class="link" data-act="backFromOnboard">${t("btn.back")}</button> ` : ""}<button class="link" data-act="logout">${t("btn.logout")}</button></p></main>`;
 }

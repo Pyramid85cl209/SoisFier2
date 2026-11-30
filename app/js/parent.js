@@ -140,7 +140,7 @@ function pFamily() {
       <div class="flist" role="listbox" aria-label="${t("family.mine")}">${fams.map(f => `<button type="button" class="frow ${f.id === S.family?.id ? "on" : ""}" role="option" aria-selected="${f.id === S.family?.id}" data-act="switchFamily" data-id="${f.id}"><span><b><bdi>${esc(f.name)}</bdi></b> · ${f.role === "helper" ? t("role.helper") : t("role.parent")}</span>${f.id === S.family?.id ? `<span class="fopen">${ic("ui.check")} ${t("family.opened")}</span>` : ""}</button>`).join("")}</div>
       <div class="actions">${anotherBtn}</div>`, true) : "";
   const pushOn = store.get("pushOn", false), times = store.get("pushTimes", ["07:30", "18:00"]);
-  const members = S.members.map(m => `<div class="krow"><div class="grow"><b>${esc(relLabel(m) || m.display_name || t("role.parent"))}</b>${m.user_id === me ? " " + t("family.you") : ""}
+  const members = S.members.map(m => `<div class="krow"><div class="grow"><b>${esc(relLabel(m) || m.display_name || t("role.parent"))}</b>${m.user_id === me ? " " + t("family.you") : ""}${P && m.user_id !== me && m.created_at && Date.now() - Date.parse(m.created_at) < 7 * 864e5 ? ` <span class="ptag new" aria-hidden="true">${t("member.newTag")}</span><span class="vh">${t("member.newFull")}</span>` : ""}
       <div class="dev">${m.relation && m.display_name ? esc(m.display_name) + t("sep") : ""}${m.role === "helper" ? t("role.helper") : t("role.parent")}</div></div>
       ${P || m.user_id === me ? `<div class="btns"><button class="btn sm ghost" data-act="editMember" data-id="${m.user_id}" aria-label="${t("a11y.edit", { name: relLabel(m) || m.display_name || t("role.parent") })}">${t("btn.edit")}</button></div>` : ""}</div>`).join("");
   // Ordre par fréquence d'usage (v28) ; sections repliables, Enfants et Vacances ouvertes par défaut, état retenu sur le téléphone
@@ -159,9 +159,17 @@ function pFamily() {
     + (P ? fsec("plan", ic("mk.star") + " " + t("premium.myPlan"), planSection()) : "")
     + fsec("account", ic("ui.account") + " " + t("family.account"), `<p class="muted">${esc(S.session?.user.email || "")}</p>${installBtn() || P ? `<div class="actions">${installBtn()}${P ? `<button class="btn ghost" data-act="renameFamily">${t("account.rename")}</button>` : ""}</div>` : ""}
       ${fams.length < 2 ? `<div class="actions">${anotherBtn}</div>` : ""}
-      <h3 class="grp">${t("backup.title")}</h3><p class="muted">${t("backup.help")}</p><div class="actions"><button class="btn ghost" data-act="exportData">${t("backup.btn")}</button></div>
+      ${P ? `<h3 class="grp">${t("backup.title")}</h3><p class="muted">${t("backup.help")}</p><div class="actions"><button class="btn ghost" data-act="exportData">${t("backup.btn")}</button></div>` : ""}
+      <h3 class="grp">${t("acct.danger")}</h3>${leaveBlock(P)}
       <div class="actions"><button class="btn danger ghost" data-act="logout">${t("btn.logout")}</button></div>
       ${S.version ? `<p class="muted small app-version">${t("account.version", { v: esc(S.version) })}</p>` : ""}`);
+}
+// Quitter, supprimer la famille, supprimer le compte (EP-14, F01-10 à F01-12) ; seul Parent d'une famille : explication à la place de « Quitter »
+function leaveBlock(P) {
+  const lastParent = P && S.members.filter(m => m.role !== "helper").length <= 1;
+  return `<div>${lastParent ? `<p class="muted small">${t("acct.leaveLast")}</p>` : `<div class="actions"><button class="btn danger ghost" data-act="leaveFamily">${t("acct.leaveBtn")}</button></div><p class="muted small">${t("acct.leaveHelp")}</p>`}</div>
+    ${P ? `<div><div class="actions"><button class="btn danger ghost" data-act="deleteFamily">${t("acct.famBtn")}</button></div><p class="muted small">${t("acct.famHelp")}</p></div>` : ""}
+    <div><div class="actions"><button class="btn danger ghost" data-act="deleteAccount">${t("acct.accBtn")}</button></div><p class="muted small">${t("acct.accHelp")}</p></div>`;
 }
 // Malus prédéfinis de la famille (v28) : se préparent ici, se cassent depuis l'onglet Historique
 function malusSection() {

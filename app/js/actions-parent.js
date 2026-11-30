@@ -60,13 +60,13 @@ A.breakStar = () => {
     ${S.penalties.length ? `<ul class="tpl">${S.penalties.map(p => `<li><button class="pen" data-act="applyPenalty" data-id="${p.id}"><span>${icFor("penalty", p.emoji)} ${esc(p.title)}</span><span aria-label="${t("kid.starsAria", { n: p.stars })}">${ic("mk.broken", "", "bstar").repeat(p.stars)}</span></button></li>`).join("")}</ul>`
       : `<p class="empty">${t("malus.noPreset")}</p>`}
     <h3 class="grp">${t("malus.otherReason")}</h3>
-    <div class="f two"><label>${t("malus.reason")}<input id="pen-title" maxlength="60" placeholder="${t("malus.reasonPlaceholder")}"></label><label>${t("form.stars")}<select id="pen-stars">${n13}</select></label></div>
+    <div class="f two"><label>${t("malus.reason")}<input id="pen-title" maxlength="60" placeholder="${t("malus.reasonPlaceholder")}" aria-describedby="pen-title-h"></label><label>${t("form.stars")}<select id="pen-stars">${n13}</select></label></div>${fieldHelp("pen-title", "field.noSensitive")}
     <div class="sheet-actions"><button class="btn ghost" data-act="penaltyCatalog">${t("malus.manage")}</button><button class="btn danger" data-act="applyPenalty">${t("malus.breakBtn")}</button></div>`);
 };
 A.applyPenalty = async el => {
   const c = curChild(), pid = el.dataset.id || null;
   let title = null, stars = null;
-  if (!pid) { title = $("#pen-title").value.trim(); stars = +$("#pen-stars").value; if (!title) return toast(t("malus.needReason"), true); }
+  if (!pid) { title = $("#pen-title").value.trim(); stars = +$("#pen-stars").value; if (!title) return fieldError($("#pen-title"), t("malus.needReason")); }
   const pe = pid && S.penalties.find(p => p.id === pid);
   const n = Math.min(pe ? pe.stars : stars, viewFor(c).balance);   // le solde ne passe jamais sous zéro (même règle que le serveur)
   closeSheet();
@@ -88,7 +88,7 @@ A.penaltyCatalog = el => {
     ${S.penalties.length ? `<ul class="hist">${S.penalties.map(p => `<li><span>${icFor("penalty", p.emoji)} ${esc(p.title)}</span><span>${starN(fmtNum(p.stars))}</span><button class="link" data-act="delPenalty" data-id="${p.id}" aria-label="${t("a11y.delete", { name: p.title })}">${t("btn.delete")}</button></li>`).join("")}</ul>` : ""}
     ${sugg.length ? `<h3 class="grp">${t("common.suggestions")}</h3><ul class="tpl">${sugg.map(x => `<li><label><input type="checkbox" value="${x.i}"><span>${icFor("penalty", x.e)} ${esc(x.t)} (${starN(fmtNum(x.s))})</span></label></li>`).join("")}</ul>` : ""}
     <h3 class="grp">${t("malus.createTitle")}</h3>
-    <div class="f two"><label>${t("malus.reason")}<input id="np-title" maxlength="60"></label><label>${t("form.stars")}<select id="np-stars">${[1, 2, 3].map(n => `<option value="${n}">${fmtNum(n)}</option>`).join("")}</select></label></div>
+    <div class="f two"><label>${t("malus.reason")}<input id="np-title" maxlength="60" aria-describedby="np-title-h"></label><label>${t("form.stars")}<select id="np-stars">${[1, 2, 3].map(n => `<option value="${n}">${fmtNum(n)}</option>`).join("")}</select></label></div>${fieldHelp("np-title", "field.noSensitive")}
     <div class="sheet-actions"><button class="btn ghost" data-act="${S.penFrom === "family" ? "closeSheet" : "breakStar"}">${t("btn.back")}</button><button class="btn" data-act="savePenalties">${t("btn.save")}</button></div>`);
 };
 A.savePenalties = async () => {
@@ -124,7 +124,7 @@ A.forToggle = el => {
 const REMIND_TIMES = (() => { const o = []; for (let h = 5; h < 24; h++) for (const m of [0, 15, 30, 45]) o.push(String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0")); return o; })();   // 05:00 à 23:45 (R11-10)
 A.saveRoutine = async el => {
   const title = $("#f-title").value.trim();
-  if (!title) return toast(t("routine.needName"), true);
+  if (!title) return fieldError($("#f-title"), t("routine.needName"));
   if (!S.form.days.length) return toast(t("routine.needDay"), true);
   const row = { title, emoji: $("#f-emoji").value.trim() || "⭐", moment: S.form.moment, days: [...S.form.days].sort((a, b) => a - b),
     stars: +$("#f-stars").value, place: $("#f-place").value || null, timer_minutes: $("#f-timer").value ? +$("#f-timer").value : null, is_bonus: $("#f-bonus").checked };
@@ -235,7 +235,7 @@ function noRhythmSheet(ids) {
 A.goRoutines = el => { closeSheet(); S.tab = "routines"; S.currentChild = el.dataset.child; S.reviewing = null; render(); scrollTo(0, 0); };
 A.saveReward = async el => {
   const title = $("#w-title").value.trim(), fixed = $("#w-fixed").checked, days = parseInt($("#w-days").value, 10), cost = parseInt($("#w-cost").value, 10);
-  if (!title) return toast(t("reward.needName"), true);
+  if (!title) return fieldError($("#w-title"), t("reward.needName"));
   if (fixed && !(cost >= 1 && cost <= PRICE_CAP)) return toast(t("reward.badPrice"), true);
   if (!fixed && !(days >= 1 && days <= 365)) return toast(t("reward.badDays"), true);
   const who = $("#w-for").value || null, ids = who ? [who] : S.children.map(k => k.id), id = el.dataset.id, old = id ? S.rewards.find(w => w.id === id) : null, tier = $("#w-tier").value;
@@ -322,7 +322,7 @@ A.newChild = () => { if (S.children.length >= 1 && needPremium("children")) retu
 A.editChild = el => childForm(S.children.find(c => c.id === el.dataset.id));
 A.pickColor = el => { S.form.color = el.dataset.v; $$(".sw", dlg).forEach(b => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", String(b === el)); }); };
 A.saveChild = async el => {
-  const name = $("#k-name").value.trim(); if (!name) return toast(t("child.needName"), true);
+  const name = $("#k-name").value.trim(); if (!name) return fieldError($("#k-name"), t("child.needName"));
   const row = { name, emoji: $("#k-emoji").value.trim() || "🧒", color: S.form.color };
   const id = el.dataset.id;
   const res = id ? await sb.from("children").update(row).eq("id", id).select().single()
@@ -437,6 +437,7 @@ A.exitChild = async () => {
   // DT03-04 : coches pas encore envoyées (hors ligne) : avertissement, la sortie peut être annulée
   const pending = (store.get("queue", []) || []).length;
   if (pending && !await confirmSheet(t("kid.exitOfflineTitle"), t("kid.exitOfflineText", { n: pending }), t("kid.exitAnyway"), true)) return;
+  const fromParent = !!store.get("childFromParent");
   if (store.get("cpushOn")) {
     try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription();
       if (sub) { await sb.rpc("push_unsubscribe", { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } } catch {}
@@ -447,5 +448,5 @@ A.exitChild = async () => {
   clearChildStore(); S.childNow = null; S.kidPick = null; S.kidSeq = [];
   S.cs = null;
   const { data } = await sb.auth.getSession();
-  if (data.session) { S.session = data.session; S.tab = "family"; await enterParent(); if (S.askPin) { S.askPin = false; A.setPin(); } } else { S.screen = "auth"; render(); }
+  if (data.session) { S.session = data.session; S.tab = "family"; await enterParent(); if (S.askPin) { S.askPin = false; A.setPin(); } } else { S.authMsg = fromParent ? "auth.sessionExpired" : null; S.screen = "auth"; render(); }
 };

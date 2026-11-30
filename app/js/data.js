@@ -10,9 +10,10 @@ async function loadParent() {
   if (error) ({ data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at"));   // base pas encore à jour : sans le créateur
   if (error) throw error;
   S.families = (mem || []).map(m => ({ id: m.family_id, name: m.families?.name || t("onboard.defaultName"), role: m.role, created_by: m.families?.created_by || null }));
-  if (!mem || !mem.length) { S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
+  if (!mem || !mem.length) { if (S.family) toast(t("acct.famGone")); S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
   const want = store.get(famKey(uid)), pick = mem.find(m => m.family_id === want) || mem[0];
   if (S.family && S.family.id !== pick.family_id) {   // la famille ouverte n'est plus accessible (R01-07 CA3) : une autre s'ouvre, sans rien garder de l'ancienne
+    if (!mem.some(m => m.family_id === S.family.id)) store.set("flash", "acct.famGone");   // DEC-09 : message avant d'ouvrir une autre famille
     store.set(famKey(uid), pick.family_id); store.del("parentCache"); return location.reload();
   }
   store.set(famKey(uid), pick.family_id);
@@ -40,7 +41,7 @@ const PQ = {
   x: f => sb.from("completions").select("child_id,routine_id,day,stars,source,validated_at,validated_by,created_by").eq("family_id", f).gte("day", addDays(todayISO(), -62)),
   z: f => sb.from("redemptions").select("*").eq("family_id", f).gte("created_at", addDays(todayISO(), -30)).order("created_at", { ascending: false }),   // DT07-02 : 30 jours, pas un nombre de lignes
   s: f => sb.from("child_stats").select("*").eq("family_id", f),
-  m: f => sb.from("family_members").select("user_id,display_name,relation,relation_key,role").eq("family_id", f),
+  m: f => sb.from("family_members").select("user_id,display_name,relation,relation_key,role,created_at").eq("family_id", f),
   d: devicesQuery,
   f: f => sb.from("families").select("name,auto_validate,week_start,weekend_days,timezone,plan").eq("id", f),
   pe: f => sb.from("penalties").select("*").eq("family_id", f).eq("active", true).order("stars").order("created_at"),

@@ -57,6 +57,22 @@ async function printPlanning(ids, withGifts = true) {   // DEC-41, DEC-48 : les 
 /* ================= Formulaires ================= */
 // Choix d'un dessin dans la grille (R00-11 CA4) : plus de saisie d'emoji ; champ caché = valeur enregistrée (clé), gardée si rien n'est choisi (R00-13 CA3)
 const iconField = (id, value, groups, type = "routine") => `<div class="f"><span id="${id}-l">${t("form.icon")}</span><input type="hidden" id="${id}" value="${esc(value)}">${emoPicker(id, groups, type, value)}</div>`;
+// EP-14 (R00-14, R00-15) : phrase d'aide sous un champ libre ; erreur de saisie sous le champ (bordure + message), jamais seulement un toast
+const fieldHelp = (id, key) => `<p class="muted small" id="${id}-h">${t(key)}</p>`;
+function clearFieldError(inp) {
+  const e = $("#" + inp.id + "-e"); if (e) e.remove();
+  inp.removeAttribute("aria-invalid");
+  if ($("#" + inp.id + "-h")) inp.setAttribute("aria-describedby", inp.id + "-h"); else inp.removeAttribute("aria-describedby");
+}
+function fieldError(inp, msg) {
+  if (!inp) return toast(msg, true);
+  clearFieldError(inp);
+  const box = inp.closest(".f.two") || inp.closest("label") || inp, h = $("#" + inp.id + "-h");
+  box.insertAdjacentHTML("afterend", `<p class="rp-warn" id="${inp.id}-e">${ic("ui.alert")} ${esc(msg)}</p>`);
+  inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", inp.id + "-e" + (h ? " " + inp.id + "-h" : ""));
+  inp.focus();
+}
+document.addEventListener("input", e => { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") clearFieldError(e.target); });
 function routineForm(r) {
   const isNew = !r;
   r = r || { title: "", emoji: "⭐", place: "", moment: "matin", stars: 1, days: [1, 2, 3, 4, 5, 6, 7], is_bonus: false, timer_minutes: null };
@@ -64,7 +80,7 @@ function routineForm(r) {
   const rt = r.remind_at ? String(r.remind_at).slice(0, 5) : "", prem = isPremium();
   openSheet(`<h2>${isNew ? t("routine.new") : t("routine.edit")}</h2>
     ${isNew ? forField(S.currentChild, "for-l") : ""}
-    <label class="f">${t("form.name")}<input id="f-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}"></label>
+    <label class="f">${t("form.name")}<input id="f-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}" aria-describedby="f-title-h"></label>${fieldHelp("f-title", "field.noSensitive")}
     ${iconField("f-emoji", r.emoji, EMO_R)}
     <div class="f"><span>${t("form.moment")}</span><div class="seg" role="radiogroup">${MOMENTS().map(([k, , sh, e]) => `<button type="button" role="radio" aria-checked="${r.moment === k}" class="${r.moment === k ? "on" : ""}" data-act="seg" data-group="moment" data-v="${k}">${ic(e)} ${sh}</button>`).join("")}</div></div>
     <div class="f"><span>${t("form.days")}</span><div class="days">${weekOrder().map(d => `<button type="button" class="day ${r.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
@@ -82,7 +98,7 @@ function rewardForm(w, preset) {
   w = w || { title: "", emoji: "🎁", tier: "moment", duration_days: 10, child_id: null, costs: {}, cost: 10, event_date: null, place: "", ...(preset || {}) };
   const fixed = !w.duration_days;
   openSheet(`<h2>${isNew ? (w.tier === "event" ? t("reward.newEvent") : t("reward.new")) : t("reward.edit")}</h2>
-    <label class="f">${t("form.name")}<input id="w-title" maxlength="60" value="${esc(w.title)}" placeholder="${w.tier === "event" ? t("reward.eventPlaceholder") : t("reward.placeholder")}"></label>
+    <label class="f">${t("form.name")}<input id="w-title" maxlength="60" value="${esc(w.title)}" placeholder="${w.tier === "event" ? t("reward.eventPlaceholder") : t("reward.placeholder")}" aria-describedby="w-title-h"></label>${fieldHelp("w-title", "field.noSensitive")}
     ${iconField("w-emoji", w.emoji, EMO_W, "reward")}
     <div class="f two"><label>${t("reward.level")}<select id="w-tier" data-act="tierChange">${TIERS().map(([k, l]) => `<option value="${k}" ${w.tier === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
       <label>${t("reward.forLabel")}<select id="w-for">${S.children.length > 1 ? `<option value="">${t("reward.allChildren")}</option>` : ""}${S.children.map(k => `<option value="${k.id}" ${w.child_id === k.id ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</select></label></div>
