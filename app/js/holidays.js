@@ -65,7 +65,7 @@ A.holReview = el => {
     return ic("ui.write") + " " + parts.join(t("sep")); };
   const started = holState(p) !== "next";
   openSheet(`<h2>${ic("st.holiday")} ${esc(p.name)}</h2><p class="muted">${icFor("child", c.emoji) + " " + esc(c.name)}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</p>
-    <div class="actions" style="margin-top:0"><button class="btn sm ghost" data-act="holDates" data-id="${p.id}">${t("hol.editDates")}</button><button class="btn sm ghost danger" data-act="holStop" data-id="${p.id}">${started ? t("hol.stop") : t("btn.delete")}</button></div>
+    <div class="actions flush"><button class="btn sm ghost" data-act="holDates" data-id="${p.id}">${t("hol.editDates")}</button><button class="btn sm ghost danger" data-act="holStop" data-id="${p.id}">${started ? t("hol.stop") : t("btn.delete")}</button></div>
     <h3 class="grp">${t("hol.habitTitle")}</h3><p class="muted small">${t("hol.habitHelp")}</p>
     ${habit.length ? `<ul class="tpl">${habit.map(r => `<li><button class="pen" data-act="holEdit" data-p="${p.id}" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${setting(r)}</span></button></li>`).join("")}</ul>` : `<p class="empty">${t("common.none")}</p>`}
     <h3 class="grp">${ic("st.holiday")} ${t("hol.vacTitle")}</h3>

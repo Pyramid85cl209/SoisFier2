@@ -118,6 +118,9 @@ def page(lg):
 <html lang="{lg}" dir="{"rtl" if rtl else "ltr"}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="{here}antiframe.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(t["title"])}</title>
 <meta name="description" content="{html.escape(t["desc"])}">
@@ -128,8 +131,7 @@ def page(lg):
 {alt}
 <link rel="stylesheet" href="{up}css/tokens.css">
 <!-- Généré par tools/vitrine/build.py : modifier les textes là-bas -->
-<style>
-{CSS}</style>
+<link rel="stylesheet" href="{here}style.css">
 </head>
 <body>
 <header class="bar">
@@ -201,10 +203,7 @@ def page(lg):
 </main>
 
 <footer>{t["footer"]}</footer>
-<script>
-// Ferme le menu de langue au clic à l'extérieur
-document.addEventListener("click", e => {{ const m = document.querySelector(".lang-menu"); if (m && m.open && !m.contains(e.target)) m.open = false; }});
-</script>
+<script src="{here}vitrine.js" defer></script>
 </body>
 </html>
 """
@@ -214,3 +213,11 @@ for lg in LANGS:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     txt, miss = swap(page(lg), "../" if lg == "fr" else "../../", lg)
     open(out, "w", encoding="utf-8").write(txt); print(out, "sans dessin :", sorted(set(miss)))
+
+# Fichiers communs aux trois pages (EP-14, DT00-17 : la politique de sécurité du contenu interdit style et script en ligne)
+VROOT = os.path.join(ROOT, "vitrine")
+open(os.path.join(VROOT, "style.css"), "w", encoding="utf-8").write(CSS)
+open(os.path.join(VROOT, "vitrine.js"), "w", encoding="utf-8").write("""// Ferme le menu de langue au clic à l'extérieur
+document.addEventListener("click", e => { const m = document.querySelector(".lang-menu"); if (m && m.open && !m.contains(e.target)) m.open = false; });
+""")
+open(os.path.join(VROOT, "antiframe.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, "app", "js", "antiframe.js"), encoding="utf-8").read())

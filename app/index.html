@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="js/antiframe.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Graine de Calme</title>
 <meta name="apple-mobile-web-app-title" content="Graine de Calme">
@@ -13,7 +16,6 @@
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -21,6 +23,7 @@
 <div id="toast" role="status"></div>
 <div id="print"></div>
 
+<script src="vendor/supabase.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/core.js"></script>
 <script src="js/garden.js"></script>

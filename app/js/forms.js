@@ -74,7 +74,7 @@ function routineForm(r) {
     <label class="f">${t("form.timer")}<select id="f-timer"><option value="">${t("form.noTimer")}</option>${[2, 3, 5, 10, 15, 20, 30].map(n => `<option value="${n}" ${n === r.timer_minutes ? "selected" : ""}>${t("form.minutes", { n })}</option>`).join("")}</select></label>
     <label class="check"><input type="checkbox" id="f-bonus" ${r.is_bonus ? "checked" : ""}> ${t("routine.bonusHelp")}</label>
     <label class="f">${t("routine.remind")}${ptag()}<select id="f-remind" ${prem ? "" : "disabled"} aria-describedby="f-remind-h"><option value="">${t("routine.noRemind")}</option>${REMIND_TIMES.map(v => `<option ${v === rt ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-    <p class="muted small" id="f-remind-h">${prem ? t("routine.remindHelp") : `${t("premium.reminder.text")} <a class="link" href="${premiumHref("reminder")}">${t("premium.see")}</a>`}</p>
+    <p class="muted small" id="f-remind-h">${prem ? t("routine.remindHelp") : `${t("premium.reminder.text")} <a class="link" href="${premiumHref("reminder")}" data-act="nudgeTap" data-k="reminder">${t("premium.see")}</a>`}</p>
     <div class="sheet-actions">${isNew ? "" : `<button class="btn danger ghost" data-act="delRoutine" data-id="${r.id}">${t("btn.delete")}</button>`}<button class="btn" data-act="saveRoutine" data-id="${r.id || ""}">${isNew ? t("btn.add") : t("btn.save")}</button></div>`);
 }
 function rewardForm(w, preset) {
@@ -108,7 +108,7 @@ function childForm(c) {
   openSheet(`<h2>${isNew ? t("child.add") : t("btn.edit")}</h2>
     <label class="f">${t("child.firstName")}<input id="k-name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></label>
     <div class="f"><span>${t("child.avatar")}</span><input type="hidden" id="k-emoji" value="${esc(c.emoji)}">${emoPicker("k-emoji", [["", EMO_K]], "child", c.emoji)}</div>
-    <div class="f"><span>${t("child.potColor")}</span><div class="swatches">${COLORS.map(col => { const on = kidN(col) === kidN(c.color); return `<button type="button" class="sw ${on ? "on" : ""}" style="background:${kidVar(col)}" data-act="pickColor" data-v="${col}" aria-pressed="${on}" aria-label="${t("child.color", { c: colorName(col) })}">${ic("ui.check")}</button>`; }).join("")}</div></div>
+    <div class="f"><span>${t("child.potColor")}</span><div class="swatches">${COLORS.map(col => { const on = kidN(col) === kidN(c.color); return `<button type="button" class="sw kc${kidN(col)} ${on ? "on" : ""}" data-act="pickColor" data-v="${col}" aria-pressed="${on}" aria-label="${t("child.color", { c: colorName(col) })}">${ic("ui.check")}</button>`; }).join("")}</div></div>
     <p class="muted">${t("child.privacy")}</p>
     ${isNew ? "" : `<p><button type="button" class="btn ghost sm" data-act="kidCodeSet" data-id="${c.id}">${t("kidcode.change")}</button></p>`}
     <div class="sheet-actions">${isNew ? "" : `<button class="btn danger ghost" data-act="delChild" data-id="${c.id}">${t("btn.delete")}</button>`}<button class="btn" data-act="saveChild" data-id="${c.id || ""}">${isNew ? t("btn.add") : t("btn.save")}</button></div>`);

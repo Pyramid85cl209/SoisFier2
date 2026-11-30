@@ -17,7 +17,7 @@ function chips() {
   if (n < 2 && S.tab !== "routines") return "";
   const all = today && n > 1;
   const on = c => all ? !S.viewAll && c.id === S.currentChild : c.id === curChild().id;
-  return `<div class="chips wrap kidrow" role="tablist" aria-label="${t("kidrow.label")}">${all ? `<button role="tab" aria-selected="${S.viewAll}" class="chip kidchip all ${S.viewAll ? "on" : ""}" data-act="pickAll"><span aria-hidden="true">${ic("tab.family")}</span> ${t("kidrow.all")}</button>` : ""}${S.children.map(c => `<button role="tab" aria-selected="${on(c)}" class="chip kidchip ${on(c) ? "on" : ""}" style="--c:${kidVar(c.color)}" data-act="pickChild" data-id="${c.id}"><span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div>`;
+  return `<div class="chips wrap kidrow" role="tablist" aria-label="${t("kidrow.label")}">${all ? `<button role="tab" aria-selected="${S.viewAll}" class="chip kidchip all ${S.viewAll ? "on" : ""}" data-act="pickAll"><span aria-hidden="true">${ic("tab.family")}</span> ${t("kidrow.all")}</button>` : ""}${S.children.map(c => `<button role="tab" aria-selected="${on(c)}" class="chip kidchip kc${kidN(c.color)} ${on(c) ? "on" : ""}" data-act="pickChild" data-id="${c.id}"><span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div>`;
 }
 // Enfants montrés sur Aujourd'hui : « Tous » ou le seul enfant choisi
 const shownKids = () => S.viewAll || S.children.length < 2 ? S.children : S.children.filter(c => c.id === curChild().id);
@@ -71,13 +71,13 @@ function pToday() {
     const n = gardenNow(S.gardens[c.id]), pz = pauseOn(c.id, day), hp = periodOn(c.id, day);
     // Jour en pause : ⏸️ et motif à la place de 🏖️, « jour neutre » à la place de la fleur, anneau remplacé par ⏸️ ; les routines restent cochables
     const flower = !n ? "" : pz ? `<span>${ic("mk.sprout")} ${t("pause.neutral")}</span>` : n.waiting ? `<span>${ic("mk.sprout")} ${t("garden.firstFrom", { date: fmtLong(n.start) })}</span>` : `<span>${ic("mk.sprout")} ${t("garden.dayOf", { d: n.dayIdx, len: n.len })}${t("sep")}${t("garden.goodDays", { n: n.good })}</span>`;
-    return `<section class="kid ${pz ? "paused" : ""}" style="--c:${kidVar(c.color)}">
-      <div class="kid-head"><button class="kid-plant" data-act="showGarden" data-id="${c.id}" aria-label="${t("garden.see", { name: esc(c.name) })}" style="border:0;background:none;padding:0">${n ? stageSVG(n.stage, n.species, kidVar(c.color)) : plantSVG(0, kidVar(c.color))}</button>
+    return `<section class="kid kc${kidN(c.color)} ${pz ? "paused" : ""}">
+      <div class="kid-head"><button class="kid-plant" data-act="showGarden" data-id="${c.id}" aria-label="${t("garden.see", { name: esc(c.name) })}">${n ? stageSVG(n.stage, n.species, kidVar(c.color)) : plantSVG(0, kidVar(c.color))}</button>
         <div><h2>${icFor("child", c.emoji)} ${esc(c.name)}</h2><p class="meta">${pz ? `<span class="pz">${ic("st.pause")} ${t("pause.on")}${pz.garden ? "" : t("sep") + esc(pauseReason(pz))}</span>` : ""}<span>${ic("mk.star")} ${t("parent.toSpend", { n: v.balance })}</span>${flower}${v.current > 1 ? `<span>${ic("mk.streak")} ${t("parent.inARow", { n: v.current })}</span>` : ""}${hp && !pz ? `<span>${ic("st.holiday")} ${esc(hp.name)}</span>` : ""}</p></div>
-        ${pz ? `<div class="ring pz" aria-label="${t("pause.on")}"><span aria-hidden="true">${ic("st.pause")}</span></div>` : `<div class="ring" style="--p:${ring.length ? Math.round(nd / ring.length * 100) : 0}" aria-label="${t("parent.doneOf", { n: nd, total: ring.length })}"><span>${fmtNum(nd)}/${fmtNum(ring.length)}</span></div>`}</div>
+        ${pz ? `<div class="ring pz" aria-label="${t("pause.on")}"><span aria-hidden="true">${ic("st.pause")}</span></div>` : `<div class="ring" data-p="${ring.length ? Math.round(nd / ring.length * 100) : 0}" aria-label="${t("parent.doneOf", { n: nd, total: ring.length })}"><span>${fmtNum(nd)}/${fmtNum(ring.length)}</span></div>`}</div>
       ${due.length ? `<ul class="rlist">${[...due.filter(isOneoff), ...main.filter(r => !isOneoff(r)), ...bonus.filter(r => !isOneoff(r))].map(r => rowP(c, r, day, v)).join("")}</ul>`
         : `<p class="empty">${t("parent.nothing")}${isParent() ? ` <button class="link" data-act="tab" data-tab="routines" data-child="${c.id}">${t("parent.addRoutines")}</button>` : ""}</p>`}
-      ${day === td ? `<div class="actions" style="margin:10px 0 0"><button class="btn sm ghost" data-act="newOneoff" data-child="${c.id}">+ ${t("oneoff.btn")}${ptag()}</button></div>` : ""}
+      ${day === td ? `<div class="actions tight"><button class="btn sm ghost" data-act="newOneoff" data-child="${c.id}">+ ${t("oneoff.btn")}${ptag()}</button></div>` : ""}
     </section>`;
   }).join("");
   return chips() + nav + (day === td ? pendingBlock() + nudge() : "") + tip + blocks;
@@ -183,7 +183,7 @@ document.addEventListener("toggle", e => {
 function planSection() {
   const plan = !S.plan ? "founder" : ["free", "premium", "founder"].includes(S.plan) ? S.plan : "premium";   // EP-09 (DT12-04) : offre inconnue = Premium
   return `<p><b>${t("premium.plan." + plan)}</b></p><p class="muted">${t("premium.planHelp." + plan)}</p>
-    ${plan === "free" ? `<div class="actions"><a class="btn" href="${premiumHref("plan")}">${t("premium.see")}</a></div>` : ""}`;
+    ${plan === "free" ? `<div class="actions"><a class="btn" href="${premiumHref("plan")}" data-act="nudgeTap" data-k="plan">${t("premium.see")}</a></div>` : ""}`;
 }
 // Rappel discret, hors action : au plus une fois par semaine, parent d'une famille gratuite
 function nudge() {
@@ -195,6 +195,8 @@ function nudge() {
   else if (flowers && !store.get("nudge:flower")) k = "flower";
   if (!k) return "";
   const key = k === "flower" ? "flower" : "year";
+  if (!S.nudged) S.nudged = {};
+  if (!S.nudged[key]) { S.nudged[key] = 1; countNudge("nudge-" + key, "shown"); }   // R12-09 : une fois par ouverture de l'application, pas à chaque dessin de l'écran
   return `<aside class="banner nudge"><p>${t("premium.nudge." + key)}</p><div class="btns"><button class="btn sm ghost" data-act="dismissNudge" data-k="${k}">${t("premium.later")}</button><a class="btn sm" href="${premiumHref("nudge-" + key)}" data-act="dismissNudge" data-k="${k}">${t("premium.see")}</a></div></aside>`;
 }
 // Historique des étoiles (v28) : 30 jours, jour par jour ; gagnées (routines validées, au jour de la routine), échangées, cassées

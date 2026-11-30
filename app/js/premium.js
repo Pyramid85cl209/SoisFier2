@@ -18,11 +18,14 @@ const ptag = () => isPremium() ? "" : ` <span class="ptag">${t("premium.tag")}</
 const premiumHref = from => `${guideHref()}?from=${encodeURIComponent(from)}&ch=${CHANNEL}#premium`;
 // Dessin de chaque incitation Premium (clé de l'offre) ; remplace les clés « premium.*.emoji » (EP-15)
 const PREMIUM_IC = { children: "tab.family", adults: "tab.family", helpers: "tab.family", malus: "1f494", oneoff: "1f3af", garden: "tab.garden", badges: "tab.badges", holidays: "st.holiday", report: "ui.scan", reminder: "23f0" };
+// R12-09 (ADR-66) : compteur anonyme des incitations affichées et touchées (date, type, nombre) ; jamais côté enfant, jamais bloquant
+const countNudge = (kind, action) => sb && S.screen !== "child" ? sb.rpc("count_nudge", { p_kind: kind, p_action: action }).then(() => {}, () => {}) : Promise.resolve();
 function upsell(key, extra = {}) {
   if (S.screen === "child") return;
+  countNudge(key, "shown");
   openSheet(`<div class="center"><div class="up-emo" aria-hidden="true">${ic(PREMIUM_IC[key] || "mk.premium")}</div><h2>${t(`premium.${key}.title`, extra)}</h2></div>
     <p>${t(`premium.${key}.text`, extra)}</p><p class="muted small">${t("premium.free")}</p>
-    <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("premium.later")}</button><a class="btn" href="${premiumHref(key)}">${t("premium.see")}</a></div>`);
+    <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("premium.later")}</button><a class="btn" href="${premiumHref(key)}" data-act="nudgeTap" data-k="${key}">${t("premium.see")}</a></div>`);
 }
 const needPremium = (key, extra) => { if (isPremium()) return false; upsell(key, extra); return true; };
 function memberLabel(uid) { const m = S.members.find(x => x.user_id === uid); return m ? (relLabel(m) || m.display_name || t("member.aParent")) : t("member.aMember"); }

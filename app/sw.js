@@ -1,5 +1,5 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v34.1";
+const CACHE = "soisfier-v35a";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
 // Aperçu d'une branche (/preview/) : jamais servi par le service worker de la production (il a le sien).
@@ -7,14 +7,13 @@ const APERCU = new URL("preview/", self.registration.scope).pathname;
 // Mode d'emploi (EP-09, DT14-09) : les 3 pages, le script et la feuille de style sont gardés pour le hors ligne ; réseau d'abord, copie seulement si le réseau manque.
 const PREFIX = CACHE.slice(0, CACHE.indexOf("-v") + 1);   // « soisfier- » ; « apercu-soisfier- » dans l'aperçu
 const GUIDE = new URL("guide/", self.registration.scope).pathname;
-const GUIDE_FILES = ["./guide/", "./guide/en/", "./guide/ar/", "./guide/guide.js", "./guide/guide.css"];
+const GUIDE_FILES = ["./guide/", "./guide/en/", "./guide/ar/", "./guide/guide.js", "./guide/guide.css", "./guide/antiframe.js"];
 const LANGCACHE = "soisfier-lang";   // langue de l'appareil (écrite par l'application, entrée ./sf-lang) : survit aux changements de version
-const CORE = ["./", "./index.html", "./css/tokens.css", "./css/app.css", "./js/config.js", "./js/core.js", "./js/garden.js", "./js/rules.js", "./js/ui.js", "./js/premium.js", "./js/parent.js", "./js/child.js", "./js/data.js", "./js/forms.js", "./js/report.js", "./js/scan.js", "./vendor/qrcode.min.js", "./vendor/jsqr.min.js", "./js/actions.js", "./js/holidays.js", "./js/actions-parent.js", "./js/actions-family.js", "./js/boot.js",
+const CORE = ["./", "./index.html", "./css/tokens.css", "./css/app.css", "./js/config.js", "./js/core.js", "./js/garden.js", "./js/rules.js", "./js/ui.js", "./js/premium.js", "./js/parent.js", "./js/child.js", "./js/data.js", "./js/forms.js", "./js/report.js", "./js/scan.js", "./vendor/supabase.min.js", "./vendor/qrcode.min.js", "./vendor/jsqr.min.js", "./js/antiframe.js", "./js/actions.js", "./js/holidays.js", "./js/actions-parent.js", "./js/actions-family.js", "./js/boot.js",
   "./i18n/fr.json", "./i18n/en.json", "./manifest.webmanifest", "./icons/app-192.png", "./icons/app-512.png", "./icons/app.svg"];
 // EP-15 : dessins et polices, fichiers immuables (nom = version), aussi gardés pour le hors ligne ; à l'installation, recopiés de l'ancien cache s'ils y sont, sinon téléchargés
 const IMMUTABLE = ["./img/icons-1.svg", "./fonts/baloo-2-latin-600-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-next-latin-700-normal.woff2",
   "./fonts/baloo-bhaijaan-2-arabic-400-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-600-normal.woff2", "./fonts/baloo-bhaijaan-2-arabic-700-normal.woff2"];
-const CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -30,7 +29,6 @@ self.addEventListener("install", e => {
     for (const k of await caches.keys()) if (k !== CACHE) for (const r of await (await caches.open(k)).keys()) if (/\/i18n\/\w+\.json$/.test(new URL(r.url).pathname)) used.add(r.url);
     for (const u of used) try { await c.add(u); } catch (_) {}
     for (const u of GUIDE_FILES) try { await c.add(new Request(u, { cache: "reload" })); } catch (_) {}   // hors de la portée (domaine futur) ou absent : sans effet sur l'installation
-    try { await c.add(new Request(CDN, { mode: "cors" })); } catch (_) {}
     self.skipWaiting();
   })());
 });
@@ -49,7 +47,7 @@ self.addEventListener("fetch", e => {
   if (url.hostname.endsWith("supabase.co")) return; // données : toujours en direct
   if (url.origin === self.location.origin && url.pathname.startsWith(VITRINE)) return; // vitrine : hors service worker
   if (url.origin === self.location.origin && url.pathname.startsWith(APERCU)) return; // aperçu : hors service worker de la production
-  const cacheable = url.origin === self.location.origin || /(^|\.)jsdelivr\.net$/.test(url.hostname);
+  const cacheable = url.origin === self.location.origin;   // EP-14 : plus aucune ressource externe (DT00-06)
   if (!cacheable) return;
   // Mode d'emploi : réseau d'abord (jamais une version périmée en ligne), copie gardée seulement hors ligne
   if (url.origin === self.location.origin && url.pathname.startsWith(GUIDE) && (req.mode === "navigate" || /\.(js|css)$/.test(url.pathname))) {
