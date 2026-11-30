@@ -39,7 +39,7 @@ if (sb) sb.auth.onAuthStateChange((event, session) => {
   }
 });
 A.savePass = async () => {
-  const p = $("#np").value; if (p.length < 6) return toast(t("auth.min6"), true);
+  const p = $("#np").value; if (p.length < 6) return fieldError($("#np"), t("auth.min6"));
   const { error } = await sb.auth.updateUser({ password: p }); if (error) throw error;
   closeSheet(); toast(t("auth.passwordChanged")); await enterParent();
 };
