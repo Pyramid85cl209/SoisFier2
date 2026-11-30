@@ -10,7 +10,7 @@ async function loadParent() {
   if (error) ({ data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at"));   // base pas encore à jour : sans le créateur
   if (error) throw error;
   S.families = (mem || []).map(m => ({ id: m.family_id, name: m.families?.name || t("onboard.defaultName"), role: m.role, created_by: m.families?.created_by || null }));
-  if (!mem || !mem.length) { if (S.family) toast(t("acct.famGone")); S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
+  if (!mem || !mem.length) { if (S.family) toast(t("acct.famGone"), false, true); S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
   const want = store.get(famKey(uid)), pick = mem.find(m => m.family_id === want) || mem[0];
   if (S.family && S.family.id !== pick.family_id) {   // la famille ouverte n'est plus accessible (R01-07 CA3) : une autre s'ouvre, sans rien garder de l'ancienne
     if (!mem.some(m => m.family_id === S.family.id)) store.set("flash", "acct.famGone");   // DEC-09 : message avant d'ouvrir une autre famille

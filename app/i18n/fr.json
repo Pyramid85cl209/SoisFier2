@@ -474,7 +474,13 @@
   "defaultName": "Ma famille",
   "joined": "Vous avez rejoint la famille.",
   "yourName": "Votre prénom",
-  "joinInfo": "En rejoignant, vous verrez les enfants de la famille, leurs routines et leur historique. Un parent gère tout ; un proche coche et valide les routines et échange les récompenses, sans modifier la configuration."
+  "joinInfo": "En rejoignant, vous verrez les enfants de la famille, leurs routines et leur historique. Un parent gère tout ; un proche coche et valide les routines et échange les récompenses, sans modifier la configuration.",
+  "continueBtn": "Continuer",
+  "confirmTitle": "Rejoindre {name} ?",
+  "confirmLink": "Lien avec les enfants : {link}",
+  "confirmRole": "Droit : {role}",
+  "permParent": "Un parent gère tout : enfants, routines, récompenses, membres et réglages.",
+  "permHelper": "Un proche coche et valide les routines et échange les récompenses, sans modifier la configuration."
  },
  "relations": [
   "Papa",
@@ -509,6 +515,7 @@
   "relation": "Lien avec les enfants",
   "otherRel": "Autre…",
   "customLabel": "Précisez le lien",
+  "customNeed": "Précisez le lien.",
   "customPlaceholder": "Grand-mère, Marraine, Voisin…",
   "rights": "Droits",
   "makeCode": "Créer le code",
@@ -871,6 +878,8 @@
   "byAt": "par {who}, à {time}",
   "break": "Casser une étoile",
   "catalog": "Malus prédéfinis",
+  "delTitle": "Supprimer « {name} » ?",
+  "delText": "Ce motif ne sera plus proposé.",
   "child": "Enfant",
   "nothingToBreak": "{name} n'a aucune étoile à dépenser : rien à casser.",
   "breakHelp": "Pour un écart immédiat de {name} (solde : {n} {star}). 3 étoiles au maximum, jamais en dessous de zéro. La plante et les badges ne bougent pas.",

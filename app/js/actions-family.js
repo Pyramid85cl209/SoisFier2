@@ -100,6 +100,7 @@ A.invite = () => {
     <div class="sheet-actions"><button class="btn" data-act="makeInvite">${t("member.makeCode")}</button></div>`, S.form = { role: "parent" });
 };
 A.makeInvite = async () => {
+  if ($("#inv-sel").value === "__autre" && !$("#inv-txt").value.trim()) return fieldError($("#inv-txt"), t("member.customNeed"));   // F02-02, R00-15 : aucun code créé
   const rel = readRelation("inv", true).relation, role = S.form.role || "parent";
   if (role === "helper" && needPremium("helpers")) return;
   const { data, error } = await sb.rpc("create_invite", { p_family: S.family.id, p_relation: rel, p_role: role }); if (error) throw error;
@@ -209,7 +210,7 @@ A.deleteFamily = () => {
   if (needNet()) return;
   openSheet(`<h2>${t("acct.famTitle", { name: `<bdi>${esc(famName(S.family))}</bdi>` })}</h2><p>${t("acct.famText")}</p>
     <div class="actions flush"><button class="btn ghost sm" data-act="exportData">${t("acct.copyFirst")}</button></div>
-    <label class="f">${t("acct.famName")}<input id="df-name" dir="auto" autocomplete="off" maxlength="40"></label>${pwdField("df-pw")}
+    <label class="f">${t("acct.famName")}<input id="df-name" name="confirm-family-name" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></label>${pwdField("df-pw")}
     <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.cancel")}</button><button class="btn danger" data-act="confirmDeleteFamily">${t("acct.famOk")}</button></div>`);
 };
 A.confirmDeleteFamily = async () => {

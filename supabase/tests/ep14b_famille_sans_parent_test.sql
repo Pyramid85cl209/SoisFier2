@@ -16,7 +16,7 @@ begin
   perform set_config('sf.via_report', 'on', true);
   insert into public.completions(family_id, child_id, routine_id, day, source) values (fa, ca, rid, current_date, 'parent');
   perform set_config('sf.via_report', 'off', true);
-  insert into public.child_devices(id, family_id, label) values (dev, fa, 'Appareil fictif');
+  insert into public.child_devices(id, family_id, label, token_hash) values (dev, fa, 'Appareil fictif', 'hash-fictif');
   insert into public.child_device_children(device_id, child_id, family_id) values (dev, ca, fa);
   insert into public.invites(code, family_id, expires_at, role) values ('ORPH01', fa, now() + interval '1 day', 'parent');
   res := res || ' 0.avant=familles:' || (select count(*) from public.families where id in (fa, fb, fc)) || '/attendu3';

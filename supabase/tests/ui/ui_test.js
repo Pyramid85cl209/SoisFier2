@@ -133,7 +133,7 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   }
   // 7. join_family : réponse vide = code faux
   ({ page, ctx } = await open({ session: true }));
-  const j = await page.evaluate(async () => { window.__join = null; if (!document.getElementById("o-code")) document.body.insertAdjacentHTML("beforeend", '<input id="o-code">'); document.getElementById("o-code").value = "ABCDEF"; try { await A.joinFamily(); await new Promise(r => setTimeout(r, 300)); return document.getElementById("toast").textContent || "pas d'erreur"; } catch (e) { return errMsg(e); } });
+  const j = await page.evaluate(async () => { window.__join = null; if (!document.getElementById("o-code")) document.body.insertAdjacentHTML("beforeend", '<input id="o-code">'); document.getElementById("o-code").value = "ABCDEF"; try { await A.joinFamily(); await new Promise(r => setTimeout(r, 300)); return (document.getElementById("o-code-e") || {}).textContent || document.getElementById("toast").textContent || "pas d'erreur"; } catch (e) { return errMsg(e); } });
   ok("7.1 join_family vide => « Code invalide ou expiré. »", /Code invalide ou expiré/.test(j), j); await ctx.close();
   // 8. pseudo-langue qps : aucun texte en clair dans la fenêtre du code
   ({ page, ctx } = await open({ q: "?lang=qps", ls: JSON.stringify({ "sf:childToken": '"t"', "sf:childCache": JSON.stringify(CHILD_STATE), "sf:pinH": PINH }) }));

@@ -121,7 +121,7 @@ function renderOnboard() {
     <p class="muted small"><span id="o-week">${esc(weekSummary(S.wk))}</span> <button type="button" class="link" data-act="editWeek" data-mode="onboard">${t("btn.edit")}</button></p>
     <button class="btn wide" data-act="createFamily">${t("btn.create")}</button></form>`}
     <form class="card" novalidate><h2>${t("onboard.join")}</h2><label class="f">${t("onboard.yourName")}<input id="o-dn" maxlength="40" value="${esc(myMemberName())}" autocomplete="off"></label><label class="f">${t("onboard.inviteCode")}<input id="o-code" class="pin" maxlength="6" autocapitalize="characters" autocomplete="off" aria-describedby="o-code-h"></label><p class="muted small" id="o-code-h">${t("onboard.joinInfo")}</p>
-    <button class="btn ghost wide" data-act="joinFamily">${t("onboard.joinBtn")}</button></form>
+    <button class="btn ghost wide" data-act="joinFamily">${t("onboard.continueBtn")}</button></form>
     <p class="center">${another ? `<button class="link" data-act="backFromOnboard">${t("btn.back")}</button> ` : ""}<button class="link" data-act="logout">${t("btn.logout")}</button></p></main>`;
 }
 

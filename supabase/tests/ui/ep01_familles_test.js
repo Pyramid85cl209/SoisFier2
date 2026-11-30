@@ -42,6 +42,7 @@ async function open(o = {}) {
       window.__rpc = async (n, a) => {
         if (n === "create_child_code") return { data: "ABC234", error: null };
         if (n === "create_family") { if (o.limitErr) return { data: null, error: { message: "SF:family_limit" } }; sessionStorage.setItem("joined", '["fNew"]'); return { data: "fNew", error: null }; }
+        if (n === "peek_invite") return { data: { role: "parent", relation: null, relation_key: null, family_name: "Beta" }, error: null };
         if (n === "join_family") { sessionStorage.setItem("joined", JSON.stringify([o.joinId || "fB"])); return { data: o.joinId || "fB", error: null }; }
         return { data: null, error: null };
       };
@@ -132,7 +133,8 @@ const toast = async p => (await p.locator("#toast").textContent()) || "";
   // 7. Rejoindre depuis Famille : la famille rejointe s'ouvre, message gardé (CA5)
   ({ page, ctx, errs } = await open({ ls: PIN, fams: ["fA"], joinId: "fB" }));
   await page.evaluate(() => { S.tab = "family"; render(); }); await page.click("[data-act=anotherFamily]"); await page.fill("#o-code", "ABC234");
-  await Promise.all([page.waitForEvent("load"), page.click("[data-act=joinFamily]")]); await page.waitForTimeout(1000);
+  await page.click("[data-act=joinFamily]"); await page.waitForTimeout(300);
+  await Promise.all([page.waitForEvent("load"), page.click("[data-act=joinConfirm]")]); await page.waitForTimeout(1000);
   ok("7.1 famille rejointe : ouverte (rechargement), message « Vous avez rejoint… »", await page.evaluate(() => localStorage.getItem("sf:family:u1")) === '"fB"' && /Beta/.test(await head(page)) && /./.test(await toast(page)), await toast(page));
   await ctx.close();
   // 8. Retiré de la famille ouverte : une autre s'ouvre (CA3), sinon Bienvenue

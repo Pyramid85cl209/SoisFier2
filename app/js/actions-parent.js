@@ -100,6 +100,8 @@ A.savePenalties = async () => {
   await reloadParent(t("malus.added", { n: rows.length }), ["pe"]); A.penaltyCatalog();
 };
 A.delPenalty = async el => {
+  const p = S.penalties.find(x => x.id === el.dataset.id);
+  if (!await confirmSheet(t("malus.delTitle", { name: p ? p.title : "" }), t("malus.delText"), t("btn.delete"), true)) { if (el.dataset.from !== "page") A.penaltyCatalog(); return; }
   const { error } = await sb.from("penalties").update({ active: false }).eq("id", el.dataset.id); if (error) throw error;
   await reloadParent(t("malus.deleted"), ["pe"]); if (el.dataset.from !== "page") A.penaltyCatalog();
 };

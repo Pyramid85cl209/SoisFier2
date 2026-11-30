@@ -483,7 +483,13 @@
   "defaultName": "My family",
   "joined": "You've joined the family.",
   "yourName": "Your first name",
-  "joinInfo": "By joining, you will see the family's children, their routines and their history. A parent manages everything; a helper ticks and approves routines and exchanges rewards, without changing the settings."
+  "joinInfo": "By joining, you will see the family's children, their routines and their history. A parent manages everything; a helper ticks and approves routines and exchanges rewards, without changing the settings.",
+  "continueBtn": "Continue",
+  "confirmTitle": "Join {name}?",
+  "confirmLink": "Relationship to the children: {link}",
+  "confirmRole": "Rights: {role}",
+  "permParent": "A parent manages everything: children, routines, rewards, members and settings.",
+  "permHelper": "A helper ticks and approves routines and exchanges rewards, without changing the settings."
  },
  "relations": [
   "Dad",
@@ -518,6 +524,7 @@
   "relation": "Relationship to the children",
   "otherRel": "Other…",
   "customLabel": "Specify the relationship",
+  "customNeed": "Specify the relationship.",
   "customPlaceholder": "Grandmother, Godmother, Neighbour…",
   "rights": "Rights",
   "makeCode": "Create the code",
@@ -880,6 +887,8 @@
   "byAt": "by {who}, at {time}",
   "break": "Break a star",
   "catalog": "Preset penalties",
+  "delTitle": "Delete “{name}”?",
+  "delText": "This reason will no longer be offered.",
   "child": "Child",
   "nothingToBreak": "{name} has no stars to spend: nothing to break.",
   "breakHelp": "For an immediate slip by {name} (balance: {n} {star}). 3 stars at most, never below zero. The plant and badges are not affected.",

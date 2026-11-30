@@ -66,7 +66,7 @@ function swSetup() {
   askVersion();
 }
 // Message gardé à travers un rechargement complet (famille rejointe)
-function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f)); } }
+function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f), false, f === "acct.famGone"); } }
 async function boot() {
   swSetup();
   // F00-06 : annonce du nouveau nom, une fois par appareil, côté adulte d'un téléphone déjà utilisé ; sinon repère posé sans fenêtre (CA3, CA4)
