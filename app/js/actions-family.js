@@ -100,10 +100,11 @@ A.invite = () => {
     <div class="sheet-actions"><button class="btn" data-act="makeInvite">${t("member.makeCode")}</button></div>`, S.form = { role: "parent" });
 };
 A.makeInvite = async () => {
+  if ($("#inv-sel").value === "__autre" && !$("#inv-txt").value.trim()) return fieldError($("#inv-txt"), t("member.customNeed"));   // F02-02, R00-15 : aucun code créé
   const rel = readRelation("inv", true).relation, role = S.form.role || "parent";
   if (role === "helper" && needPremium("helpers")) return;
   const { data, error } = await sb.rpc("create_invite", { p_family: S.family.id, p_relation: rel, p_role: role }); if (error) throw error;
-  openSheet(`<h2>${t("member.inviteWho", { who: esc(rel || t("member.aMemberLower")) })}</h2><div class="code">${esc(data)}</div><p>${t("member.inviteHelp", { who: esc(rel || t("member.thePerson")), role: lower(role === "helper" ? t("role.helper") : t("role.parent")) })}</p>
+  openSheet(`<h2>${t("member.inviteWho", { who: esc(rel || t("member.aMemberLower")) })}</h2><div class="code">${esc(data)}</div><p>${t("member.inviteHelp", { who: esc(rel || t("member.thePerson")), role: lower(role === "helper" ? t("role.helper") : t("role.parent")) })}</p><p class="muted small">${t("member.inviteSees")}</p>
     <div class="sheet-actions">${navigator.share ? `<button class="btn ghost" data-act="shareInvite" data-code="${esc(data)}">${t("btn.share")}</button>` : ""}<button class="btn" data-act="closeSheet">${t("btn.done")}</button></div>`);
 };
 A.editMember = el => {
@@ -149,7 +150,7 @@ A.renameFamily = async () => {
   openSheet(`<h2>${t("account.rename")}</h2><label class="f">${t("form.name")}<input id="fam-name" maxlength="40" value="${esc(famName(S.family))}"></label><div class="sheet-actions"><button class="btn" data-act="saveFamilyName">${t("btn.save")}</button></div>`);
 };
 A.saveFamilyName = async () => {
-  const name = $("#fam-name").value.trim(); if (!name) return toast(t("account.needName"), true);
+  const name = $("#fam-name").value.trim(); if (!name) return fieldError($("#fam-name"), t("account.needName"));
   const { error } = await sb.from("families").update({ name }).eq("id", S.family.id); if (error) throw error;
   S.family.name = name; closeSheet(); render(); toast(t("account.nameSaved"));
 };
@@ -171,16 +172,82 @@ A.printPlan = () => {
     <div class="sheet-actions"><button class="btn" data-act="doPrint">${t("btn.print")}</button></div>`);
 };
 A.doPrint = () => { const ids = $$(".tpl input:checked", dlg).map(i => i.value), g = $("#pr-gifts", dlg).checked; closeSheet(); if (ids.length) printPlanning(ids, g); };
+// Copie complète de la famille (EP-14, F01-07, ADR-65) : construite par le serveur, réservée à un Parent, sans e-mail des autres membres
 A.exportData = async () => {
-  const fid = S.family.id;
-  const names = ["children", "routines", "rewards", "completions", "redemptions", "penalties", "penalty_events", "child_badges", "flowers", "pauses"];
-  const res = await Promise.all(names.map(t => sb.from(t).select("*").eq("family_id", fid)));
-  for (const q of res) if (q.error) throw q.error;
-  const out = { exported_at: new Date().toISOString(), family: S.family }; names.forEach((n, i) => out[n] = res[i].data);
-  const rs = await sb.from("routine_settings").select("*").eq("family_id", fid); if (!rs.error) out.routine_settings = rs.data;   // réglages historisés (EP-09) : absents tant que la base n'est pas à jour
-  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+  if (!navigator.onLine || S.offline) return toast(t("acct.needNet"), true);
+  const { data, error } = await sb.rpc("export_family", { p_family: S.family.id }); if (error) throw error;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `soisfier-${todayISO()}.json`; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(t("backup.done"));
+};
+
+/* ---------- Quitter, supprimer la famille, supprimer le compte (EP-14, F01-10 à F01-12, ADR-64) ---------- */
+// Mot de passe redemandé (R00-15 : l'erreur s'affiche sous le champ) ; compteur propre, comme « Code oublié ? » (DEC-55)
+const pwdField = id => `<label class="f">${t("acct.pwd")}<input id="${id}" type="password" autocomplete="current-password"></label>`;
+async function reauth(inp) {
+  const wait = guardLeft("pwdGuard"); if (wait) { fieldError(inp, t("pin.locked", { n: wait })); return false; }
+  if (!inp.value) { fieldError(inp, t("auth.needPassword")); return false; }
+  const { error } = await sb.auth.signInWithPassword({ email: S.session.user.email, password: inp.value });
+  if (error) {
+    if (isNetErr(error)) { toast(t("acct.needNet"), true); return false; }
+    if (error.status === 429 || /rate limit|too many/i.test(error.message || "")) { toast(t("err.rateLimit"), true); return false; }
+    const n = guardFail("pwdGuard"); fieldError(inp, n ? t("pin.locked", { n }) : t("acct.pwdBad")); return false;
+  }
+  guardReset("pwdGuard"); return true;
+}
+const needNet = () => !navigator.onLine || S.offline ? (toast(t("acct.needNet"), true), true) : false;
+// La famille n'est plus à ouvrir : R01-07 (une autre s'ouvre, ou Bienvenue), avec un message gardé à travers le rechargement
+function familyLeft(flash) {
+  const fid = S.family.id; store.del(famKey(S.session.user.id)); store.del("parentCache"); store.del("shown:" + fid); store.set("flash", flash); location.reload();
+}
+A.leaveFamily = async () => {
+  if (needNet()) return;
+  if (!await confirmSheet(t("acct.leaveTitle", { name: famName(S.family) }), t("acct.leaveText"), t("acct.leaveOk"), true)) return;
+  const { error } = await sb.rpc("leave_family", { p_family: S.family.id }); if (error) throw error;
+  familyLeft("acct.leaveDone");
+};
+A.deleteFamily = () => {
+  if (needNet()) return;
+  openSheet(`<h2>${t("acct.famTitle", { name: `<bdi>${esc(famName(S.family))}</bdi>` })}</h2><p>${t("acct.famText")}</p>
+    <div class="actions flush"><button class="btn ghost sm" data-act="exportData">${t("acct.copyFirst")}</button></div>
+    <label class="f">${t("acct.famName")}<input id="df-name" name="confirm-family-name" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></label>${pwdField("df-pw")}
+    <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.cancel")}</button><button class="btn danger" data-act="confirmDeleteFamily">${t("acct.famOk")}</button></div>`);
+};
+A.confirmDeleteFamily = async () => {
+  if (needNet()) return;
+  const nm = $("#df-name"), typed = nm.value.trim();
+  if (!typed || (typed !== famName(S.family) && typed !== S.family.name)) return fieldError(nm, t("acct.famNameBad"));
+  if (!await reauth($("#df-pw"))) return;
+  const { error } = await sb.rpc("delete_family", { p_family: S.family.id, p_name: S.family.name }); if (error) throw error;
+  closeSheet(); familyLeft("acct.famDone");
+};
+// Le compte ne se supprime pas tant qu'il est le seul Parent d'une famille (R01-11) : la liste est donnée, avec la marche à suivre
+function refuseAccount(fams) {
+  openSheet(`<h2>${t("acct.accRefuseTitle")}</h2><p>${t("acct.accRefuse", { names: fams.map(f => `<bdi>${esc(f.name)}</bdi>`).join(t("sep")) })}</p>
+    <div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("btn.close")}</button></div>`);
+}
+A.deleteAccount = async () => {
+  if (needNet()) return;
+  const mine = S.families || [], ids = mine.filter(f => f.role !== "helper").map(f => f.id);
+  if (ids.length) {   // contrôle avant de demander le mot de passe ; le serveur refuse aussi
+    const { data, error } = await sb.from("family_members").select("family_id,user_id,role").in("family_id", ids); if (error) throw error;
+    const sole = mine.filter(f => ids.includes(f.id) && !(data || []).some(m => m.family_id === f.id && m.role !== "helper" && m.user_id !== S.session.user.id));
+    if (sole.length) return refuseAccount(sole);
+  }
+  openSheet(`<h2>${t("acct.accTitle")}</h2><p>${t("acct.accText")}</p>${pwdField("da-pw")}
+    <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.cancel")}</button><button class="btn danger" data-act="confirmDeleteAccount">${t("acct.accOk")}</button></div>`);
+};
+A.confirmDeleteAccount = async () => {
+  if (needNet()) return;
+  if (!await reauth($("#da-pw"))) return;
+  const { data, error } = await sb.rpc("delete_account"); if (error) throw error;
+  if (data && data.ok === false) return refuseAccount(data.families || []);
+  S.loggingOut = true; closeSheet();
+  try { await sb.auth.signOut({ scope: "local" }); } catch {}
+  S.loggingOut = false;
+  ["parentCache", "pushOn", "pushFamily", "hereSync", "lastEmail", "sameDevice", "famOpen"].forEach(k => store.del(k));
+  Object.keys(localStorage).filter(k => /^sf:(family|shown):/.test(k)).forEach(k => localStorage.removeItem(k));   // plus rien du compte sur ce téléphone (langue et code parent restent à l'appareil)
+  Object.assign(S, { session: null, family: null, families: [], children: [], routines: [], screen: "auth", tab: "today", wk: null, authMsg: null }); render(); toast(t("acct.accDone"));
 };
 
 /* ---------- Mes familles (EP-01, F01-09, ADR-54) : on change de famille depuis Famille seulement (DEC-06) ---------- */

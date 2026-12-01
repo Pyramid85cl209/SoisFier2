@@ -36,20 +36,26 @@ A.goPair = () => { S.screen = "pair"; render(); };
 A.toAuth = () => { S.screen = "auth"; render(); };
 A.login = async () => {
   const email = $("#a-email").value.trim(), password = $("#a-pass").value;
-  if (!email || !password) return toast(t("auth.needBoth"), true);
-  const { data, error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error;
-  S.session = data.session; await enterParent(); saveLang();   // DT13-03
+  if (!email) return fieldError($("#a-email"), t("auth.needEmail"));
+  if (!password) return fieldError($("#a-pass"), t("auth.needPassword"));
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error && /Invalid login credentials/i.test(error.message || "")) {   // R00-15 : message sous le mot de passe, les deux champs marqués, focus sur le mot de passe
+    fieldError($("#a-pass"), t("err.badLogin")); const em = $("#a-email"); em.setAttribute("aria-invalid", "true"); em.setAttribute("aria-describedby", "a-pass-e"); return;
+  }
+  if (error) throw error;
+  S.session = data.session; S.authMsg = null; store.set("lastEmail", email); await enterParent(); saveLang();   // DT13-03
 };
 A.signup = async () => {
   const email = $("#a-email").value.trim(), password = $("#a-pass").value, name = ($("#a-name")?.value || "").trim();
-  if (!email || password.length < 6) return toast(t("auth.needSignup"), true);
+  if (!email) return fieldError($("#a-email"), t("auth.needEmail"));
+  if (password.length < 6) return fieldError($("#a-pass"), t("auth.min6"));
   const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name, locale: curLang() }, emailRedirectTo: location.origin + location.pathname } });
   if (error) throw error;
   if (data.session) { S.session = data.session; await enterParent(); saveLang(); }
   else { S.authMode = "login"; render(); openSheet(`<h2>${t("auth.checkMail")}</h2><p>${t("auth.checkMailText", { email: `<b>${esc(email)}</b>` })}</p><div class="sheet-actions"><button class="btn" data-act="closeSheet">${t("btn.gotIt")}</button></div>`); }
 };
 A.forgot = async () => {
-  const email = $("#a-email").value.trim(); if (!email) return toast(t("auth.emailFirst"), true);
+  const email = $("#a-email").value.trim(); if (!email) return fieldError($("#a-email"), t("auth.emailFirst"));
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (error) throw error;
   toast(t("auth.resetSent"));
 };
@@ -74,7 +80,9 @@ A.setLang = async el => {
   await saveLang();
 };
 A.logout = async () => {
+  S.loggingOut = true; S.authMsg = null; store.del("lastEmail");
   if (sb) await sb.auth.signOut().catch(() => {});
+  S.loggingOut = false;
   ["parentCache", "pushOn", "pushFamily", "hereSync", S.family ? "shown:" + S.family.id : "x"].forEach(k => store.del(k));
   Object.assign(S, { shownRead: false, viewAll: true, session: null, family: null, families: [], onboardBack: false, children: [], routines: [], screen: "auth", tab: "today", wk: null }); render();
 };
@@ -137,16 +145,31 @@ A.createFamily = async () => {
   store.set(famKey(S.session.user.id), fid);
   await enterParent();
 };
+// Code d'invitation faux, bloqué, trop court ou déjà membre : erreur sous le champ du code (R00-15) ; toute autre erreur reste au gestionnaire commun
+const codeError = e => { if (!/SF:(bad_code|code_locked|already_member)/.test((e && e.message) || "")) throw e; fieldError($("#o-code"), errMsg(e)); };
+// « Continuer » : lecture du droit sans consommer le code (ADR-69, F02-03 CA11), puis confirmation
 A.joinFamily = async () => {
-  const code = $("#o-code").value.trim(); if (code.length < 6) return toast(t("pair.need6"), true);
-  const { data, error } = await sb.rpc("join_family", { p_code: code, p_display_name: ($("#o-dn") && $("#o-dn").value.trim()) || myMemberName() }); if (error) throw error;
-  if (!data) throw new Error("SF:bad_code");   // EP-09 : le serveur répond « vide » pour un code faux (l'échec reste compté)
+  const code = $("#o-code").value.trim(); if (code.length < 6) return fieldError($("#o-code"), t("pair.need6"));
+  const { data, error } = await sb.rpc("peek_invite", { p_code: code });
+  try { if (error) throw error; if (!data) throw new Error("SF:bad_code"); } catch (e) { return codeError(e); }   // le serveur répond « vide » pour un code faux (l'échec reste compté)
+  const link = relLabel(data), name = famName({ name: data.family_name });
+  openSheet(`<h2 tabindex="-1">${t("onboard.confirmTitle", { name: `<bdi>${esc(name)}</bdi>` })}</h2>${link ? `<p>${t("onboard.confirmLink", { link: `<bdi>${esc(link)}</bdi>` })}</p>` : ""}
+    <p>${t("onboard.confirmRole", { role: t("role." + data.role) })}</p><p>${t(data.role === "helper" ? "onboard.permHelper" : "onboard.permParent")}</p>
+    <div class="sheet-actions"><button class="btn ghost" data-act="closeSheet">${t("btn.cancel")}</button><button class="btn" data-act="joinConfirm">${t("onboard.joinBtn")}</button></div>`);
+  $("#sheet-title").focus();
+  dlg.addEventListener("close", () => setTimeout(() => { const c = $("#o-code"); if (!dlg.open && c) c.focus(); }, 10), { once: true });   // annuler : retour au champ du code, code intact
+};
+A.joinConfirm = async () => {
+  const code = $("#o-code").value.trim();
+  const { data, error } = await sb.rpc("join_family", { p_code: code, p_display_name: ($("#o-dn") && $("#o-dn").value.trim()) || myMemberName() });
+  closeSheet();
+  try { if (error) throw error; if (!data) throw new Error("SF:bad_code"); } catch (e) { return codeError(e); }   // code devenu invalide entre les deux appels : échec compté, comme avant
   if (S.family) return openFamilyNow(data, "onboard.joined");   // R01-07 CA5 : la famille rejointe s'ouvre, l'autre reste
   store.set(famKey(S.session.user.id), data);
   await enterParent(); toast(t("onboard.joined"));
 };
 A.pair = async () => {
-  const code = $("#p-code").value.trim(); if (code.length < 6) return toast(t("pair.need6"), true);
+  const code = $("#p-code").value.trim(); if (code.length < 6) return fieldError($("#p-code"), t("pair.need6"));
   const { data, error } = await sb.rpc("child_pair", { p_code: code, p_label: null }); if (error) throw error;
   if (!data || data.error) throw new Error("SF:bad_code");   // EP-09 : code faux = réponse « error », pour que l'échec reste compté
   const ids = Array.isArray(data.child_ids) ? data.child_ids : [];

@@ -22,7 +22,14 @@ document.addEventListener("visibilitychange", () => {
     const nt = todayISO(); if (S.lastToday && S.lastToday !== nt && S.day === S.lastToday) S.day = nt; S.lastToday = nt;
     if (S.day > nt) S.day = nt; loadParent().then(render).catch(() => {}); }   // loadParent : une famille perdue ouvre une autre famille (R01-07 CA3)
 });
+// EP-14 (F01-12, ADR-39) : la base ferme une session trop ancienne ; une déconnexion non demandée ramène à la connexion avec un message, sauf sur l'écran enfant (qui n'en dépend pas)
+function sessionLost() {
+  ["parentCache", "pushOn", "pushFamily", "hereSync"].forEach(k => store.del(k));
+  Object.assign(S, { session: null, family: null, families: [], children: [], routines: [], tab: "today", wk: null, authMsg: "auth.sessionExpired", screen: "auth" });
+  closeSheet(); render();
+}
 if (sb) sb.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" && !S.loggingOut && S.session && S.screen !== "child") return sessionLost();
   if (event === "PASSWORD_RECOVERY") {
     S.session = session;
     setTimeout(async () => {
@@ -32,7 +39,7 @@ if (sb) sb.auth.onAuthStateChange((event, session) => {
   }
 });
 A.savePass = async () => {
-  const p = $("#np").value; if (p.length < 6) return toast(t("auth.min6"), true);
+  const p = $("#np").value; if (p.length < 6) return fieldError($("#np"), t("auth.min6"));
   const { error } = await sb.auth.updateUser({ password: p }); if (error) throw error;
   closeSheet(); toast(t("auth.passwordChanged")); await enterParent();
 };
@@ -59,7 +66,7 @@ function swSetup() {
   askVersion();
 }
 // Message gardé à travers un rechargement complet (famille rejointe)
-function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f)); } }
+function flashToast() { const f = store.get("flash"); if (f) { store.del("flash"); toast(t(f), false, f === "acct.famGone"); } }
 async function boot() {
   swSetup();
   // F00-06 : annonce du nouveau nom, une fois par appareil, côté adulte d'un téléphone déjà utilisé ; sinon repère posé sans fenêtre (CA3, CA4)
@@ -76,7 +83,7 @@ async function boot() {
     await loadChild(null); return;
   }
   const { data } = await sb.auth.getSession();
-  S.session = data.session;
+  S.session = data.session; if (S.session && S.session.user.email) store.set("lastEmail", S.session.user.email);
   if (!S.session) { S.screen = "auth"; render(); introFromLink(); return; }
   await enterParent(); introFromLink(); flashToast();
 }

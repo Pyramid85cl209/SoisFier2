@@ -36,14 +36,14 @@ A.holNew = el => {
   const prev = (S.holidays || []).filter(p => p.child_id === f.child).sort((a, b) => a.start_day < b.start_day ? 1 : -1);
   openSheet(`<h2>${ic("st.holiday")} ${t("hol.new")}</h2><p class="muted">${t("hol.newHelp")}</p>
     <div class="f"><span>${t("hol.child")}</span><div class="seg" role="radiogroup">${S.children.map(c => `<button type="button" role="radio" aria-checked="${c.id === f.child}" class="${c.id === f.child ? "on" : ""}" data-act="holNew" data-child="${c.id}">${icFor("child", c.emoji)} ${esc(c.name)}</button>`).join("")}</div></div>
-    <label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(f.name)}" placeholder="${t("hol.namePlaceholder")}"></label>
+    <label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(f.name)}" placeholder="${t("hol.namePlaceholder")}" aria-describedby="h-name-h"></label>${fieldHelp("h-name", "field.noSensitive")}
     <div class="f two"><label>${t("pause.from")}<input type="date" id="h-from" value="${f.from}"></label><label>${t("pause.to")}<input type="date" id="h-to" value="${f.to}"></label></div>
     ${prev.length ? `<label class="f">${t("hol.copyFrom")}<select id="h-copy"><option value="">${t("hol.copyNone")}</option>${prev.map(p => `<option value="${p.id}">${esc(p.name)} (${holLabel(p)})</option>`).join("")}</select></label>` : ""}
     <div class="sheet-actions"><button class="btn" data-act="holCreate">${t("hol.next")}</button></div>`);
 };
 A.holCreate = async () => {
   const f = S.hform, name = $("#h-name").value.trim(), a = $("#h-from").value, b = $("#h-to").value, copy = $("#h-copy") ? $("#h-copy").value : "";
-  if (!name) return toast(t("hol.needName"), true);
+  if (!name) return fieldError($("#h-name"), t("hol.needName"));
   if (!a || !b || b < a) return toast(t("pause.badDates"), true);
   if (b < todayISO()) return toast(t("hol.pastDates"), true);
   const { data: id, error } = await sb.rpc("holiday_create", { p_child: f.child, p_name: name, p_from: a, p_to: b, p_copy: copy || null });
@@ -112,13 +112,13 @@ async function holWrite(p, r, row) {
 // Nom et dates (début modifiable tant que la période n'a pas commencé)
 A.holDates = el => {
   const p = S.holidays.find(x => x.id === el.dataset.id), started = holState(p) !== "next";
-  openSheet(`<h2>${ic("st.holiday")} ${t("hol.editDates")}</h2><label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(p.name)}"></label>
+  openSheet(`<h2>${ic("st.holiday")} ${t("hol.editDates")}</h2><label class="f">${t("hol.name")}<input id="h-name" maxlength="40" value="${esc(p.name)}" aria-describedby="h-name-h"></label>${fieldHelp("h-name", "field.noSensitive")}
     <div class="f two"><label>${t("pause.from")}<input type="date" id="h-from" value="${p.start_day}" ${started ? "disabled" : ""}></label><label>${t("pause.to")}<input type="date" id="h-to" value="${p.end_day}"></label></div>
     <div class="sheet-actions"><button class="btn ghost" data-act="holReview" data-id="${p.id}">${t("btn.back")}</button><button class="btn" data-act="holSaveDates" data-id="${p.id}">${t("btn.save")}</button></div>`);
 };
 A.holSaveDates = async el => {
   const name = $("#h-name").value.trim(), a = $("#h-from").value, b = $("#h-to").value;
-  if (!name) return toast(t("hol.needName"), true);
+  if (!name) return fieldError($("#h-name"), t("hol.needName"));
   if (!a || !b || b < a) return toast(t("pause.badDates"), true);
   const { error } = await sb.from("holiday_periods").update({ name, start_day: a, end_day: b }).eq("id", el.dataset.id); if (error) throw error;
   await refreshParts(["hp"]); A.holReview(el); render(); toast(t("common.savedM"));

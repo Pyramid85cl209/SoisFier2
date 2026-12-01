@@ -277,11 +277,15 @@ function daysLabel(days) {
   if (WEEK.weekend.length && same(set, weekendDays())) return t("days.weekend");
   return weekOrder().filter(d => set.includes(d)).map(d => t("days.abbr")[d - 1]).join(" ");
 }
-function toast(msg, err = false) {
-  const el = $("#toast"); el.textContent = msg; el.className = "show" + (err ? " err" : "");
-  clearTimeout(toast._t); toast._t = setTimeout(() => { el.className = ""; el.textContent = ""; }, 2800);   // texte effacé : pas de message périmé ni dans l'ancienne langue
+// durable : reste lisible jusqu'à un geste (armé après 1 s, pour que le geste qui a ouvert l'écran ne l'efface pas) ou 20 s (F01-10 CA5, F02-05 CA5)
+function toast(msg, err = false, durable = false) {
+  const el = $("#toast"); clearToast(); el.textContent = msg; el.className = "show" + (err ? " err" : "");
+  const ac = toast._ac = new AbortController();
+  const hide = () => { if (toast._ac === ac) clearToast(); };
+  toast._t = setTimeout(hide, durable ? 20000 : 2800);   // texte effacé : pas de message périmé ni dans l'ancienne langue
+  if (durable) setTimeout(() => { if (!ac.signal.aborted) ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, hide, { signal: ac.signal, once: true })); }, 1000);
 }
-function clearToast() { const el = $("#toast"); clearTimeout(toast._t); el.className = ""; el.textContent = ""; }
+function clearToast() { const el = $("#toast"); clearTimeout(toast._t); if (toast._ac) toast._ac.abort(); toast._ac = null; el.className = ""; el.textContent = ""; }
 const curLang = () => (I18N.lang === "qps" ? "fr" : I18N.lang);
 function errMsg(e) {
   const m = (e && (e.message || e.error_description || e.msg)) || String(e);

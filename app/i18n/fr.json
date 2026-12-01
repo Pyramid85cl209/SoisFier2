@@ -449,7 +449,10 @@
   "newPassword": "Nouveau mot de passe",
   "passwordMin": "Mot de passe (6 caractères minimum)",
   "min6": "6 caractères minimum.",
-  "passwordChanged": "Mot de passe modifié."
+  "passwordChanged": "Mot de passe modifié.",
+  "sessionExpired": "Pour protéger les données de la famille, reconnectez-vous.",
+  "needEmail": "Saisissez votre e-mail.",
+  "needPassword": "Saisissez votre mot de passe."
  },
  "pair": {
   "title": "Code enfant",
@@ -470,7 +473,14 @@
   "joinBtn": "Rejoindre",
   "defaultName": "Ma famille",
   "joined": "Vous avez rejoint la famille.",
-  "yourName": "Votre prénom"
+  "yourName": "Votre prénom",
+  "joinInfo": "En rejoignant, vous verrez les enfants de la famille, leurs routines et leur historique. Un parent gère tout ; un proche coche et valide les routines et échange les récompenses, sans modifier la configuration.",
+  "continueBtn": "Continuer",
+  "confirmTitle": "Rejoindre {name} ?",
+  "confirmLink": "Lien avec les enfants : {link}",
+  "confirmRole": "Droit : {role}",
+  "permParent": "Un parent gère tout : enfants, routines, récompenses, membres et réglages.",
+  "permHelper": "Un proche coche et valide les routines et échange les récompenses, sans modifier la configuration."
  },
  "relations": [
   "Papa",
@@ -505,6 +515,7 @@
   "relation": "Lien avec les enfants",
   "otherRel": "Autre…",
   "customLabel": "Précisez le lien",
+  "customNeed": "Indiquez le lien.",
   "customPlaceholder": "Grand-mère, Marraine, Voisin…",
   "rights": "Droits",
   "makeCode": "Créer le code",
@@ -521,7 +532,10 @@
   "removeBtn": "Retirer",
   "removed": "Membre retiré.",
   "shareText": "Rejoignez notre famille sur Graine de Calme avec le code {code} : {url}",
-  "username": "Nom d'utilisateur"
+  "username": "Nom d'utilisateur",
+  "newTag": "Nouveau",
+  "newFull": "Nouveau membre",
+  "inviteSees": "La personne invitée verra les enfants, leurs routines et leur historique."
  },
  "sep": ", ",
  "offline": "Hors ligne",
@@ -864,6 +878,8 @@
   "byAt": "par {who}, à {time}",
   "break": "Casser une étoile",
   "catalog": "Malus prédéfinis",
+  "delTitle": "Supprimer « {name} » ?",
+  "delText": "Ce motif ne sera plus proposé.",
   "child": "Enfant",
   "nothingToBreak": "{name} n'a aucune étoile à dépenser : rien à casser.",
   "breakHelp": "Pour un écart immédiat de {name} (solde : {n} {star}). 3 étoiles au maximum, jamais en dessous de zéro. La plante et les badges ne bougent pas.",
@@ -1216,7 +1232,11 @@
   "pause_overlap": "Cette pause chevauche une autre pause de cet enfant.",
   "pause_closed": "Cette pause touche une quinzaine déjà terminée (fleur éclose).",
   "price_cap": "Le prix ne peut pas dépasser 5000 étoiles.",
-  "routine_not_yet": "Cette routine n'existait pas encore ce jour-là."
+  "routine_not_yet": "Cette routine n'existait pas encore ce jour-là.",
+  "reauth_needed": "Pour votre sécurité, saisissez de nouveau votre mot de passe.",
+  "bad_family_name": "Le nom saisi n'est pas celui de la famille.",
+  "parent_only": "Seul un parent peut faire cela.",
+  "session_expired": "Pour protéger les données de la famille, reconnectez-vous."
  },
  "hist": {
   "validated": {
@@ -1508,5 +1528,39 @@
    "1f42f": "Tigre",
    "1f438": "Grenouille"
   }
+ },
+ "acct": {
+  "needNet": "Il faut une connexion internet.",
+  "danger": "Quitter ou supprimer",
+  "leaveBtn": "Quitter la famille",
+  "leaveHelp": "Vous n'aurez plus accès à cette famille ; vos validations passées restent comptées.",
+  "leaveLast": "Vous êtes le seul parent de cette famille. Pour la quitter, nommez d'abord un autre parent dans Membres, ou supprimez la famille.",
+  "leaveTitle": "Quitter {name} ?",
+  "leaveText": "Vous n'aurez plus accès à cette famille. Vos validations passées restent comptées. Pour y revenir, un parent devra vous inviter de nouveau.",
+  "leaveOk": "Quitter",
+  "leaveDone": "Vous avez quitté la famille.",
+  "famBtn": "Supprimer la famille",
+  "famHelp": "Efface la famille et les données de ses enfants, pour tous ses membres.",
+  "famTitle": "Supprimer {name} ?",
+  "famText": "Toutes les données de la famille et de ses enfants seront effacées pour tous ses membres, sans retour possible. Seules les sauvegardes les gardent, 30 jours au plus.",
+  "famName": "Nom de la famille, pour confirmer",
+  "famNameBad": "Ce n'est pas le nom de la famille.",
+  "famOk": "Supprimer la famille",
+  "famDone": "Famille supprimée.",
+  "famGone": "Cette famille n'est plus accessible.",
+  "accBtn": "Supprimer mon compte",
+  "accHelp": "Efface votre compte et votre place dans toutes vos familles.",
+  "accTitle": "Supprimer votre compte ?",
+  "accText": "Votre compte et votre place dans toutes vos familles seront effacés, sans retour possible. Les familles et leurs enfants restent ; vos validations passées restent comptées, sous « Un membre ».",
+  "accOk": "Supprimer mon compte",
+  "accDone": "Compte supprimé.",
+  "accRefuseTitle": "Suppression impossible pour l'instant",
+  "accRefuse": "Vous êtes le seul parent de : {names}. Avant de supprimer votre compte, nommez un autre parent dans Membres (Modifier, puis Droits), ou supprimez la famille.",
+  "pwd": "Votre mot de passe, pour confirmer",
+  "pwdBad": "Mot de passe incorrect.",
+  "copyFirst": "Télécharger une copie d'abord"
+ },
+ "field": {
+  "noSensitive": "N'écrivez ni information de santé ni jugement sur l'enfant."
  }
 }
