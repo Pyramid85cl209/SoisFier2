@@ -213,10 +213,17 @@ async function loadIcons() {
   try {
     const r = await fetch(ICONS_FILE); if (!r.ok) throw new Error("icons");
     const txt = await r.text(), box = document.createElement("div");
-    box.id = "icons"; box.innerHTML = txt; document.body.prepend(box);
+    box.id = "icons"; box.innerHTML = txt.replace(/ style="[^"]*"/, ""); document.body.prepend(box);   // CSP : pas d'attribut style (position : #icons dans app.css)
     for (const m of txt.matchAll(/<symbol id="([^"]+)"/g)) ICONS.add(m[1]);
   } catch (e) { try { console.warn("Graine de Calme : dessins indisponibles", e); } catch {} }
 }
+// CSP (DT00-17) : aucun attribut style dans le HTML produit ; les valeurs qui varient (anneau, barre de progression) sont posées ici par l'objet de style, que la politique permet
+function applyDyn(root) {
+  root.querySelectorAll("[data-p]").forEach(e => e.style.setProperty("--p", e.dataset.p));
+  root.querySelectorAll("[data-w]").forEach(e => { e.style.width = e.dataset.w + "%"; });
+}
+const dynObserver = new MutationObserver(() => applyDyn(document));
+dynObserver.observe(document.body, { childList: true, subtree: true });
 const MOMENTS_K = [["matin", "mo.matin"], ["midi", "mo.midi"], ["journee", "mo.journee"], ["soir", "mo.soir"]];
 // [clé, libellé de groupe, libellé court, clé du dessin]
 const MOMENTS = () => MOMENTS_K.map(([k, e]) => [k, t(`moment.${k}.group`), t(`moment.${k}.short`), e]);

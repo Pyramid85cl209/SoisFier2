@@ -48,7 +48,7 @@ A.cTimer = el => {
     <svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="none" stroke="var(--line)" stroke-width="18"/>
     <circle id="tc" cx="110" cy="110" r="92" fill="none" stroke="var(--sun)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg>
     <div class="tleft" id="tl" role="timer">${Math.floor(left / 60)}:${pad(left % 60)}</div>
-    <div class="sheet-actions" style="justify-content:center"><button class="btn ghost" id="t-stop">${t("timer.stop")}</button><button class="btn" id="t-done">${t("timer.done")}</button></div></div>`);
+    <div class="sheet-actions mid"><button class="btn ghost" id="t-stop">${t("timer.stop")}</button><button class="btn" id="t-done">${t("timer.done")}</button></div></div>`);
   const stop = () => clearInterval(iv);
   iv = setInterval(() => {
     left--; const tl = $("#tl"), tc = $("#tc"); if (!tl) return stop();

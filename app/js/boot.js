@@ -1,6 +1,17 @@
 "use strict";
 /* SoisFier : Démarrage */
 /* ================= Démarrage ================= */
+// PI00-01 (DEC-15, ADR-67) : erreurs de l'application envoyées à la base (message, pile, version, navigateur) ; jamais de texte saisi ; 5 au plus par ouverture ; rien hors ligne
+let loggedErrors = 0;
+function logErr(message, stack) {
+  try {
+    if (!sb || !navigator.onLine || loggedErrors >= 5 || /Failed to fetch|NetworkError|Load failed/i.test(String(message))) return;
+    loggedErrors++;
+    sb.rpc("log_error", { p_message: String(message || "").slice(0, 500), p_stack: String(stack || "").slice(0, 1500), p_version: S.version || "", p_agent: navigator.userAgent.slice(0, 150) }).then(() => {}, () => {});
+  } catch {}
+}
+window.addEventListener("error", e => logErr(e.message, e.error && e.error.stack));
+window.addEventListener("unhandledrejection", e => logErr(e.reason && e.reason.message || e.reason, e.reason && e.reason.stack));
 window.addEventListener("online", () => { flushQueue(); flushUnpair(); if (S.screen === "parent" && S.offline) enterParent(); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;

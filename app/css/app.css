@@ -260,7 +260,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .banner{background:var(--accent-soft);border-radius:var(--r-m);padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0}
 .banner p{margin:0 0 var(--sp-2)}
 /* Premium */
-.ptag{display:inline-block;margin-inline-start:var(--sp-2);padding:1px var(--sp-2);border-radius:var(--r-l);background:var(--accent);color:var(--on-accent);font-size:.72em;font-weight:700;vertical-align:middle;line-height:1.5}
+.ptag{display:inline-block;margin-inline-start:var(--sp-2);padding:1px var(--sp-2);border-radius:var(--r-s);background:var(--accent);color:var(--on-accent);font-size:.72em;font-weight:700;vertical-align:middle;line-height:1.5}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .up-emo{font-size:44px;line-height:1.1;margin:var(--sp-1) 0}
 .up-emo svg{width:44px;height:44px}
@@ -471,7 +471,7 @@ h2 .ic,h3 .ic{width:1.15em;height:1.15em}
 .emo-ck .ic{width:14px;height:14px}
 .emo.on{background:var(--primary-soft);box-shadow:inset 0 0 0 3px var(--primary)}
 .emo.on .emo-ck{display:grid}
-.sw{position:relative;display:inline-grid;place-items:center;color:var(--on-kid)}
+.sw{background:var(--c);position:relative;display:inline-grid;place-items:center;color:var(--on-kid)}
 .sw .ic{display:none;width:22px;height:22px}
 .sw.on{border-color:var(--text)}
 .sw.on .ic{display:block}
@@ -492,3 +492,21 @@ h2 .ic,h3 .ic{width:1.15em;height:1.15em}
     --ill-violet:#d4d4d4;--ill-violet-alt:#d4d4d4;--ill-gold:#d4d4d4;--ill-leaf:#d4d4d4;--ill-water:#d4d4d4;--ill-warm:#d4d4d4;--ill-pink:#d4d4d4;--ill-orange:#d4d4d4;--ill-wood:#d4d4d4}
   .pp .ic{width:1.1em;height:1.1em}
 }
+
+/* EP-14 (v35) : CSP sans style en ligne (DT00-17) : couleur d'enfant, tailles et espacements en classes ; pourcentages posés par applyDyn (core.js) */
+.kc1{--c:var(--kid-1)}.kc2{--c:var(--kid-2)}.kc3{--c:var(--kid-3)}.kc4{--c:var(--kid-4)}.kc5{--c:var(--kid-5)}.kc6{--c:var(--kid-6)}
+.sheet-actions.mid{justify-content:center}
+.stage-box{max-width:220px;margin:0 auto}
+.scene.narrow{max-width:240px;margin:0 auto}
+.hero-plant.big{width:120px}
+.gap-t{margin-top:6px}
+.light{font-weight:400}
+.actions.flush{margin-top:0}
+.actions.tight{margin:var(--sp-3) 0 0}
+.kid-plant{border:0;background:none;padding:0}
+#icons{position:absolute}
+.preview-flag{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#E8484F;color:#fff;font:700 12px/1 sans-serif;padding:4px 10px;border-radius:999px;pointer-events:none}
+/* EP-14 : étiquette « Nouveau » (R02-11), champ en erreur (R00-15), phrase d'aide (R00-14) ; profil design, Ajouts EP-14 */
+.ptag.new{background:var(--primary);color:var(--on-primary);font-weight:700}
+.f input[aria-invalid="true"],.f select[aria-invalid="true"]{border-color:var(--danger)}
+.f .rp-warn{margin:var(--sp-2) 0 0}

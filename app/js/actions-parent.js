@@ -20,8 +20,8 @@ A.oneoffFrom = el => {
   openSheet(`<h2>${t("oneoff.for", { name: esc(c.name) })}</h2>
     <label class="f">${t("form.name")}<input id="x-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("tpl.x.suitcase")}"></label>
     ${iconField("x-emoji", r.emoji, EMO_R)}
-    <div class="f"><span>${t("oneoff.when")}</span>${seg("when", [["le", t("oneoff.on")], ["avant", t("oneoff.before")]], "le")}<input id="x-date" type="date" min="${td}" value="${td}" style="margin-top:6px" aria-label="${t("oneoff.dateAria")}"></div>
-    <div class="f"><span>${t("oneoff.type")}</span>${seg("type", [["bonus", t("oneoff.bonus")], ["oblig", t("oneoff.mandatory")]], S.form.type)}<small class="muted" style="font-weight:400">${t("oneoff.typeHelp")}</small></div>
+    <div class="f"><span>${t("oneoff.when")}</span>${seg("when", [["le", t("oneoff.on")], ["avant", t("oneoff.before")]], "le")}<input id="x-date" type="date" min="${td}" value="${td}" class="gap-t" aria-label="${t("oneoff.dateAria")}"></div>
+    <div class="f"><span>${t("oneoff.type")}</span>${seg("type", [["bonus", t("oneoff.bonus")], ["oblig", t("oneoff.mandatory")]], S.form.type)}<small class="muted light">${t("oneoff.typeHelp")}</small></div>
     <div class="f two"><label>${t("form.stars")}<select id="x-stars">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === r.stars ? "selected" : ""}>${fmtNum(n)}</option>`).join("")}</select></label>
       <label>${t("form.moment")}<select id="x-moment">${MOMENTS().map(([k, , l]) => `<option value="${k}" ${k === r.moment ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
     ${tp ? "" : `<label class="check"><input type="checkbox" id="x-keep"> ${t("oneoff.keepTpl")}</label>`}
@@ -114,7 +114,7 @@ A.toggleDay = el => { const v = +el.dataset.v; S.form.days = S.form.days.include
 A.daysPreset = el => { S.form.days = { all: [1, 2, 3, 4, 5, 6, 7], week: workDays(), we: weekendDays() }[el.dataset.v]; syncDays(); };
 // « Pour » (DEC-09) : à partir de deux enfants, hors vacances, la routine ou les modèles vont aux enfants cochés ; l'enfant affiché est coché d'office (au moins un reste coché)
 const forField = (firstId, id) => S.children.length < 2 || S.hctx ? "" : `<div class="f"><span id="${id}">${t("form.for")}</span><div class="chips wrap" role="group" aria-labelledby="${id}">${S.children.map(c =>
-  `<button type="button" class="chip for-chip ${c.id === firstId ? "on" : ""}" style="--c:${kidVar(c.color)}" aria-pressed="${c.id === firstId}" data-act="forToggle" data-id="${c.id}"><span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div></div>`;
+  `<button type="button" class="chip for-chip kc${kidN(c.color)} ${c.id === firstId ? "on" : ""}" aria-pressed="${c.id === firstId}" data-act="forToggle" data-id="${c.id}"><span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></button>`).join("")}</div></div>`;
 const forIds = () => { const on = $$(".for-chip.on", dlg).map(b => b.dataset.id); return on.length ? S.children.map(c => c.id).filter(i => on.includes(i)) : [S.currentChild]; };
 A.forToggle = el => {
   if (el.classList.contains("on") && $$(".for-chip.on", dlg).length < 2) return;

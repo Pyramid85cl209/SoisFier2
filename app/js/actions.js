@@ -8,14 +8,20 @@ document.addEventListener("click", async e => {
   const fn = A[el.dataset.act]; if (!fn) return;
   if (el.tagName !== "INPUT") e.preventDefault();
   if (el.dataset.busy) return; el.dataset.busy = "1";
-  try { await fn(el, e); } catch (err) { console.error(err); toast(errMsg(err), true); }
+  try { await fn(el, e); } catch (err) { console.error(err); if (!/SF:/.test((err && err.message) || "") && !isNetErr(err)) logErr(err && err.message, err && err.stack); toast(errMsg(err), true); }
   finally { delete el.dataset.busy; }
 });
 
 // Navigation
 A.reload = () => location.reload();
 A.upsell = el => upsell(el.dataset.key, el.dataset.n ? { n: +el.dataset.n, year: el.dataset.y } : {});
-A.dismissNudge = el => { store.set("nudge:" + el.dataset.k, Date.now()); store.set("nudgeAt", Date.now()); if (el.tagName === "A") location.href = el.getAttribute("href"); else render(); };
+A.dismissNudge = async el => {
+  store.set("nudge:" + el.dataset.k, Date.now()); store.set("nudgeAt", Date.now());
+  if (el.tagName === "A") { await tapAndGo(el, el.dataset.k === "flower" ? "nudge-flower" : "nudge-year"); } else render();
+};
+// R12-09 : le toucher est compté (au plus 0,8 s d'attente) avant d'ouvrir la page Premium du guide
+const tapAndGo = async (el, kind) => { await Promise.race([countNudge(kind, "tapped"), new Promise(r => setTimeout(r, 800))]); location.href = el.getAttribute("href"); };
+A.nudgeTap = el => tapAndGo(el, el.dataset.k);
 A.tab = el => { S.tab = el.dataset.tab; S.reviewing = null; if (el.dataset.child) S.currentChild = el.dataset.child; if (S.tab === "today") S.day = todayISO(); render(); scrollTo(0, 0); };
 A.ctab = el => { S.ctab = el.dataset.tab; render(); scrollTo(0, 0); };
 A.pickChild = el => { S.currentChild = el.dataset.id; S.viewAll = false; shownSave(); render(); };
@@ -203,9 +209,9 @@ A.toggleAuto = async el => {
 function bloomCeremony(f) {
   const c = S.cs ? S.cs.child : null;
   const nm = SP[f.species] ? spName(f.species) : t("bloom.yourFlower");
-  openSheet(`<div class="center"><h2>${t("bloom.title")}</h2><div style="max-width:220px;margin:0 auto">${stageSVG(13, f.species, c ? kidVar(c.color) : "var(--kid-1)", nm, f.grade)}</div>
+  openSheet(`<div class="center"><h2>${t("bloom.title")}</h2><div class="stage-box">${stageSVG(13, f.species, c ? kidVar(c.color) : "var(--kid-1)", nm, f.grade)}</div>
     <p class="grade">${GRADE_NAME[f.grade]}</p><p>${t("bloom.text", { name: esc(nm), season: SEASON_NAME[f.season] })}</p>
-    <div class="sheet-actions" style="justify-content:center"><button class="btn" data-act="closeSheet">${t("bloom.see")}</button></div></div>`);
+    <div class="sheet-actions mid"><button class="btn" data-act="closeSheet">${t("bloom.see")}</button></div></div>`);
   celebrate(f.grade >= 2); S.ctab = "garden"; render();
 }
 // Badges en plus avec le Premium (côté parent uniquement)
@@ -218,7 +224,7 @@ A.showGarden = el => {
   const c = S.children.find(k => k.id === el.dataset.id), gd = S.gardens[c.id]; if (!gd) return;
   const n = gardenNow(gd), se = seasonOfISO(gd.today), yr = gardenYearOfISO(gd.today), fl = gd.flowers || [];
   openSheet(`<h2>${t("garden.gardenOf", { name: esc(c.name) })}</h2>
-    <div class="scene" style="max-width:240px;margin:0 auto">${stageSVG(n.stage, n.species, kidVar(c.color))}<p>${n.waiting ? t("garden.firstFromDot", { date: fmtLong(n.start) }) : t("garden.status", { stage: STAGE_NAME[n.stage], d: n.dayIdx, len: n.len, n: n.good, date: fmtLong(n.end) })}</p></div>
+    <div class="scene narrow">${stageSVG(n.stage, n.species, kidVar(c.color))}<p>${n.waiting ? t("garden.firstFromDot", { date: fmtLong(n.start) }) : t("garden.status", { stage: STAGE_NAME[n.stage], d: n.dayIdx, len: n.len, n: n.good, date: fmtLong(n.end) })}</p></div>
     ${dots14(gd)}
     <h3 class="grp">${t("garden.bedOf", { season: SEASON_NAME[se] })}</h3><div class="scene">${parterreSVG(se, fl.filter(f => f.season === se && f.garden_year === yr), true)}</div>
     ${isPremium() ? `<h3 class="grp">${t("garden.gardenYear", { year: yr })}</h3><div class="scene">${gardenSVG(c.name, yr, fl.filter(f => f.garden_year === yr), { season: se })}</div>`

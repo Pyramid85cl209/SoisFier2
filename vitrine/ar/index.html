@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../antiframe.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بذرة الهدوء – أزمات أقل، وزهور أكثر</title>
 <meta name="description" content="يساعد بذرة الهدوء العائلات على ترسيخ الأنشطة اليومية: يحدّد الطفل ما أنجزه، ويؤكّده أحد الكبار، فتُنمّي النجوم زهرة وتُستبدل بمكافآت.">
@@ -13,106 +16,7 @@
 <link rel="alternate" hreflang="en" href="../en/">
 <link rel="stylesheet" href="../../css/tokens.css">
 <!-- Généré par tools/vitrine/build.py : modifier les textes là-bas -->
-<style>
-:root{
-  /* Palette C2 Lucioles (tokens.css, clair et sombre par prefers-color-scheme) ; noms propres au guide et à la vitrine */
-  --sky:var(--bg); --paper:var(--surface); --leaf:var(--primary); --leaf-d:var(--link); --leaf-l:var(--primary-soft);
-  --sun:var(--accent); --sun-l:var(--accent-soft); --earth:var(--text); --poppy:var(--danger); --line:var(--sunken); --shade:var(--scrim);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sky);color:var(--earth);font:17px/1.6 var(--body);-webkit-tap-highlight-color:transparent}
-a{color:var(--leaf-d)}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-
-/* Barre du haut */
-.bar{position:sticky;top:0;z-index:10;background:var(--sky);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--earth);text-decoration:none;flex:1;min-width:0}
-.brand img{width:32px;height:32px;border-radius:8px}
-.pill{font:700 .75rem var(--body);padding:2px 8px;border-radius:999px;background:var(--sun-l);color:var(--earth)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--leaf);color:var(--on-primary);
-  font:700 1rem var(--body);padding:12px 24px;text-decoration:none;box-shadow:0 2px 0 var(--ill-shade);white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--leaf-d);box-shadow:inset 0 0 0 2px var(--leaf)}
-.btn.sm{padding:8px 16px;font-size:.92rem}
-
-/* Accroche */
-.hero{padding:48px 0 24px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
-.hero h1{font-size:clamp(2rem,6vw,3.1rem)}
-.hero h1 span{color:var(--leaf-d)}
-.hero p.lead{font-size:1.15rem;margin:16px 0 24px;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.phone{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 10px 30px var(--ill-shade)}
-.hero .phone{transform:rotate(2deg)}
-
-section{padding:48px 0}
-section > .wrap > h2{font-size:clamp(1.6rem,4.5vw,2.1rem);margin-bottom:8px}
-.sub{color:var(--muted);margin:0 0 24px;max-width:40em}
-
-/* Comment ça marche */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps li{background:var(--paper);border-radius:20px;padding:16px 16px 24px;counter-increment:s;position:relative}
-.steps li::before{content:counter(s);position:absolute;top:14px;inset-inline-end:14px;width:28px;height:28px;border-radius:50%;
-  display:grid;place-items:center;background:var(--leaf);color:var(--on-primary);font:600 .9rem var(--display)}
-.steps .ico{font-size:2rem;line-height:1}
-.steps h3{font-size:1.15rem;margin:12px 0 8px}
-.steps p{margin:0;color:var(--muted);font-size:.97rem}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
-.shots figure{margin:0;text-align:center}
-.shots .phone{max-width:230px;border-radius:20px}
-.shots figcaption{margin-top:12px;font-family:var(--display);font-weight:600}
-
-/* Pourquoi ça marche */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
-.why div{background:var(--leaf-l);border-radius:20px;padding:16px}
-.why .ico{font-size:1.8rem}
-.why h3{font-size:1.1rem;margin:8px 0 4px;color:var(--leaf-d)}
-.why p{margin:0}
-.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rules li{background:var(--paper);border-radius:20px;padding:16px 16px;display:flex;gap:12px;align-items:flex-start}
-.rules li > span{font-size:1.4rem;line-height:1.3}
-.rules strong{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem}
-
-/* Pied */
-.end{background:var(--paper);border-radius:20px;padding:32px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.end h3{font-size:1.25rem;margin-bottom:8px}
-.end p{margin:0 0 16px}
-.soon{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--sun-l);font-weight:700}
-footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;text-align:center}
-
-@media (max-width:860px){
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:640px){
-  .hero{padding-top:24px}
-  .hero .wrap{grid-template-columns:1fr;gap:24px}
-  .hero .phone{max-width:220px}
-  .steps,.why,.rules,.end{grid-template-columns:1fr}
-  .shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:-16px;padding-inline:16px}
-  .shots figure{scroll-snap-align:center}
-  section{padding:32px 0}
-}
-.bar .lang-menu{position:relative}.lang-menu>summary{list-style:none;cursor:pointer}.lang-menu>summary::-webkit-details-marker{display:none}
-.lang-pop{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:40;min-width:150px;display:flex;flex-direction:column;gap:2px;background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 4px 14px var(--ill-shade)}
-.lang-pop a{padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--earth)}.lang-pop a:hover{background:var(--leaf-l)}.lang-pop a[aria-current]{font-weight:700;color:var(--leaf-d)}
-[dir="rtl"] .hero .phone{transform:rotate(-2deg)}
-@media (max-width:560px){ .bar .pill,.bar .long{display:none} .bar .short{display:inline} .bar .wrap{gap:8px} }
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .hero .phone{transform:none} }
-
-/* Dessins d'EP-15 à la place des emoji (R00-11 CA3) */
-.ic{width:1.2em;height:1.2em;flex:none;vertical-align:-.25em;overflow:visible}
-.steps .ico .ic{width:48px;height:48px}
-.why .ico .ic{width:44px;height:44px}
-.rules li > span .ic{width:32px;height:32px}
-.end h3 .ic{vertical-align:-.2em}
-.ok-dot{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--success);color:var(--on-success)}
-.steps .ico .ok-dot .ic{width:30px;height:30px}
-.ic-tall{width:auto;height:1.2em;aspect-ratio:200/264}
-.rules li > span .ic-tall{width:auto;height:40px}
-</style>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header class="bar">
@@ -196,9 +100,6 @@ footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--m
 </main>
 
 <footer>بذرة الهدوء · نسخة تجريبية · الصور ببيانات وهمية · هذه الترجمة العربية في مرحلة المراجعة</footer>
-<script>
-// Ferme le menu de langue au clic à l'extérieur
-document.addEventListener("click", e => { const m = document.querySelector(".lang-menu"); if (m && m.open && !m.contains(e.target)) m.open = false; });
-</script>
+<script src="../vitrine.js" defer></script>
 </body>
 </html>

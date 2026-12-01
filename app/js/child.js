@@ -14,7 +14,7 @@ function renderKidPick() {
   if (pick) return renderKidCode(pick);
   app.innerHTML = `<header class="top kid-top"><h1 class="hello">${t("kidpick.title")}</h1>${langBtn()}<button class="lock" data-act="exitChild" aria-label="${t("kid.parentSpace")}">${ic("ui.lock")}</button></header>
     ${S.offline ? `<p class="center"><span class="pill">${t("kid.offline")}</span></p>` : ""}
-    <main class="wrap"><ul class="kpick">${kids.map(k => `<li><button class="kpick-b" style="--c:${kidVar(k.color)}" data-act="kidPick" data-id="${esc(k.id)}" aria-label="${esc(k.name)}">
+    <main class="wrap"><ul class="kpick">${kids.map(k => `<li><button class="kpick-b kc${kidN(k.color)}" data-act="kidPick" data-id="${esc(k.id)}" aria-label="${esc(k.name)}">
       <span class="kp-emo" aria-hidden="true">${icFor("child", k.emoji)}</span><span class="kp-name"><bdi>${esc(k.name)}</bdi></span></button></li>`).join("")}</ul></main>`;
 }
 const kidDots = n => Array.from({ length: KID_LEN }, (_, i) => `<span class="kdot ${i < n ? "on" : ""}"></span>`).join("");
@@ -23,7 +23,7 @@ function renderKidCode(k) {
   const left = kidGuardLeft(k.id), waitMsg = left ? t("kidcode.waitLeft", { n: Math.ceil(left / 60) }) : "";   // le message d'attente est écrit une fois, annoncé par la seule zone « status » de l'écran (R03-11 CA4)
   app.innerHTML = `<header class="top kid-top"><button class="btn ghost sm" data-act="kidBack">${t("btn.back")}</button>${langBtn()}</header>
     <main class="wrap"><section class="kcode">
-      <div class="kcode-who" style="--c:${kidVar(k.color)}"><span class="kp-emo" aria-hidden="true">${icFor("child", k.emoji)}</span><h1><bdi>${esc(k.name)}</bdi></h1></div>
+      <div class="kcode-who kc${kidN(k.color)}"><span class="kp-emo" aria-hidden="true">${icFor("child", k.emoji)}</span><h1><bdi>${esc(k.name)}</bdi></h1></div>
       <p id="kc-help">${left ? waitMsg : t("kidcode.help")}</p>
       <div class="kdots" id="kc-dots" aria-hidden="true">${kidDots(S.kidSeq.length)}</div>
       <p class="vh" id="kc-live" role="status" aria-live="polite">${left ? waitMsg : S.kidSeq.length ? t("kidcode.progress", { n: S.kidSeq.length, total: KID_LEN }) : ""}</p>
@@ -65,7 +65,7 @@ function cToday(v, routines) {
   const groups = (ones.length ? `<h3 class="grp">${ic("mk.star")} ${t("kid.oneoffs")}</h3><ul class="kcards">${ones.map(card).join("")}</ul>` : "")
     + MOMENTS().map(([k, l, , e]) => { const rs = main.filter(r => r.moment === k && !isOneoff(r)); return rs.length ? `<h3 class="grp">${ic(e)} ${l}</h3><ul class="kcards">${rs.map(card).join("")}</ul>` : ""; }).join("");
   const gn = gardenNow(v.garden);
-  return `<section class="hero"><div class="hero-plant ${S.bump ? "bump" : ""}" style="width:120px">${gn ? stageSVG(gn.stage, gn.species, kidVar(v.child.color)) : plantSVG(0, kidVar(v.child.color))}</div>
+  return `<section class="hero"><div class="hero-plant big ${S.bump ? "bump" : ""}">${gn ? stageSVG(gn.stage, gn.species, kidVar(v.child.color)) : plantSVG(0, kidVar(v.child.color))}</div>
       <div class="hero-txt">${gn && gn.waiting ? `<h1>${t("kid.potWaitsSeed")}</h1><p>${t("kid.firstFlowerStarts", { date: fmtLong(gn.start) })}</p>` : gn ? `<h1>${STAGE_NAME[gn.stage]}</h1>${dots14(v.garden)}
       <p>${gn.pausedToday ? t("kid.paused") : t("kid.dayOfOpens", { d: gn.dayIdx, len: gn.len, date: fmtLong(gn.end) })}</p>` : `<h1>${t("kid.potWaits")}</h1>`}
       ${v.pendingStars ? `<p class="wait-note">${ic("st.wait")} ${t("kid.pendingStars", { n: v.pendingStars })}</p>` : ""}</div></section>
@@ -113,7 +113,7 @@ const bell = () => store.get("childFromParent") ? "" : `<button class="bell" dat
 function cBadges(v, routines, cs) {
   const BS = visibleBadges(), bs = badgeStats(v), dates = cs.badge_dates || {}, got = BS.filter(b => hasBadge(v, b)).length;
   const card = b => { const on = hasBadge(v, b), pr = !on && b.p ? b.p(bs) : null;
-    return `<div class="badge ${on ? "" : "off"}"><span class="be" aria-hidden="true">${ic(badgeIcon(b))}</span>${b.n}${on && dates[b.k] ? `<small class="bdate">${fmtDate(dates[b.k])}</small>` : ""}${pr ? `<span class="bprog"><i style="width:${Math.round(pr[0] / pr[1] * 100)}%"></i></span><small class="bdate">${fmtNum(pr[0])} / ${fmtNum(pr[1])}</small>` : ""}</div>`; };
+    return `<div class="badge ${on ? "" : "off"}"><span class="be" aria-hidden="true">${ic(badgeIcon(b))}</span>${b.n}${on && dates[b.k] ? `<small class="bdate">${fmtDate(dates[b.k])}</small>` : ""}${pr ? `<span class="bprog"><i data-w="${Math.round(pr[0] / pr[1] * 100)}"></i></span><small class="bdate">${fmtNum(pr[0])} / ${fmtNum(pr[1])}</small>` : ""}</div>`; };
   return `<div class="balance"><span class="big">${ic("tab.badges")} ${fmtNum(got)}</span><span>${t("kid.badgesOf", { n: got, total: BS.length })}</span></div>
     ${BADGE_CATS.map(c => { const list = BS.filter(b => b.c === c); if (!list.length) return ""; const n = list.filter(b => hasBadge(v, b)).length;
       return `<h2 class="tier-h">${t("badge.cat." + c)}<small>${t("kid.nOf", { n, total: list.length })}</small></h2><div class="badges">${list.map(card).join("")}</div>`; }).join("")}`;

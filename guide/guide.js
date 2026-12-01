@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const toc = $("#toc"), menu = $("#menu"), scrim = $("#scrim");
   const setOpen = o => { toc.classList.toggle("open", o); scrim.classList.toggle("open", o); menu.setAttribute("aria-expanded", o); };
+  $("#gsearch").addEventListener("submit", e => e.preventDefault());   // CSP : plus d'attribut onsubmit dans la page
   menu.addEventListener("click", () => setOpen(!toc.classList.contains("open")));
   scrim.addEventListener("click", () => setOpen(false));
 
