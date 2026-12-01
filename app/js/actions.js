@@ -145,8 +145,8 @@ A.createFamily = async () => {
   store.set(famKey(S.session.user.id), fid);
   await enterParent();
 };
-// Code d'invitation faux, bloqué ou trop court : erreur sous le champ du code (R00-15) ; toute autre erreur reste au gestionnaire commun
-const codeError = e => { if (!/SF:(bad_code|code_locked)/.test((e && e.message) || "")) throw e; fieldError($("#o-code"), errMsg(e)); };
+// Code d'invitation faux, bloqué, trop court ou déjà membre : erreur sous le champ du code (R00-15) ; toute autre erreur reste au gestionnaire commun
+const codeError = e => { if (!/SF:(bad_code|code_locked|already_member)/.test((e && e.message) || "")) throw e; fieldError($("#o-code"), errMsg(e)); };
 // « Continuer » : lecture du droit sans consommer le code (ADR-69, F02-03 CA11), puis confirmation
 A.joinFamily = async () => {
   const code = $("#o-code").value.trim(); if (code.length < 6) return fieldError($("#o-code"), t("pair.need6"));

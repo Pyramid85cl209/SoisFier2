@@ -8,15 +8,31 @@ const seen = (page, id) => page.evaluate(i => { const e = document.querySelector
 const toast = page => page.evaluate(() => ({ cls: document.querySelector("#toast").className, txt: document.querySelector("#toast").textContent }));
 (async () => {
   // A7 : erreurs du code sous le champ, focus, aucune bulle
-  for (const [nom, o, attendu] of [["code faux", {}, "Code invalide ou expiré."], ["trop d'essais", { rpcErr: { peek_invite: "SF:code_locked:15" } }, "15"]]) {
+  for (const [nom, o, attendu] of [["code faux", {}, "Code invalide ou expiré."], ["trop d'essais", { rpcErr: { peek_invite: "SF:code_locked:15" } }, "15"], ["déjà membre (Continuer)", { rpcErr: { peek_invite: "SF:already_member" } }, "Vous êtes déjà membre de cette famille."]]) {
     const { page, ctx, errs } = await T.open({ kids: 1, seen: true, ...o }); await toOnboard(page);
     await page.fill("#o-code", "ZZZZZ9"); await page.click('[data-act="joinFamily"]'); await wait(page);
     const r = await seen(page, "o-code"), t = await toast(page);
     ok("A7 " + nom + " : message sous le champ, aria-invalid, focus, pas de bulle", r.inv === "true" && r.msg.includes(attendu) && r.focus === "o-code" && /o-code-e/.test(r.d) && t.txt === "" && (await T.calls(page, "join_family")).length === 0, JSON.stringify([r, t]));
     ok("A7 " + nom + " : aucune erreur de script", errs.length === 0, errs.join(";")); await ctx.close(); }
+  { const { page, ctx, errs } = await T.open({ kids: 1, seen: true, rpc: { peek_invite: peek }, rpcErr: { join_family: "SF:already_member" } }); await toOnboard(page);   // déjà membre signalé par join_family
+    await page.fill("#o-code", "abc234"); await page.click('[data-act="joinFamily"]'); await wait(page); await page.click('[data-act="joinConfirm"]'); await wait(page);
+    const r = await seen(page, "o-code"), t = await toast(page);
+    ok("A7 déjà membre (Rejoindre) : message sous le champ, aria-invalid, focus, pas de bulle", r.inv === "true" && r.msg === "Vous êtes déjà membre de cette famille." && r.focus === "o-code" && t.txt === "", JSON.stringify([r, t]));
+    ok("A7 déjà membre (Rejoindre) : aucune erreur de script", errs.length === 0, errs.join(";")); await ctx.close(); }
   { const { page, ctx } = await T.open({ kids: 1, seen: true }); await toOnboard(page);
     await page.fill("#o-code", "AB"); await page.click('[data-act="joinFamily"]'); await wait(page);
     const r = await seen(page, "o-code"); ok("A7 code trop court : « Le code contient 6 caractères. » sous le champ", r.inv === "true" && r.msg === "Le code contient 6 caractères." && (await T.calls(page, "peek_invite")).length === 0, JSON.stringify(r)); await ctx.close(); }
+
+  // Focus : après Échap ou « Annuler », retour sur le bouton d'ouverture, même si un rendu en arrière-plan l'a remplacé
+  for (const act of ["leaveFamily", "deleteFamily", "deleteAccount"]) for (const how of ["Échap", "Annuler"]) {
+    const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "family" });
+    await page.evaluate(() => { window.__db.family_members.push({ family_id: "fA", user_id: "u2", display_name: "Autre", relation: "Papa", role: "parent", created_at: "2026-01-01T10:00:00Z" }); return refreshParts(["m"]).then(render); }); await wait(page);
+    await page.evaluate(() => document.querySelectorAll("details.fsec").forEach(d => d.open = true));
+    await page.click(`[data-act="${act}"]`); await wait(page);
+    await page.evaluate(() => render()); await wait(page, 150);   // rendu en arrière-plan : le bouton d'origine est remplacé
+    if (how === "Échap") await page.keyboard.press("Escape"); else await page.click(act === "leaveFamily" ? "#c-no" : '#sheet [data-act="closeSheet"]');
+    await wait(page);
+    ok("focus " + act + " / " + how + " : retour sur le bouton d'ouverture", await page.evaluate(a => document.activeElement.dataset.act === a, act)); await ctx.close(); }
 
   // A8 : « Continuer » lit le droit sans entrer ; « Annuler » garde le code ; « Rejoindre » appelle join_family
   for (const [lang, q, loc] of [["fr", "", "fr-FR"], ["en", "?lang=en", "en-GB"], ["ar", "?lang=ar", "ar"]]) {
