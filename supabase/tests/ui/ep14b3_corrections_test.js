@@ -24,14 +24,17 @@ const toast = page => page.evaluate(() => ({ cls: document.querySelector("#toast
     const r = await seen(page, "o-code"); ok("A7 code trop court : « Le code contient 6 caractères. » sous le champ", r.inv === "true" && r.msg === "Le code contient 6 caractères." && (await T.calls(page, "peek_invite")).length === 0, JSON.stringify(r)); await ctx.close(); }
 
   // Focus : après Échap ou « Annuler », retour sur le bouton d'ouverture, même si un rendu en arrière-plan l'a remplacé
-  for (const act of ["leaveFamily", "deleteFamily", "deleteAccount"]) for (const how of ["Échap", "Annuler"]) {
+  for (const act of ["leaveFamily", "deleteFamily", "deleteAccount"]) for (const how of ["Échap", "Annuler", "Annuler puis rendu", "Annuler au clavier"]) {
     const { page, ctx } = await T.open({ kids: 1, seen: true, tab: "family" });
     await page.evaluate(() => { window.__db.family_members.push({ family_id: "fA", user_id: "u2", display_name: "Autre", relation: "Papa", role: "parent", created_at: "2026-01-01T10:00:00Z" }); return refreshParts(["m"]).then(render); }); await wait(page);
     await page.evaluate(() => document.querySelectorAll("details.fsec").forEach(d => d.open = true));
     await page.click(`[data-act="${act}"]`); await wait(page);
     await page.evaluate(() => render()); await wait(page, 150);   // rendu en arrière-plan : le bouton d'origine est remplacé
-    if (how === "Échap") await page.keyboard.press("Escape"); else await page.click(act === "leaveFamily" ? "#c-no" : '#sheet [data-act="closeSheet"]');
-    await wait(page);
+    const no = act === "leaveFamily" ? "#c-no" : '#sheet [data-act="closeSheet"]';
+    if (how === "Échap") await page.keyboard.press("Escape");
+    else if (how === "Annuler au clavier") { await page.focus(no); await page.keyboard.press("Enter"); }
+    else { await page.click(no); if (how === "Annuler puis rendu") await page.evaluate(() => setTimeout(() => render(), 30)); }   // rendu juste après la fermeture (C-e)
+    await wait(page, 400);
     ok("focus " + act + " / " + how + " : retour sur le bouton d'ouverture", await page.evaluate(a => document.activeElement.dataset.act === a, act)); await ctx.close(); }
 
   // A8 : « Continuer » lit le droit sans entrer ; « Annuler » garde le code ; « Rejoindre » appelle join_family

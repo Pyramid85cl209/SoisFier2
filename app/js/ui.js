@@ -11,7 +11,16 @@ function nameSheet() {
 let opener = null, openerSel = "";   // DT00-24 : le focus revient à l'élément qui a ouvert la fenêtre ; un rendu en arrière-plan peut le remplacer, on le retrouve par son action (et son id)
 function openSheet(html) { if (!dlg.open) { opener = document.activeElement; const d = opener && opener.dataset; openerSel = d && d.act ? `[data-act="${d.act}"]` + (d.id ? `[data-id="${d.id}"]` : "") : ""; } dlg.innerHTML = `<div class="sheet-in">${html}</div>`; nameSheet(); if (!dlg.open) dlg.showModal(); const f = dlg.querySelector("input:not([type=checkbox]),select"); if (f && f.dataset.autofocus !== undefined) f.focus(); }
 function closeSheet() { if (dlg.open) dlg.close(); }
-dlg.addEventListener("close", () => { let o = opener; const sel = openerSel; opener = null; setTimeout(() => { if (dlg.open) return; if (o && !document.contains(o) && sel) o = $("#app " + sel); if (o && o !== document.body && document.contains(o)) o.focus(); else { const a = $("#app"); a.setAttribute("tabindex", "-1"); a.focus({ preventScroll: true }); } }, 0); });
+dlg.addEventListener("close", () => {
+  let o = opener; const sel = openerSel; opener = null;
+  const back = () => { if (dlg.open) return false; if (o && !document.contains(o) && sel) o = $("#app " + sel); if (o && o !== document.body && document.contains(o)) { o.focus(); return true; } return false; };
+  setTimeout(() => {
+    if (dlg.open) return;
+    if (!back()) { const a = $("#app"); a.setAttribute("tabindex", "-1"); a.focus({ preventScroll: true }); }
+    // un rendu juste après la fermeture recrée le bouton et perd le focus : on le rend une fois, tant que l'utilisateur n'a rien focalisé d'autre
+    if (!sel) return; const ob = new MutationObserver(() => { const b = document.activeElement; if (!b || b === document.body || b === $("#app")) back(); }); ob.observe($("#app"), { childList: true, subtree: true }); setTimeout(() => ob.disconnect(), 1000);
+  }, 0);
+});
 dlg.addEventListener("click", e => { if (e.target === dlg) closeSheet(); });
 function confirmSheet(title, text, okLabel, danger = false) {
   return new Promise(res => {
