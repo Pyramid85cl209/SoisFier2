@@ -4,7 +4,7 @@
 -- Si un nom de plus de 35 caractères existe (un téléphone encore en v35 en a écrit un), le contrôle avant le montre et la pose échoue : toute la transaction est annulée, child_id compris.
 -- À lancer SEULEMENT quand la v36 est en ligne ET diffusée aux téléphones actifs (mise à jour automatique, ADR-26) :
 -- la v35 lit encore cette colonne (retirée de la lecture en v36). Compter au moins une semaine après la fusion et regarder la version affichée sur chaque téléphone.
--- Avant : la migration 20261204120000_ep16_offre_appareils.sql doit être appliquée (child_pair et child_pair_here n'écrivent plus la colonne).
+-- Avant : la migration 20261204105812_ep16_offre_appareils.sql doit être appliquée (child_pair et child_pair_here n'écrivent plus la colonne).
 begin;
 -- Contrôle avant : nombre d'appareils (ne doit pas changer)
 select count(*) as appareils_avant from public.child_devices;

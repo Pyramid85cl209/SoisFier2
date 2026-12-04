@@ -1,4 +1,4 @@
--- EP-16 (v36) : test de 20261204120000_ep16_offre_appareils.sql dans une transaction annulée (begin ... rollback). Une erreur « Tn ... » = échec ; « TESTS OK » = réussite. Ne rien valider : tout est annulé.
+-- EP-16 (v36) : test de 20261204105812_ep16_offre_appareils.sql dans une transaction annulée (begin ... rollback). Une erreur « Tn ... » = échec ; « TESTS OK » = réussite. Ne rien valider : tout est annulé.
 begin;
 -- EP-16 (v36) : migration d'ajout, sans drop ni delete (ADR-70, ADR-71 temps 1).
 -- 1. Offre par défaut : toute famille créée est Gratuite (R12-02, DEC-01, DEC-02). Les familles existantes gardent leur offre.
