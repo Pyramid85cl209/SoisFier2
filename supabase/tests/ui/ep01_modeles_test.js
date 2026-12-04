@@ -82,7 +82,7 @@ const PIN = { "sf:pinH": '{"s":"AA==","h":"AA==","i":1}' };
   await shot(page, "modeles-fr-clair");
   // 1b. Aucune case : message ; une case : ajout sans catégorie
   await page.click("[data-act=addRoutineTpl]"); await page.waitForTimeout(150);
-  ok("1.7 aucune case : « Cochez au moins une routine. » (CA3)", /Cochez au moins une routine/.test(await toast(page)) && (await writes(page, "routines")).length === 0);
+  ok("1.7 aucune case : « Cochez au moins une routine. » sous la liste (CA3, F04-02 CA13)", /Cochez au moins une routine/.test(await page.textContent("#tpl-list-e")) && (await writes(page, "routines")).length === 0);
   await page.locator(".tpl label", { hasText: "Aider quelqu'un de la maison" }).click(); await page.locator(".tpl label", { hasText: "Prendre sa douche" }).click();
   await page.click("[data-act=addRoutineTpl]"); await page.waitForTimeout(500);
   let w = await writes(page, "routines");
@@ -145,7 +145,7 @@ const PIN = { "sf:pinH": '{"s":"AA==","h":"AA==","i":1}' };
   await page.click("[data-act=routineTemplates]"); await page.click("[data-act=quickStart]"); await page.click('[data-act=quickAge][data-i="0"]');
   for (const i of [0, 1, 2, 3, 4]) await page.locator(".qr").nth(i).uncheck();
   await page.click("[data-act=quickAdd]"); await page.waitForTimeout(250);
-  ok("2.11 aucune routine cochée : « Cochez au moins une routine. », rien créé (CA5)", /Cochez au moins une routine/.test(await toast(page)) && (await ss(page, "writes")).length === 0);
+  ok("2.11 aucune routine cochée : « Cochez au moins une routine. » sous la liste, rien créé (CA5, F04-10 CA11)", /Cochez au moins une routine/.test(await page.textContent("#qr-list-e")) && (await ss(page, "writes")).length === 0);
   await ctx.close();
   // 2c. Après l'ajout d'un enfant : la fenêtre s'ouvre ; fermée sans ajout, rien n'est créé (CA1, CA7)
   ({ page, ctx, errs } = await open({ ls: PIN }));

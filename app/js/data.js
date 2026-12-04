@@ -23,14 +23,14 @@ async function loadParent() {
 // Familles créées par ce compte (DEC-19) : 3 au plus ; le serveur refuse aussi la 4e (SF:family_limit)
 const FAMILY_MAX = 3;
 const familyLimitReached = () => (S.families || []).filter(f => f.created_by && f.created_by === S.session?.user.id).length >= FAMILY_MAX;
-// Appareils et enfants reliés (EP-01, ADR-52) : la table de liaison est la source ; à défaut (base pas encore à jour), le premier enfant de l'appareil
+// Appareils et enfants reliés (EP-01, ADR-52) : la table de liaison est la seule source (child_devices.child_id n'est plus lue depuis v36, ADR-71)
 async function devicesQuery(f) {
   const [a, b] = await Promise.all([
-    sb.from("child_devices").select("id,child_id,created_at,last_seen,label").eq("family_id", f).order("created_at"),
+    sb.from("child_devices").select("id,created_at,last_seen,label").eq("family_id", f).order("created_at"),
     sb.from("child_device_children").select("device_id,child_id").eq("family_id", f)]);
   if (a.error) return a;
   const by = {}; if (!b.error) b.data.forEach(l => (by[l.device_id] = by[l.device_id] || []).push(l.child_id));
-  return { data: a.data.map(d => ({ ...d, child_ids: by[d.id] || (d.child_id ? [d.child_id] : []) })), error: null };
+  return { data: a.data.map(d => ({ ...d, child_ids: by[d.id] || [] })), error: null };
 }
 /* Requêtes du parent, par partie : refreshParent recharge tout, refreshParts seulement ce qu'une action a changé */
 const PQ = {

@@ -128,7 +128,7 @@ function pRewards() {
 function pFamily() {
   const P = isParent(), me = S.session?.user.id;
   const kids = S.children.map(c => {
-    const devs = S.devices.filter(d => (d.child_ids || [d.child_id]).includes(c.id));
+    const devs = S.devices.filter(d => (d.child_ids || []).includes(c.id));
     const gn = gardenNow(S.gardens[c.id]);
     return `<div class="krow kid-row">${gn ? stageSVG(gn.stage, gn.species, kidVar(c.color)) : plantSVG(0, kidVar(c.color))}<div class="grow"><b>${icFor("child", c.emoji)} ${esc(c.name)}</b>
       ${devs.map(d => `<div class="dev"><span class="dev-t">${ic("1f4f1")} ${esc(d.label || t("family.hisPhone"))}${t("sep")}${t("family.since", { date: fmtDate(d.created_at) })}${(d.child_ids || []).length > 1 ? t("sep") + t("device.sharedWith", { names: d.child_ids.filter(i => i !== c.id).map(i => `<bdi>${esc(S.children.find(k => k.id === i)?.name || "")}</bdi>`).join(t("sep")) }) : ""}</span> ${P ? `<button class="link" data-act="revokeDevice" data-id="${d.id}" aria-label="${esc(t("a11y.disconnectDeviceSeen", { name: d.label || t("family.hisPhone"), date: fmtDate(d.last_seen || d.created_at) + " " + fmtTime(d.last_seen || d.created_at) }))}">${t("family.disconnect")}</button>` : ""}</div>`).join("")}</div>

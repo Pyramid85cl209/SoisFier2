@@ -75,15 +75,18 @@ A.setLang = async el => {
   const l = el.dataset.v; if (!LANGS.includes(l)) return;
   store.set("lang", l);
   if (new URLSearchParams(location.search).has("lang")) history.replaceState(null, "", location.pathname);
-  await loadI18n(); closeSheet(); render();
+  await loadI18n(); closeSheet(); dlg.replaceChildren(); render();   // DT00-56 : la fenêtre fermée ne garde pas ses libellés de l'ancienne langue
   S.tip = null; if (S.screen === "parent") loadTip();   // DT05-07 : l'astuce suit la langue
   await saveLang();
 };
+// Code parent de ce téléphone et ses attentes d'essais (R01-06, ADR-73) : effacés à « Se déconnecter » et à « Supprimer mon compte », pas à la fin de session imposée
+const forgetParentPin = () => ["pin", "pinH", "pinGuard", "pwdGuard"].forEach(k => store.del(k));
 A.logout = async () => {
   S.loggingOut = true; S.authMsg = null; store.del("lastEmail");
   if (sb) await sb.auth.signOut().catch(() => {});
   S.loggingOut = false;
-  ["parentCache", "pushOn", "pushFamily", "hereSync", S.family ? "shown:" + S.family.id : "x"].forEach(k => store.del(k));
+  forgetParentPin();
+  ["parentCache", "pushOn", "pushFamily", "hereSync", "sameDevice", S.family ? "shown:" + S.family.id : "x"].forEach(k => store.del(k));
   Object.assign(S, { shownRead: false, viewAll: true, session: null, family: null, families: [], onboardBack: false, children: [], routines: [], screen: "auth", tab: "today", wk: null }); render();
 };
 /* Présentation « Comment démarrer » (EP-09 puis EP-01 DEC-10, F14-04, ADR-48) : quatre écrans, montrés une fois par compte (indication « vue » dans les métadonnées du compte) ; rouvrable depuis le guide (?intro=1) */
@@ -269,15 +272,15 @@ A.cAnyway = () => { S.kidAnyway = todayISO(); render(); };
 A.newPause = () => {
   const td = todayISO();
   openSheet(`<h2>${ic("st.pause")} ${t("pause.new")}</h2><p class="muted">${t("pause.during")}</p>
-    <div class="f"><span>${t("family.children")}</span><ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${icFor("child", c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul></div>
+    <div class="f"><span id="pz-kids-l">${t("family.children")}</span><ul class="tpl" id="pz-kids" role="group" aria-labelledby="pz-kids-l">${S.children.map(c => `<li><label><input type="checkbox" value="${c.id}" checked> ${icFor("child", c.emoji)} ${esc(c.name)}</label></li>`).join("")}</ul></div>
     <div class="f two"><label>${t("pause.from")}<input type="date" id="pz-from" value="${td}"></label><label>${t("pause.to")}<input type="date" id="pz-to" value="${addDays(td, 6)}"></label></div>
     ${reasonSelect("rest")}
     <div class="sheet-actions"><button class="btn" data-act="savePause">${t("btn.save")}</button></div>`);
 };
 A.savePause = async () => {
   const ids = $$(".tpl input:checked", dlg).map(i => i.value), a = $("#pz-from").value, b = $("#pz-to").value;
-  if (!ids.length) return toast(t("pause.needChild"), true);
-  if (!a || !b || b < a) return toast(t("pause.badDates"), true);
+  if (!ids.length) return listError($("#pz-kids"), t("pause.needChild"));
+  if (!a || !b || b < a) return fieldError($("#pz-to"), t("pause.badDates"));
   const { error } = await sb.from("pauses").insert(ids.map(id => ({ family_id: S.family.id, child_id: id, start_day: a, end_day: b, reason: $("#pz-why").value })));
   if (error) throw error; closeSheet(); await reloadParent(t("pause.saved"), ["pz"]);
 };
@@ -296,8 +299,8 @@ A.editPause = el => {
 A.savePauseEdit = async el => {
   const p = (S.pauses || []).find(x => x.id === el.dataset.id); if (!p) return closeSheet();
   const locked = pauseLocked(p), a = locked ? p.start_day : $("#pz-from").value, b = $("#pz-to").value;
-  if (!a || !b || b < a) return toast(t("pause.badDates"), true);
-  if (locked && b < addDays(todayISO(), -1) && b < p.end_day) return toast(t("pause.endTooEarly"), true);
+  if (!a || !b || b < a) return fieldError($("#pz-to"), t("pause.badDates"));
+  if (locked && b < addDays(todayISO(), -1) && b < p.end_day) return fieldError($("#pz-to"), t("pause.endTooEarly"));
   const { error } = await sb.from("pauses").update({ start_day: a, end_day: b, reason: $("#pz-why").value }).eq("id", p.id);
   if (error) throw error; closeSheet(); await reloadParent(t("pause.saved"), ["pz"]);
 };

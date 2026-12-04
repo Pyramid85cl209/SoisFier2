@@ -123,7 +123,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .f.two label{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2)}
 .f.two input,.f.two select{min-width:0;width:100%}
 .check{display:flex;gap:var(--sp-3);align-items:flex-start;margin:var(--sp-3) 0}
-.check input{width:22px;height:22px;flex:none;accent-color:var(--primary)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--primary)}
 .emo-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .emo-in{width:64px;text-align:center;font-size:1.375rem!important;padding:var(--sp-2)!important}
 .emo{width:44px;height:44px;border:0;border-radius:var(--r-m);background:var(--sunken);font-size:1.375rem}
@@ -147,7 +147,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .sw.on{border-color:var(--text)}
 .tpl{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-2)}
 .tpl label{display:flex;gap:var(--sp-3);align-items:center;background:var(--sunken);border-radius:var(--r-m);padding:var(--sp-3) var(--sp-3);font-weight:400}
-.tpl input{width:22px;height:22px;accent-color:var(--primary)}
+.tpl input{width:24px;height:24px;flex:none;accent-color:var(--primary)}
 .tpl .had{opacity:.5}
 .code{direction:ltr;font-family:var(--display);font-size:2.25rem;letter-spacing:.18em;text-align:center;background:var(--accent-soft);border-radius:var(--r-l);padding:var(--sp-4);margin:var(--sp-3) 0;user-select:all}
 .pin{direction:ltr;font-size:2.25rem!important;letter-spacing:.4em;text-align:center}
@@ -283,7 +283,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .bump{animation:bump .6s ease-out}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .hero-plant .sway{transform-origin:100px 166px;animation:sway 5s ease-in-out infinite}
-@media (max-width:400px){.rt{gap:var(--sp-2);padding-inline:var(--sp-2)}.kcard{gap:var(--sp-3);padding-inline:var(--sp-3)}}   /* cases rondes 44/56 px : la colonne du nom garde sa largeur */
+@media (max-width:400px){.rt,.vlist li{gap:var(--sp-2);padding-inline:var(--sp-2)}.kcard{gap:var(--sp-3);padding-inline:var(--sp-3)}}   /* cases rondes 44/56 px : la colonne du nom garde sa largeur */
 @media (prefers-reduced-motion: reduce){ .bump,.hero-plant .sway{animation:none} }
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 

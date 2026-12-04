@@ -41,6 +41,8 @@ async function open(opts) {
   return { page, ctx, errs };
 }
 const txt = async p => (await p.locator("#toast").textContent()) || "";
+const perr = async p => ((await p.locator("#pin-in-e").textContent()) || "").trim();   // EP-16 (ADR-72) : l'erreur du code est sous le champ, fenêtre ouverte
+const wperr = async p => ((await p.locator("#pw-in-e").textContent()) || "").trim();
 const lsGet = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
 async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-ok"); await p.waitForTimeout(500); }
 (async () => {
@@ -55,21 +57,20 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   ok("1.0 écran de l'enfant affiché", await page.locator("button.lock").count() === 1);
   await page.click("button.lock"); await page.waitForTimeout(300);
   ok("1.1 pas de lien « Code oublié ? » sans parent connecté", await page.locator("#pin-forgot").count() === 0);
-  for (let i = 1; i <= 4; i++) { await typeCode(page, "0000"); const m = await txt(page); if (i < 4) { await page.click("button.lock"); await page.waitForTimeout(200); } else ok("1.2 4e code faux : « Code incorrect. »", /Code incorrect/.test(m), m); }
-  await page.click("button.lock"); await page.waitForTimeout(200); await typeCode(page, "0000");
-  ok("1.3 5e code faux : attente 1 min", /Trop d'essais\. Réessayez dans 1 min\./.test(await txt(page)), await txt(page));
-  await page.click("button.lock"); await page.waitForTimeout(300);
-  ok("1.4 attente affichée à la réouverture, saisie désactivée", await page.locator("#pin-in[disabled]").count() === 1 && /Réessayez dans 1 min/.test(await page.locator("dialog").textContent()));
+  for (let i = 1; i <= 4; i++) { await typeCode(page, "0000"); const m = await perr(page); if (i === 4) ok("1.2 4e code faux : « Code incorrect. » sous le champ, fenêtre ouverte", /Code incorrect/.test(m) && await page.locator("#pin-in").count() === 1, m); }
+  await typeCode(page, "0000");
+  ok("1.3 5e code faux : attente 1 min sous le champ", /Trop d'essais\. Réessayez dans 1 min\./.test(await perr(page)), await perr(page));
+  ok("1.4 attente affichée, saisie désactivée, fenêtre ouverte", await page.locator("#pin-in[disabled]").count() === 1 && /Réessayez dans 1 min/.test(await page.locator("dialog").textContent()));
   await page.click("#pin-no"); await page.reload(); await page.waitForTimeout(600);
   await page.click("button.lock"); await page.waitForTimeout(300);
   ok("1.5 attente conservée après fermeture de l'application", await page.locator("#pin-in[disabled]").count() === 1);
   await page.click("#pin-no");
   await page.evaluate(() => { const g = JSON.parse(localStorage.getItem("sf:pinGuard")); g.until = 0; localStorage.setItem("sf:pinGuard", JSON.stringify(g)); });
   await page.click("button.lock"); await page.waitForTimeout(200); await typeCode(page, "0000");
-  ok("1.6 6e faux : 5 min", /Réessayez dans 5 min/.test(await txt(page)), await txt(page));
+  ok("1.6 6e faux : 5 min", /Réessayez dans 5 min/.test(await perr(page)), await perr(page)); await page.click("#pin-no");
   await page.evaluate(() => { const g = JSON.parse(localStorage.getItem("sf:pinGuard")); g.until = 0; localStorage.setItem("sf:pinGuard", JSON.stringify(g)); });
   await page.click("button.lock"); await page.waitForTimeout(200); await typeCode(page, "0000");
-  ok("1.7 7e faux : 30 min", /Réessayez dans 30 min/.test(await txt(page)), await txt(page));
+  ok("1.7 7e faux : 30 min", /Réessayez dans 30 min/.test(await perr(page)), await perr(page)); await page.click("#pin-no");
   await page.evaluate(() => { const g = JSON.parse(localStorage.getItem("sf:pinGuard")); g.until = 0; localStorage.setItem("sf:pinGuard", JSON.stringify(g)); });
   await page.click("button.lock"); await page.waitForTimeout(200); await typeCode(page, "1234"); await page.waitForTimeout(800);
   const calls = await page.evaluate(() => window.__calls.map(c => c[0] + ":" + JSON.stringify(c[1])));
@@ -88,14 +89,15 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   // 3. Mode enfant ici (parent connecté) : « Code oublié ? », compteur propre, aucun retrait d'appareil
   ({ page, ctx, errs } = await open({ session: true, ls: JSON.stringify({ "sf:childToken": '"tok-ici"', "sf:childFromParent": "true", "sf:childCache": JSON.stringify(CHILD_STATE), "sf:pinH": PINH }) }));
   await page.click("button.lock"); await page.waitForTimeout(300);
-  ok("3.1 lien « Code oublié ? » proposé", await page.locator("#pin-forgot").count() === 1);
-  for (let i = 1; i <= 5; i++) { if (i > 1) { await page.click("button.lock"); await page.waitForTimeout(200); } await page.click("#pin-forgot"); await page.waitForTimeout(300); await page.fill("#pw-in", "faux"); await page.click("#pw-ok"); await page.waitForTimeout(500);
-    const m = await txt(page); if (i === 1) ok("3.2 mot de passe faux : message", /Mot de passe incorrect\./.test(m), m); if (i === 5) ok("3.3 5e faux : attente 1 min (compteur du mot de passe)", /Trop d'essais\. Réessayez dans 1 min\./.test(m), m); }
+  ok("3.1 lien « Code oublié ? » proposé", await page.locator("#pin-forgot").count() === 1); await page.click("#pin-no");
+  for (let i = 1; i <= 5; i++) { await page.click("button.lock"); await page.waitForTimeout(200); await page.click("#pin-forgot"); await page.waitForTimeout(300); await page.fill("#pw-in", "faux"); await page.click("#pw-ok"); await page.waitForTimeout(500);
+    const m = await wperr(page); if (i < 5) await page.click("#pw-no"); if (i === 1) ok("3.2 mot de passe faux : message sous le champ", /Mot de passe incorrect\./.test(m), m); if (i === 5) ok("3.3 5e faux : attente 1 min (compteur du mot de passe)", /Trop d'essais\. Réessayez dans 1 min\./.test(m), m); }
   ok("3.4 compteur du code resté à zéro (indépendant)", (await lsGet(page, "sf:pinGuard")) === null && (await lsGet(page, "sf:pwdGuard")) !== null);
-  await page.click("button.lock"); await page.waitForTimeout(300);
+  await page.click("#pw-no"); await page.click("button.lock"); await page.waitForTimeout(300);
   ok("3.5 pendant l'attente du mot de passe, le code reste saisissable", await page.locator("#pin-in[disabled]").count() === 0);
   await page.click("#pin-forgot"); await page.waitForTimeout(300);
-  ok("3.6 attente vérifiée avant l'envoi (aucune demande de mot de passe)", await page.locator("#pw-in").count() === 0 && /Réessayez dans 1 min/.test(await txt(page)));
+  ok("3.6 attente vérifiée avant l'envoi (saisie du mot de passe bloquée, message sous le champ)", await page.locator("#pw-in[disabled]").count() === 1 && /Réessayez dans 1 min/.test(await wperr(page)));
+  await page.click("#pw-no");
   await page.evaluate(() => { const g = JSON.parse(localStorage.getItem("sf:pwdGuard")); g.until = 0; localStorage.setItem("sf:pwdGuard", JSON.stringify(g)); window.__calls = []; });
   await page.click("button.lock"); await page.waitForTimeout(300); await page.click("#pin-forgot"); await page.waitForTimeout(300); await page.fill("#pw-in", "bonmotdepasse"); await page.click("#pw-ok"); await page.waitForTimeout(1200);
   ok("3.7 mot de passe juste : code effacé, compteurs remis à zéro", (await lsGet(page, "sf:pinH")) === null && (await lsGet(page, "sf:pwdGuard")) === null);
@@ -107,7 +109,7 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   ({ page, ctx } = await open({ session: true, ls: JSON.stringify({ "sf:childToken": '"t"', "sf:childFromParent": "true", "sf:childCache": JSON.stringify(CHILD_STATE), "sf:pinH": PINH }) }));
   await page.click("button.lock"); await page.waitForTimeout(200); await page.click("#pin-forgot"); await page.waitForTimeout(300); await page.fill("#pw-in", "x");
   await page.context().setOffline(true); await page.click("#pw-ok"); await page.waitForTimeout(500);
-  ok("3b.1 hors ligne : « Il faut une connexion internet… »", /connexion internet pour vérifier/.test(await txt(page)), await txt(page));
+  ok("3b.1 hors ligne : « Il faut une connexion internet… » sous le champ", /connexion internet pour vérifier/.test(await wperr(page)), await wperr(page));
   ok("3b.2 échec non compté", (await lsGet(page, "sf:pwdGuard")) === null); await ctx.close();
 
   // 4. Migration de l'ancien code
@@ -194,10 +196,10 @@ async function typeCode(p, c) { await p.fill("#pin-in", c); await p.click("#pin-
   ok("10.10 langue enregistrée pour le membre (ar) mais jamais qps", sv.length === 1 && sv[0] === 'family_members:{"locale":"ar"}', sv.join(" | "));
   // heures après 23:45 refusées
   const late = await page.evaluate(async () => { S.screen = "parent"; document.body.insertAdjacentHTML("beforeend", '<input id="t1" value="07:30"><input id="t2" value="23:50">'); window.__calls = [];
-    await A.pushParent(); const a = document.getElementById("toast").textContent, calls = window.__calls.length;
+    await A.pushParent(); const a = (document.getElementById("t2-e") || { textContent: "" }).textContent.trim(), calls = window.__calls.length;   // EP-16 : message sous le champ de l'heure trop tardive
     document.getElementById("t2").value = "23:45"; getPushSub = async () => { throw new Error("stub"); }; let b = ""; try { await A.pushParent(); b = document.getElementById("toast").textContent; } catch (e) { b = "err:" + e.message; }
     return [a, t("push.timeTooLate"), calls, b]; });
-  ok("10.11 23:50 refusé (message traduit, rien envoyé)", late[0] === late[1] && late[2] === 0, late.join(" | "));
+  ok("10.11 23:50 refusé (message traduit sous le champ, rien envoyé)", late[0] === late[1] && late[2] === 0, late.join(" | "));
   ok("10.12 23:45 accepté (pas de refus pour l'heure)", late[3] !== late[1], late[3]);
   ok("10.13 aucune erreur de script", errs.length === 0, errs.join(";")); await ctx.close();
   // Mode enfant ici : pas de rappels

@@ -74,7 +74,8 @@ A.cReminders = el => {
 };
 
 A.pushParent = async () => {
-  const times = readTimes(); if (!times.length) return toast(t("push.needTime"), true); if (tooLate(times)) return toast(t("push.timeTooLate"), true);
+  const times = readTimes(); if (!times.length) return fieldError($("#t1"), t("push.needTime"));
+  if (tooLate(times)) return fieldError($$("#t1,#t2").find(i => i.value > LAST_TIME), t("push.timeTooLate"));
   const j = await getPushSub();
   const { error } = await sb.rpc("parent_push_subscribe", { p_family: S.family.id, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_times: times, p_locale: curLang(), p_tokens: hereTokens() }); if (error) throw error;   // jetons Mode enfant ici de ce téléphone (ADR-57)
   store.set("pushOn", true); store.set("pushTimes", times); store.set("pushFamily", S.family.id); store.del("hereSync"); render(); toast(t("push.enabled"));
@@ -142,8 +143,8 @@ A.removeMember = async el => {
 };
 A.shareInvite = async el => { try { await navigator.share({ title: tp("app.name"), text: t("member.shareText", { code: el.dataset.code, url: location.origin + location.pathname }) }); } catch {} };
 A.setPin = async () => {
-  const p = await pinSheet(t("pin.title"), t("pin.chooseText"));
-  if (p === null) return; if (!/^\d{4}$/.test(p)) return toast(t("pin.need4"), true);
+  const p = await pinSheet(t("pin.title"), t("pin.chooseText"), { check: async v => pin4(v) });
+  if (p === null) return;
   await pinSave(p); render(); toast(t("pin.saved"));
 };
 A.renameFamily = async () => {
@@ -157,7 +158,7 @@ A.saveFamilyName = async () => {
 A.editWeek = el => weekForm(el.dataset.mode || "family");
 A.saveWeek = async () => {
   const w = { start: +$("#wk-start").value, weekend: $$(".wk-we:checked", dlg).map(i => +i.value).sort((a, b) => a - b), tz: $("#wk-tz").value };
-  if (w.weekend.length > 3) return toast(t("week.max3"), true);
+  if (w.weekend.length > 3) return listError($("#wk-we-list"), t("week.max3"));
   if (S.form.wkMode === "onboard") { S.wk = w; closeSheet(); const o = $("#o-week"); if (o) o.textContent = weekSummary(w); return; }
   await mutate(() => sb.from("families").update({ week_start: w.start, weekend_days: w.weekend, timezone: w.tz }).eq("id", S.family.id));
   // Semaine appliquée tout de suite ; compteurs et jardins (recalculés par le serveur) suivent
@@ -245,8 +246,9 @@ A.confirmDeleteAccount = async () => {
   S.loggingOut = true; closeSheet();
   try { await sb.auth.signOut({ scope: "local" }); } catch {}
   S.loggingOut = false;
+  forgetParentPin();
   ["parentCache", "pushOn", "pushFamily", "hereSync", "lastEmail", "sameDevice", "famOpen"].forEach(k => store.del(k));
-  Object.keys(localStorage).filter(k => /^sf:(family|shown):/.test(k)).forEach(k => localStorage.removeItem(k));   // plus rien du compte sur ce téléphone (langue et code parent restent à l'appareil)
+  Object.keys(localStorage).filter(k => /^sf:(family|shown):/.test(k)).forEach(k => localStorage.removeItem(k));   // plus rien du compte sur ce téléphone (la langue reste à l'appareil)
   Object.assign(S, { session: null, family: null, families: [], children: [], routines: [], screen: "auth", tab: "today", wk: null, authMsg: null }); render(); toast(t("acct.accDone"));
 };
 
