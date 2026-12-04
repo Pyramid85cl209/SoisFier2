@@ -76,6 +76,7 @@ button{cursor:pointer}
 .rt-emo{font-size:1.75rem;width:42px;height:42px;display:grid;place-items:center;background:var(--surface);border-radius:var(--r-m);flex:none}
 .rt-txt{flex:1;display:flex;flex-direction:column;min-width:0}
 .rt-txt small{color:var(--muted)}
+.rt-txt b{overflow-wrap:anywhere}
 .rt-stars{font-weight:700;font-size:0.875rem;white-space:nowrap}
 .pot{width:44px;height:44px;border-radius:50%;border:3px solid var(--border);display:grid;place-items:center;flex:none;font-size:1rem}
 .rt.done{background:var(--success-soft)}

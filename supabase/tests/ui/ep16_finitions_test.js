@@ -25,7 +25,7 @@ const KEYS = ["LS_PIN"];
   ok("ADR-71 : devicesQuery ne lit plus child_id de child_devices", !/select\("id,child_id/.test(dq) && !/\bd\.child_id\b/.test(dq) && !/\bd\.child_id\b/.test(src("parent.js") + src("actions-parent.js")));
   const sql = T.fs.readFileSync(T.SITE + "/supabase/migrations/20261204120000_ep16_offre_appareils.sql", "utf8");
   ok("migration d'ajout : ni drop ni delete de données (hors les delete existants de child_pair)", !/\bdrop\b/i.test(sql.replace(/--.*$/gm, "")) && !/delete\s+from\s+public\.(families|children|child_devices)\s*;?\s*$/im.test(sql));
-  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36b1"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
+  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36\.1"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
   for (const [l, p] of [["fr", "index.html"], ["en", "en/index.html"], ["ar", "ar/index.html"]]) {
     const h = T.fs.readFileSync(T.SITE + "/guide/" + p, "utf8"), part7 = h.slice(h.indexOf('id="premium"'));
     const phrase = { fr: "Le Premium sera bientôt disponible.", en: "Premium will be available soon.", ar: "سنتيح بريميوم قريبًا." }[l];
@@ -225,6 +225,14 @@ const KEYS = ["LS_PIN"];
         document.body.insertAdjacentHTML("beforeend", '<ul class="kcards" id="kt">' + ["Débarrassercettegrandetablebleuedusalon", "Ranger les jouets du salon et de la chambre avant le goûter et le bain"].map(x => `<li><button class="kcard"><span class="k-emo">x</span><span class="k-txt"><b>${x}</b></span><span class="k-stars">*</span></button></li>`).join("") + "</ul>"); }); await wait(page, 200);
       const m = await page.evaluate(() => { const o = [...document.querySelectorAll(".vlist .grow b"), ...document.querySelectorAll("#kt .k-txt b")].map(b => { const cs = getComputedStyle(b), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4; return { cl: cs.webkitLineClamp, disp: cs.display, lines: Math.round(b.getBoundingClientRect().height / lh), full: b.textContent.length > 20 && b.scrollWidth <= b.clientWidth + 1, ex: b.scrollWidth > b.clientWidth + 1 }; }); return { o, ov: [".vlist", "#kt"].filter(q => { const e = document.querySelector(q); return e.scrollWidth > e.clientWidth + 1; }).length }; });   // l'Aujourd'hui du parent (.rt) garde le nom entier : mot long non traité ici (R05-10, DT05)
       ok(`R05-10 ${l} 320 px : « À valider » et carte de l'enfant, 3 lignes au plus, mot long coupé dans la colonne, pas de défilement horizontal de ces deux listes`, m.o.length === 4 && m.o.every(x => x.cl === "3" && x.lines <= 3 && !x.ex) && m.ov === 0, JSON.stringify(m)); await ctx.close(); } }
+  // ADR-75 / -solution 5.12 : mot de 35 caractères sans espace, Aujourd'hui et Routines à 320 px, pas de défilement horizontal
+  for (const [l, q, loc] of LANGS) {
+    const W = "Débarrassercettegrandetablebleuedus";  // 35 caractères
+    const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc, w: 320, routines: [{ title: W, child_id: "k1" }] });
+    const r = [];
+    for (const tab of ["today", "routines"]) { await page.evaluate(k => { S.tab = k; render(); }, tab); await wait(page, 150);
+      r.push(await page.evaluate(() => ({ n: document.querySelectorAll(".rt-txt b").length, ow: getComputedStyle(document.querySelector(".rt-txt b")).overflowWrap, sc: document.documentElement.scrollWidth, vw: innerWidth, bx: document.querySelector(".rt-txt b").scrollWidth <= document.querySelector(".rt-txt").clientWidth }))); }
+    ok(`R05-10 ${l} 320 px : mot de 35 caractères, Aujourd'hui et Routines sans défilement horizontal`, W.length === 35 && r.every(x => x.n >= 1 && x.ow === "anywhere" && x.sc <= x.vw && x.bx), JSON.stringify(r)); await ctx.close(); }
   // ?lang=qps : phrases nouvelles passent par le dictionnaire
   { const { page, ctx } = await T.open({ kids: 1, seen: true, q: "?lang=qps" }); await page.evaluate(() => A.newReward()); await wait(page, 150);
     const h = await page.textContent("#w-place-h"); ok("?lang=qps : aide du Lieu pseudo-localisée (aucun texte en dur)", h !== D.fr.field.noSensitive && h.length > 0, h);
