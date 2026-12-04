@@ -49,9 +49,9 @@ function pendingBlock() {
   if (!pend.length) return "";
   return `<section class="validate"><div class="v-head"><h2>${t("validate.title")}</h2><button class="btn sm" data-act="validateAll">${t("validate.all", { n: pend.length })}</button></div>
     <ul class="vlist">${pend.map(x => {
-      const r = (S.routinesAll || S.routines).find(y => y.id === x.routine_id) || { title: t("routine.deleted"), emoji: "⭐", stars: x.stars };
+      const found = (S.routinesAll || S.routines).find(y => y.id === x.routine_id), r = found || { title: t("routine.deleted"), emoji: "⭐", stars: x.stars };
       const c = S.children.find(y => y.id === x.child_id) || { name: "" };
-      const parts = [esc(c.name), lower(fmtDay(x.day)), `+${starN(fmtNum(x.stars))}`];
+      const parts = [esc(c.name), lower(fmtDay(x.day)), ...(found ? [momentLabel(found.moment)] : []), `+${starN(fmtNum(x.stars))}`];
       if (x.source === "timer") parts.push(t("validate.timer"));
       parts.push(t("validate.checkedBy", { who: x.created_by ? esc(memberLabel(x.created_by)) : esc(c.name) }));
       return `<li><span class="rt-emo" aria-hidden="true">${icFor("routine", r.emoji)}</span><span class="grow"><b>${esc(r.title)}</b><small>${parts.join(t("sep"))}</small></span>

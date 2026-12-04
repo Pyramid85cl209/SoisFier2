@@ -241,10 +241,10 @@
    "calm": "Speak calmly",
    "listen": "Listen the first time",
    "help": "Help someone at home",
-   "prayerMorning": "A moment of prayer or reflection (morning)",
-   "prayerEvening": "A moment of prayer or reflection (evening)",
-   "inspire": "Read or listen to something that inspires me",
-   "thanks": "Say thank you for a moment of my day",
+   "prayerMorning": "Prayer or reflection",
+   "prayerEvening": "Prayer or reflection",
+   "inspire": "Read or listen to an inspiring text",
+   "thanks": "Say thank you for a moment today",
    "invocation": "Say a short prayer (invocation)"
   },
   "w": {
@@ -612,6 +612,7 @@
   "unchecked": "Routine unticked.",
   "alreadyValidated": "Routine already approved. To take stars away, use a broken star (History tab).",
   "needName": "Give the routine a name.",
+  "nameMax": "The name can have 35 characters at most.",
   "needDay": "Choose at least one day.",
   "saved": "Routine saved.",
   "added": "Routine added.",

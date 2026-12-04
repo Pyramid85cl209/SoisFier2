@@ -25,7 +25,7 @@ const KEYS = ["LS_PIN"];
   ok("ADR-71 : devicesQuery ne lit plus child_id de child_devices", !/select\("id,child_id/.test(dq) && !/\bd\.child_id\b/.test(dq) && !/\bd\.child_id\b/.test(src("parent.js") + src("actions-parent.js")));
   const sql = T.fs.readFileSync(T.SITE + "/supabase/migrations/20261204120000_ep16_offre_appareils.sql", "utf8");
   ok("migration d'ajout : ni drop ni delete de données (hors les delete existants de child_pair)", !/\bdrop\b/i.test(sql.replace(/--.*$/gm, "")) && !/delete\s+from\s+public\.(families|children|child_devices)\s*;?\s*$/im.test(sql));
-  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
+  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36b1"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
   for (const [l, p] of [["fr", "index.html"], ["en", "en/index.html"], ["ar", "ar/index.html"]]) {
     const h = T.fs.readFileSync(T.SITE + "/guide/" + p, "utf8"), part7 = h.slice(h.indexOf('id="premium"'));
     const phrase = { fr: "Le Premium sera bientôt disponible.", en: "Premium will be available soon.", ar: "سنتيح بريميوم قريبًا." }[l];
@@ -179,6 +179,52 @@ const KEYS = ["LS_PIN"];
     const m = await page.evaluate(() => { const b = document.querySelector(".vlist .grow b"); if (!b) return null; const lh = parseFloat(getComputedStyle(b).lineHeight) || parseFloat(getComputedStyle(b).fontSize) * 1.4; return { h: b.getBoundingClientRect().height, lh, w: b.getBoundingClientRect().width, len: b.textContent.length, scroll: document.documentElement.scrollWidth, vw: innerWidth }; });
     ok(`DT05-09 ${l} ${w} px : « À valider », nom de ${m && m.len} caractères sur ${m && Math.round(m.h / m.lh)} ligne(s) (colonne ${m && Math.round(m.w)} px), pas de défilement horizontal`, !!m && m.scroll <= m.vw, JSON.stringify(m));
     await ctx.close(); }
+  // DEC-10 (R04-13) : nom de routine à 35 caractères, partout où il se saisit ; DEC-11 (R04-06) : titres des modèles sans moment, tous sous 35
+  { const TT = { fr: ["Prière ou recueillement", "Lire ou écouter un texte inspirant", "Dire merci pour un moment du jour", "Dire bonjour, merci, s'il te plaît"], en: ["Prayer or reflection", "Read or listen to an inspiring text", "Say thank you for a moment today", "Say hello, thank you and please"], ar: ["لحظة صلاة أو تأمل"] };
+    for (const l of ["fr", "en", "ar"]) {
+      const tp = D[l].tpl, long = Object.entries({ ...tp.r, ...tp.x }).filter(([, v]) => typeof v === "string" && v.length > 35).map(([k, v]) => k + ":" + v.length);
+      ok(`R04-13 CA3 ${l} : aucun titre de modèle (routines, exceptionnelles) au-dessus de 35 caractères`, long.length === 0, long.join());
+      ok(`R04-06 CA1 ${l} : titres raccourcis, prières sans moment`, TT[l].every(x => Object.values(tp.r).includes(x)) && tp.r.prayerMorning === tp.r.prayerEvening && !/\(/.test(tp.r.prayerMorning + tp.r.prayerEvening), tp.r.prayerMorning);
+    }
+    ok("R04-06 : « Se brosser les dents » garde son moment (fr, en, ar)", /\(matin\)/.test(D.fr.tpl.r.teethMorning || "") && /\(morning\)/.test(D.en.tpl.r.teethMorning || "") && /\(صباحًا\)/.test(D.ar.tpl.r.teethMorning || ""), [D.fr, D.en, D.ar].map(d => d.tpl.r.teethMorning).join(" / "));
+    for (const [l, q, loc] of LANGS) {
+      const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc }); const N40 = "Ranger les jouets du salon avant le goûter", N36 = "Ranger les jouets du salon avant le gouter";
+      await page.evaluate(() => A.newRoutine()); await wait(page, 200);
+      ok(`R04-13 CA1 ${l} : le champ « nom » de la routine a maxlength 35`, (await page.getAttribute("#f-title", "maxlength")) === "35");
+      await page.click("#f-title"); await page.keyboard.type(N40); const kept = await page.inputValue("#f-title");
+      ok(`R04-13 CA1 ${l} : 42 caractères tapés, 35 gardés`, kept.length === 35, String(kept.length));
+      await page.evaluate(v => { document.querySelector("#f-title").value = v; }, N36); await page.click('[data-act="saveRoutine"]'); await wait(page, 250);
+      let e = await seen(page, "f-title"); ok(`R04-13 ${l} : 36 caractères forcés (hors maxlength) : message sous le champ, rien d'écrit`, !!e && e.inv === "true" && e.msg === get(D[l], "routine.nameMax") && (await T.writes(page, "routines")).length === 0, JSON.stringify(e));
+      await page.evaluate(v => { document.querySelector("#f-title").value = v; }, N36.slice(0, 35)); await page.click('[data-act="saveRoutine"]'); await wait(page, 300);
+      ok(`R04-13 ${l} : 35 caractères acceptés, une écriture`, (await T.writes(page, "routines")).length === 1);
+      await page.evaluate(() => A.newOneoff({ dataset: { child: "k1" } })); await wait(page, 200); await page.evaluate(() => A.oneoffFrom({ dataset: {} })); await wait(page, 200);
+      ok(`R04-13 CA2 ${l} : routine exceptionnelle, maxlength 35`, (await page.getAttribute("#x-title", "maxlength")) === "35");
+      await page.evaluate(v => { document.querySelector("#x-title").value = v; }, N36); await page.evaluate(() => A.saveOneoff()); await wait(page, 250);
+      e = await seen(page, "x-title"); ok(`R04-13 CA2 ${l} : exceptionnelle de 36 caractères : message, rien d'écrit`, !!e && e.msg === get(D[l], "routine.nameMax") && (await T.writes(page, "routines")).length === 1, JSON.stringify(e));
+      await ctx.close(); }
+    for (const [l, q, loc] of [LANGS[0], LANGS[2]]) { const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc, w: 320 });
+      await page.evaluate(() => A.routineTemplates()); await wait(page, 200);
+      const m = await page.evaluate(() => ({ n: document.querySelectorAll(".tpl input").length, sc: document.documentElement.scrollWidth, vw: innerWidth, txt: [...document.querySelectorAll(".tpl span")].map(x => x.textContent).filter(x => /Prière ou rec|لحظة صلاة/.test(x)) }));
+      ok(`R04-06 ${l} 320 px : liste des modèles, deux prières de même titre, pas de défilement horizontal`, m.n === 33 && m.sc <= m.vw && m.txt.length === 2, JSON.stringify(m)); await ctx.close(); }
+    const { page, ctx } = await T.open({ kids: 1, seen: true, q: "?lang=qps" }); await page.evaluate(() => A.newRoutine()); await wait(page, 200);
+    await page.evaluate(() => { document.querySelector("#f-title").value = "x".repeat(36); }); await page.click('[data-act="saveRoutine"]'); await wait(page, 250);
+    const qe = await seen(page, "f-title"); ok("?lang=qps : message « 35 caractères » pseudo-localisé", !!qe && qe.msg !== D.fr.routine.nameMax && qe.msg.length > 3, qe && qe.msg); await ctx.close(); }
+  // DEC-12 (F05-03 CA11) : moment sur chaque ligne d'« À valider » ; R05-10 : nom coupé à 3 lignes (ADR-75), mot long coupé dans la colonne
+  { const SHORT = l => ["matin", "midi", "journee", "soir"].map(k => get(D[l], `moment.${k}.short`));
+    for (const [l, q, loc] of LANGS) {
+      const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc, routines: [{ title: "Prière ou recueillement", child_id: "k1", moment: "soir" }, { title: "Se coiffer", child_id: "k1", moment: "midi" }] });
+      await page.evaluate(() => { const d = todayISO(); S.completions = [{ child_id: "k1", routine_id: "r0", day: d, stars: 1, source: "child", created_by: null }, { child_id: "k1", routine_id: "r1", day: d, stars: 1, source: "child", created_by: null }, { child_id: "k1", routine_id: "gone", day: d, stars: 1, source: "child", created_by: null }]; S.tab = "today"; S.viewAll = true; render(); }); await wait(page, 200);
+      const L = await page.evaluate(() => [...document.querySelectorAll(".vlist li")].map(li => ({ b: li.querySelector(".grow b").textContent, sm: li.querySelector(".grow small").textContent })));
+      const sh = SHORT(l), has = x => sh.filter(m => x.sm.includes(m));
+      const pr = L.find(x => /Prière|Prayer|صلاة/.test(x.b)), co = L.find(x => /coiffer|hair|تمشيط|شعر/i.test(x.b)), gone = L.find(x => x.b === get(D[l], "routine.deleted"));
+      ok(`F05-03 CA11 ${l} : moment sur la ligne (Soir / Midi), dans le <small>, hors du nom`, !!pr && !!co && has(pr).includes(sh[3]) && has(co).includes(sh[1]) && !sh.some(m => pr.b.includes(m)), JSON.stringify(L));
+      ok(`F05-03 CA11 ${l} : « Routine supprimée » sans moment`, !!gone && has(gone).length === 0, JSON.stringify(gone)); await ctx.close(); }
+    for (const [l, q, loc] of [LANGS[0], LANGS[2]]) {
+      const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc, w: 320, routines: [{ title: "Débarrassercettegrandetablebleuedusalon", child_id: "k1" }, { title: "Ranger les jouets du salon et de la chambre", child_id: "k1" }] });
+      await page.evaluate(() => { S.completions = ["r0", "r1"].map(id => ({ child_id: "k1", routine_id: id, day: todayISO(), stars: 1, source: "child", created_by: null })); S.tab = "today"; S.viewAll = true; render();
+        document.body.insertAdjacentHTML("beforeend", '<ul class="kcards" id="kt">' + ["Débarrassercettegrandetablebleuedusalon", "Ranger les jouets du salon et de la chambre avant le goûter et le bain"].map(x => `<li><button class="kcard"><span class="k-emo">x</span><span class="k-txt"><b>${x}</b></span><span class="k-stars">*</span></button></li>`).join("") + "</ul>"); }); await wait(page, 200);
+      const m = await page.evaluate(() => { const o = [...document.querySelectorAll(".vlist .grow b"), ...document.querySelectorAll("#kt .k-txt b")].map(b => { const cs = getComputedStyle(b), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4; return { cl: cs.webkitLineClamp, disp: cs.display, lines: Math.round(b.getBoundingClientRect().height / lh), full: b.textContent.length > 20 && b.scrollWidth <= b.clientWidth + 1, ex: b.scrollWidth > b.clientWidth + 1 }; }); return { o, ov: [".vlist", "#kt"].filter(q => { const e = document.querySelector(q); return e.scrollWidth > e.clientWidth + 1; }).length }; });   // l'Aujourd'hui du parent (.rt) garde le nom entier : mot long non traité ici (R05-10, DT05)
+      ok(`R05-10 ${l} 320 px : « À valider » et carte de l'enfant, 3 lignes au plus, mot long coupé dans la colonne, pas de défilement horizontal de ces deux listes`, m.o.length === 4 && m.o.every(x => x.cl === "3" && x.lines <= 3 && !x.ex) && m.ov === 0, JSON.stringify(m)); await ctx.close(); } }
   // ?lang=qps : phrases nouvelles passent par le dictionnaire
   { const { page, ctx } = await T.open({ kids: 1, seen: true, q: "?lang=qps" }); await page.evaluate(() => A.newReward()); await wait(page, 150);
     const h = await page.textContent("#w-place-h"); ok("?lang=qps : aide du Lieu pseudo-localisée (aucun texte en dur)", h !== D.fr.field.noSensitive && h.length > 0, h);

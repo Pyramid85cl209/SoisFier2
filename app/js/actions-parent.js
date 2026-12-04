@@ -18,7 +18,7 @@ A.oneoffFrom = el => {
   S.form = { moment: r.moment, when: "le", type: r.is_bonus ? "bonus" : "oblig", tpl: tp ? tp.id : null };
   const seg = (group, opts, cur) => `<div class="seg" role="radiogroup">${opts.map(([k, l]) => `<button type="button" role="radio" aria-checked="${cur === k}" class="${cur === k ? "on" : ""}" data-act="seg" data-group="${group}" data-v="${k}">${l}</button>`).join("")}</div>`;
   openSheet(`<h2>${t("oneoff.for", { name: esc(c.name) })}</h2>
-    <label class="f">${t("form.name")}<input id="x-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("tpl.x.suitcase")}"></label>
+    <label class="f">${t("form.name")}<input id="x-title" maxlength="35" value="${esc(r.title)}" placeholder="${t("tpl.x.suitcase")}"></label>
     ${iconField("x-emoji", r.emoji, EMO_R)}
     <div class="f"><span>${t("oneoff.when")}</span>${seg("when", [["le", t("oneoff.on")], ["avant", t("oneoff.before")]], "le")}<input id="x-date" type="date" min="${td}" value="${td}" class="gap-t" aria-label="${t("oneoff.dateAria")}"></div>
     <div class="f"><span>${t("oneoff.type")}</span>${seg("type", [["bonus", t("oneoff.bonus")], ["oblig", t("oneoff.mandatory")]], S.form.type)}<small class="muted light">${t("oneoff.typeHelp")}</small></div>
@@ -29,6 +29,7 @@ A.oneoffFrom = el => {
 };
 A.saveOneoff = async () => {
   const title = $("#x-title").value.trim(), date = $("#x-date").value, td = todayISO(); if (!title) return fieldError($("#x-title"), t("routine.needName"));
+  if (title.length > 35) return fieldError($("#x-title"), t("routine.nameMax"));
   if (!date || date < td) return fieldError($("#x-date"), t("oneoff.needDate"));
   const row = { family_id: S.family.id, child_id: S.oneoffChild, kind: "oneoff", title, emoji: $("#x-emoji").value.trim() || "⭐", stars: +$("#x-stars").value,
     moment: $("#x-moment").value, is_bonus: S.form.type !== "oblig", start_day: S.form.when === "avant" ? td : date, end_day: date, days: [], position: 0 };
@@ -127,6 +128,7 @@ const REMIND_TIMES = (() => { const o = []; for (let h = 5; h < 24; h++) for (co
 A.saveRoutine = async el => {
   const title = $("#f-title").value.trim();
   if (!title) return fieldError($("#f-title"), t("routine.needName"));
+  if (title.length > 35) return fieldError($("#f-title"), t("routine.nameMax"));
   if (!S.form.days.length) return listError($("#f-days"), t("routine.needDay"));
   const row = { title, emoji: $("#f-emoji").value.trim() || "⭐", moment: S.form.moment, days: [...S.form.days].sort((a, b) => a - b),
     stars: +$("#f-stars").value, place: $("#f-place").value || null, timer_minutes: $("#f-timer").value ? +$("#f-timer").value : null, is_bonus: $("#f-bonus").checked };

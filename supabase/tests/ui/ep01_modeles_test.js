@@ -121,7 +121,7 @@ const PIN = { "sf:pinH": '{"s":"AA==","h":"AA==","i":1}' };
     await page.click("[data-act=quickStart]"); await page.click(`[data-act=quickAge][data-i="${i}"]`); await page.waitForTimeout(150);
     const txt = await page.locator("dialog").textContent();
     counts.push([await page.locator(".qr:checked").count(), await page.locator(".qw:checked").count(), await page.locator(".qr:not(:checked), .qw:not(:checked)").count(),
-      /Aider quelqu|Parler calmement|Écouter la première|Dire bonjour|prière|inspire|Dire merci pour un moment/.test(txt)].join("/"));
+      /Aider quelqu|Parler calmement|Écouter la première|Dire bonjour|[Pp]rière|inspire|Dire merci pour un moment/.test(txt)].join("/"));
   }
   ok("2.3 3-5 : 5 routines et 4 récompenses cochées ; 6-7 : 7 et 4 ; 8-10 : 8 et 4 ; jamais de Comportement ni de Spiritualité (R04-12 CA1)", counts.join(" ") === "5/4/0/false 7/4/0/false 8/4/0/false", counts.join(" "));
   await page.click("[data-act=quickStart]"); await page.click('[data-act=quickAge][data-i="1"]'); await page.waitForTimeout(150);

@@ -91,7 +91,7 @@ function routineForm(r) {
   const rt = r.remind_at ? String(r.remind_at).slice(0, 5) : "", prem = isPremium();
   openSheet(`<h2>${isNew ? t("routine.new") : t("routine.edit")}</h2>
     ${isNew ? forField(S.currentChild, "for-l") : ""}
-    <label class="f">${t("form.name")}<input id="f-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}" aria-describedby="f-title-h"></label>${fieldHelp("f-title", "field.noSensitive")}
+    <label class="f">${t("form.name")}<input id="f-title" maxlength="35" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}" aria-describedby="f-title-h"></label>${fieldHelp("f-title", "field.noSensitive")}
     ${iconField("f-emoji", r.emoji, EMO_R)}
     <div class="f"><span>${t("form.moment")}</span><div class="seg" role="radiogroup">${MOMENTS().map(([k, , sh, e]) => `<button type="button" role="radio" aria-checked="${r.moment === k}" class="${r.moment === k ? "on" : ""}" data-act="seg" data-group="moment" data-v="${k}">${ic(e)} ${sh}</button>`).join("")}</div></div>
     <div class="f"><span id="f-days-l">${t("form.days")}</span><div class="days" id="f-days" role="group" aria-labelledby="f-days-l">${weekOrder().map(d => `<button type="button" class="day ${r.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
