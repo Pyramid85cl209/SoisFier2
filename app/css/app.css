@@ -191,7 +191,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .k-emo{font-size:2.25rem;width:58px;height:58px;display:grid;place-items:center;background:var(--sunken);border-radius:var(--r-l);flex:none}
 .k-txt{flex:1;display:flex;flex-direction:column;min-width:0}
 .k-txt b{font-size:1.125rem}
-.vlist .grow b,.k-txt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}   /* nom coupé à 3 lignes (R05-10, ADR-75) ; le texte complet reste dans la page */
+.vlist .grow b,.k-txt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;unicode-bidi:plaintext}   /* nom coupé à 3 lignes (R05-10, ADR-75) ; le texte complet reste dans la page */
 .k-txt small{color:var(--muted)}
 .k-stars{font-size:0.875rem;white-space:nowrap}
 .k-pot{width:56px;height:56px;flex:none;border-radius:50%;border:4px solid var(--border);display:grid;place-items:center;font-size:1.75rem;font-weight:700;color:var(--on-success)}
