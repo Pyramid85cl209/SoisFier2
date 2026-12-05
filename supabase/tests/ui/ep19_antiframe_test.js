@@ -46,7 +46,7 @@ const HIDDEN = () => [...document.body.children].filter(e => !e.classList.contai
     await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
     for (const u of PAGES) { await p.goto("http://localhost:8097/" + u); const t = (await p.locator("body").innerText()).replace(/\s+/g, " ").trim();
       const l = await p.locator(".sf-nojs p").evaluateAll(es => es.map(e => [e.lang, e.dir, e.textContent]));
-      ok("sans JavaScript " + u + " : seulement le message, 3 lignes (fr, ar rtl, en)", t === MSG.join(" ") && l.length === 3 && l[0][0] === "fr" && l[1][0] === "ar" && l[1][1] === "rtl" && l[2][0] === "en" && l.every((x, i) => x[2] === MSG[i]), t.slice(0, 60));
+      ok("sans JavaScript " + u + " : seulement le message, 3 lignes (fr ltr, ar rtl, en ltr, A6)", t === MSG.join(" ") && l.length === 3 && l[0][0] === "fr" && l[1][0] === "ar" && l[1][1] === "rtl" && l[2][0] === "en" && l.every((x, i) => x[2] === MSG[i]) && l[0][1] === "ltr" && l[2][1] === "ltr", t.slice(0, 60));
       ok("sans JavaScript " + u + " : pas de débordement à 320 px", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth).catch(() => true)); }
     await p.keyboard.press("Tab"); await c.close(); }
   // 4. Application hors ligne après mise à jour : le service worker garde la feuille et le script

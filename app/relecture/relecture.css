@@ -38,3 +38,5 @@
 .rv-more{display:block;margin:var(--sp-4) auto}
 .rv-filters .f input,.rv-filters .f select{width:100%;min-width:0}
 .rv a{color:var(--link)}
+/* État actif des filtres de statut : même règle que .seg button.on (puces du profil), portée par aria-pressed (F13-05 CA8) */
+.rv .seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);font-weight:700}

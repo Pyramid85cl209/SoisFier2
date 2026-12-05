@@ -150,6 +150,12 @@ async def main():
         bg = await b1.evaluate("e=>getComputedStyle(e).backgroundColor"); tr = await other.evaluate("e=>getComputedStyle(e).backgroundColor")
         check(f"après rechargement, carte {'validée' if badge == 'ok' else 'corrigée'} : « {btn} » aria-pressed=true avec fond, l'autre false sans fond",
               await b1.get_attribute("aria-pressed") == "true" and await other.get_attribute("aria-pressed") == "false" and bg != "rgba(0, 0, 0, 0)" and tr == "rgba(0, 0, 0, 0)", f"{bg} / {tr}")
+    # A5 : l'état actif des filtres se voit (fond et graisse distincts, contraste de l'indicateur d'au moins 3:1)
+    def lum(c): v = [int(n) / 255 for n in re.findall(r"\d+", c)[:3]]; v = [t / 12.92 if t <= .03928 else ((t + .055) / 1.055) ** 2.4 for t in v]; return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    stl = await d.eval_on_selector_all(".seg button", "b=>b.map(x=>[x.getAttribute('aria-pressed'), getComputedStyle(x).backgroundColor, getComputedStyle(x).fontWeight])")
+    on = [x for x in stl if x[0] == "true"][0]; offs = [x for x in stl if x[0] == "false"]
+    ratio = (max(lum(on[1]), lum(offs[0][1])) + .05) / (min(lum(on[1]), lum(offs[0][1])) + .05)
+    check("filtres : l'état actif se voit (fond et graisse distincts, contraste ≥ 3:1)", all(on[1] != o[1] and on[2] != o[2] for o in offs) and ratio >= 3, f"{on} / {offs[0]} ratio={ratio:.1f}")
     await d.get_by_role("button", name="À relire", exact=True).click()
     # 6. texte modifié depuis la relecture : une ligne du serveur dont reviewed ≠ texte courant
     k = next(r for r in srv.rows.values() if r["kind"] == "reminder" and r["status"] == "validated"); k["reviewed"] = "ancien texte"
@@ -163,6 +169,9 @@ async def main():
     for scheme in ("light", "dark"):
         c3, e = await new(scheme, 320, 700); await e.goto(url); await e.wait_for_selector(".rv-card")
         check(f"320 px {scheme} : pas de défilement horizontal", await e.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        stl = await e.eval_on_selector_all(".seg button", "b=>b.map(x=>[x.getAttribute('aria-pressed'), getComputedStyle(x).backgroundColor, getComputedStyle(x).fontWeight])")
+        on = [q for q in stl if q[0] == "true"][0]; off = [q for q in stl if q[0] == "false"][0]
+        rt = (max(lum(on[1]), lum(off[1])) + .05) / (min(lum(on[1]), lum(off[1])) + .05); check(f"{scheme} : filtre actif visible, contraste {rt:.1f}:1 (≥ 3:1)", on[1] != off[1] and on[2] != off[2] and rt >= 3)
         if scheme == "dark": await e.screenshot(path=f"{OUT}/relecture-320-sombre.png")
         await e.evaluate("document.querySelector('.rv-card').scrollIntoView()"); await e.screenshot(path=f"{OUT}/relecture-320-{scheme}-carte.png")
         small = await e.evaluate("[...document.querySelectorAll('.rv-card button')].filter(b=>b.getBoundingClientRect().height<44).length"); check(f"{scheme} : boutons Valider et Corriger de 44 px", small == 0)

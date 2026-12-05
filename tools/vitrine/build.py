@@ -135,7 +135,7 @@ def page(lg):
 <link rel="stylesheet" href="{here}style.css">
 </head>
 <body>
-<noscript class="sf-nojs"><p lang="fr">Cette page a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p><p lang="ar" dir="rtl">تحتاج هذه الصفحة إلى JavaScript. فعِّلوه في متصفحكم، ثم أعيدوا تحميل الصفحة.</p><p lang="en">This page needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
+<noscript class="sf-nojs"><p lang="fr" dir="ltr">Cette page a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p><p lang="ar" dir="rtl">تحتاج هذه الصفحة إلى JavaScript. فعِّلوه في متصفحكم، ثم أعيدوا تحميل الصفحة.</p><p lang="en" dir="ltr">This page needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="{up}icons/app.svg" alt="" width="32" height="32">{t["name"]} <span class="pill">{t["beta"]}</span></a>
