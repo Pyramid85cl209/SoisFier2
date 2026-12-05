@@ -143,7 +143,7 @@ async def main():
     check("autre appareil : statuts retrouvés", rel >= 5, cnt)
     # F13-05 CA8 : états annoncés et visibles après rendu depuis la base (aria-pressed toujours écrit en « true » / « false »)
     seg = await d.eval_on_selector_all(".seg button", "b=>b.map(x=>x.getAttribute('aria-pressed'))")
-    check("filtres : aria-pressed écrit sur chacun, un seul « true »", sorted(seg) == ["false", "false", "false", "true"], str(seg))
+    check("filtres : aria-pressed écrit sur chacun, un seul « true »", sorted(map(str, seg)) == ["false", "false", "false", "true"], str(seg))
     for badge, btn, flt in (("ok", "Valider", "Validées"), ("fix", "Corriger", "Corrigées")):
         await d.get_by_role("button", name=flt, exact=True).click(); await d.wait_for_selector(".rv-card")
         cd = d.locator(f".rv-card:has(.rv-badge.{badge})").first; b1 = cd.get_by_role("button", name=btn); other = cd.get_by_role("button", name="Corriger" if btn == "Valider" else "Valider")
