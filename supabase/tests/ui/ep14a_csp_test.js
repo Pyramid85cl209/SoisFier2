@@ -8,7 +8,7 @@ const read = f => fs.readFileSync(path.join(SITE, f), "utf8");
     const h = read(f);
     ok(f + " : balise CSP (script et style limités au site, pas d'unsafe-inline)", /http-equiv="Content-Security-Policy"[^>]*script-src 'self'[^>]*style-src 'self'/.test(h) && !/unsafe-inline/.test(h));
     ok(f + " : ni style en ligne, ni script en ligne, ni gestionnaire d'événement", !/ style="/.test(h) && !/<style[ >]/.test(h) && !/<script>/.test(h) && !/ on[a-z]+="/.test(h));
-    ok(f + " : anti-incrustation avant le reste, repère de provenance réduit", /<script src="[^"]*antiframe\.js"><\/script>/.test(h) && /name="referrer"/.test(h));
+    ok(f + " : anti-incrustation (feuille puis script, ADR-81) avant le reste, message sans JavaScript en tête de <body>, repère de provenance réduit", /name="referrer"[^>]*>\s*<link rel="stylesheet" href="[^"]*antiframe-2\.css">\s*<script src="[^"]*antiframe-2\.js"><\/script>/.test(h) && !/antiframe\.js/.test(h) && /<body[^>]*>\s*<noscript class="sf-nojs">/.test(h) && /name="referrer"/.test(h));
   }
   ok("app : connect-src limité au projet Supabase (adresse injectée au déploiement), rien d'autre", /connect-src 'self' __SUPABASE_URL__;/.test(read("app/index.html")));
   const sw = read("app/sw.js");

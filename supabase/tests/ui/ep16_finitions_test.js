@@ -25,7 +25,7 @@ const KEYS = ["LS_PIN"];
   ok("ADR-71 : devicesQuery ne lit plus child_id de child_devices", !/select\("id,child_id/.test(dq) && !/\bd\.child_id\b/.test(dq) && !/\bd\.child_id\b/.test(src("parent.js") + src("actions-parent.js")));
   const sql = T.fs.readFileSync(T.SITE + "/supabase/migrations/20261204105812_ep16_offre_appareils.sql", "utf8");
   ok("migration d'ajout : ni drop ni delete de données (hors les delete existants de child_pair)", !/\bdrop\b/i.test(sql.replace(/--.*$/gm, "")) && !/delete\s+from\s+public\.(families|children|child_devices)\s*;?\s*$/im.test(sql));
-  ok("v37 : CACHE incrémenté (EP-19, depuis v36.3)", /const CACHE = "soisfier-v37"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
+  ok("v37.1 : CACHE incrémenté (EP-19, depuis v36.3)", /const CACHE = "soisfier-v37\.1"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
   for (const [l, p] of [["fr", "index.html"], ["en", "en/index.html"], ["ar", "ar/index.html"]]) {
     const h = T.fs.readFileSync(T.SITE + "/guide/" + p, "utf8"), part7 = h.slice(h.indexOf('id="premium"')).replace(/ data-r="[^"]*"/g, "");   // EP-19 : repères data-r ignorés
     const phrase = { fr: "Le Premium sera bientôt disponible.", en: "Premium will be available soon.", ar: "سنتيح بريميوم قريبًا." }[l];

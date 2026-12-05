@@ -120,7 +120,8 @@ def page(lg):
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="{here}antiframe.js"></script>
+<link rel="stylesheet" href="{here}antiframe-2.css">
+<script src="{here}antiframe-2.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(t["title"])}</title>
 <meta name="description" content="{html.escape(t["desc"])}">
@@ -134,6 +135,7 @@ def page(lg):
 <link rel="stylesheet" href="{here}style.css">
 </head>
 <body>
+<noscript class="sf-nojs"><p lang="fr">Cette page a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p><p lang="ar" dir="rtl">تحتاج هذه الصفحة إلى JavaScript. فعِّلوه في متصفحكم، ثم أعيدوا تحميل الصفحة.</p><p lang="en">This page needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="{up}icons/app.svg" alt="" width="32" height="32">{t["name"]} <span class="pill">{t["beta"]}</span></a>
@@ -220,4 +222,5 @@ open(os.path.join(VROOT, "style.css"), "w", encoding="utf-8").write(CSS)
 open(os.path.join(VROOT, "vitrine.js"), "w", encoding="utf-8").write("""// Ferme le menu de langue au clic à l'extérieur
 document.addEventListener("click", e => { const m = document.querySelector(".lang-menu"); if (m && m.open && !m.contains(e.target)) m.open = false; });
 """)
-open(os.path.join(VROOT, "antiframe.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, "app", "js", "antiframe.js"), encoding="utf-8").read())
+for nom, dossier in (("antiframe-2.js", "js"), ("antiframe-2.css", "css")):   # EP-19 v37.1 (ADR-81)
+    open(os.path.join(VROOT, nom), "w", encoding="utf-8").write(open(os.path.join(ROOT, "app", dossier, nom), encoding="utf-8").read())
