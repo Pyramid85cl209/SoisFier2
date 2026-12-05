@@ -21,4 +21,6 @@ async def main():
             await p.click("#menu"); await p.wait_for_timeout(300); await p.screenshot(path=f"/tmp/sf-guide-raw/check-{LG}-menu.png")
         await c.close()
     await b.close(); await pw.stop(); print("OK" if ok else "À CORRIGER")
+import blocs   # EP-19 : mêmes repères data-r dans les trois pages
+if blocs.main(): sys.exit(1)
 asyncio.run(main())

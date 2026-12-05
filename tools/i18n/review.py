@@ -6,15 +6,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 def load(lg):   # textes de l'app (fr, xx) et serveur [{"type","n","fr","xx"}], communs à review.py et review_page.py
     fr = json.load(open(f"{ROOT}/app/i18n/fr.json", encoding="utf-8")); xx = json.load(open(f"{ROOT}/app/i18n/{lg}.json", encoding="utf-8"))
     return fr, xx, json.load(open(f"{ROOT}/tools/i18n/work/{lg}/serveur.json", encoding="utf-8"))
-SCREEN = {"common": "Général", "days": "Jours", "day": "Jours", "week": "Semaine et fuseau", "moment": "Moments de la journée", "places": "Lieux",
-  "emoGroup": "Choix d'icônes", "err": "Messages d'erreur", "error": "Messages d'erreur", "srv": "Messages d'erreur", "garden": "Jardin",
-  "oneoff": "Routines exceptionnelles", "tpl": "Modèles", "badge": "Badges", "tier": "Niveaux de récompenses", "effort": "Récompenses",
-  "reward": "Récompenses", "help": "Général", "btn": "Boutons", "auth": "Connexion", "pair": "Téléphone de l'enfant", "device": "Téléphone de l'enfant",
-  "onboard": "Inscription", "relations": "Membres", "member": "Membres", "role": "Membres", "sep": "Général", "offline": "Général", "nav": "Général",
-  "meta": "Général", "dialog": "Général", "tab": "Onglets parent", "parent": "Parent : aujourd'hui", "child": "Enfants", "routine": "Routines",
-  "validate": "Validation", "family": "Famille", "pause": "Pauses", "push": "Rappels", "print": "Impression", "pin": "Code parent",
-  "backup": "Sauvegarde", "account": "Compte", "malus": "Étoiles cassées", "ctab": "Mode enfant", "kid": "Mode enfant", "bloom": "Mode enfant",
-  "timer": "Mode enfant", "form": "Formulaires", "lang": "Langue"}
+# Regroupement des clés par écran : app/relecture/ecrans.json (aussi lu par la page de relecture, EP-19)
+SCREEN = json.load(open(f"{ROOT}/app/relecture/ecrans.json", encoding="utf-8"))["ecrans"]
 PL = {"zero", "one", "two", "few", "many", "other"}
 def rows(f, x, p=""):
     if isinstance(x, dict) and x and set(x) <= PL and not isinstance(f, dict): f = {"other": f}

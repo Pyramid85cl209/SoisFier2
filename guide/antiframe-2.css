@@ -1,0 +1,6 @@
+/* EP-19 v37.1 (ADR-81, remplace antiframe.js) : tout le contenu de la page est masqué, sauf au premier niveau (antiframe-2.js ajoute sf-top à <html>) ; une balise CSP ne permet pas frame-ancestors.
+   .sf-nojs : message sans JavaScript (R15-07), seul visible quand le script ne s'exécute pas. Aucun style en ligne. */
+html:not(.sf-top) > body > :not(.sf-nojs){display:none !important}
+.sf-nojs{display:block;padding:16px;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg,#FFF8E5);color:var(--text,#2B1F3D)}
+.sf-nojs p{margin:0 0 8px}
+@media (prefers-color-scheme: dark){.sf-nojs{background:var(--bg,#1A1426);color:var(--text,#FBF4E6)}}

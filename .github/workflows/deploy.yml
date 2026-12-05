@@ -60,6 +60,15 @@ jobs:
             else
               rsync -a --exclude .git --exclude .github --exclude supabase --exclude tools --exclude README.md --exclude _apercu_src --exclude _site "$src/" "$out/"
             fi
+            # Page de relecture (EP-19) : une page par langue publiée (fr exclu : langue source) ; ar/ et en/ sont versionnées, les autres langues reprennent la page d'ar/.
+            # rappels.json vient toujours de la fonction Edge (source unique des textes des rappels, ADR-77).
+            if [ -f "$out/relecture/ar/index.html" ]; then
+              for f in "$out"/i18n/*.json; do
+                lg=$(basename "$f" .json); [ "$lg" = fr ] && continue
+                [ -f "$out/relecture/$lg/index.html" ] || { mkdir -p "$out/relecture/$lg"; cp "$out/relecture/ar/index.html" "$out/relecture/$lg/index.html"; }
+              done
+              if [ -f "$src/supabase/functions/send-reminders/textes.json" ]; then cp "$src/supabase/functions/send-reminders/textes.json" "$out/relecture/rappels.json"; fi
+            fi
             grep -rl "__SUPABASE_" "$out" --include=*.js --include=*.html | xargs -r sed -i "s|__SUPABASE_URL__|${SUPABASE_URL}|; s|__SUPABASE_KEY__|${SUPABASE_KEY}|"
           }
           build . _site

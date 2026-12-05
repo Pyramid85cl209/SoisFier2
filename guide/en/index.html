@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="../antiframe.js"></script>
+<link rel="stylesheet" href="../antiframe-2.css">
+<script src="../antiframe-2.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gentle Seed user guide</title>
 <meta name="description" content="The complete Gentle Seed user guide: installation, routines, rewards, broken stars, members, daily use, the child&#x27;s side and settings.">
@@ -15,6 +16,7 @@
 
 </head>
 <body>
+<noscript class="sf-nojs"><p lang="fr" dir="ltr">Cette page a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p><p lang="ar" dir="rtl">تحتاج هذه الصفحة إلى JavaScript. فعِّلوه في متصفحكم، ثم أعيدوا تحميل الصفحة.</p><p lang="en" dir="ltr">This page needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
 <header class="bar">
   <button class="btn menu-btn" id="menu" aria-expanded="false" aria-controls="toc">☰ Contents</button>
   <img class="logo" src="../../icons/app.svg" alt="" width="28" height="28">
@@ -26,779 +28,779 @@
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents" data-none="No results." data-one="1 result" data-many="{n} results" data-open="Expand" data-close="Collapse"><form class="gsearch" id="gsearch" role="search"><label for="gq">Search the guide</label><input id="gq" type="search" autocomplete="off" enterkeyhint="search"><p class="gstat" id="gstat" role="status" aria-live="polite"></p><ul class="gres" id="gres"></ul></form><ol><li><a href="#p0" class="p"><span class="num"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f33b"/></svg></span>Introduction</a><ul><li><a href="#p0-why">Why it works</a></li><li><a href="#p0-principles">The principles</a></li><li><a href="#rename">The app has a new name</a></li></ul></li><li><a href="#p1" class="p"><span class="num">1</span>Installation and account</a><ul><li><a href="#p1-before">Before you start</a></li><li><a href="#p1-home">The home screen</a></li><li><a href="#p1-lang">Choosing the language</a></li><li><a href="#p1-install">Step 1: install the app</a></li><li><a href="#p1-account">Step 2: create your account</a></li><li><a href="#p1-family">Step 3: create or join your family</a></li><li><a href="#p1-first">Step 4: first settings</a></li><li><a href="#p1-problems">If something goes wrong</a></li></ul></li><li><a href="#p2a" class="p"><span class="num">2a</span>The Family page and the first child</a><ul><li><a href="#p2a-page">The Family page</a></li><li><a href="#p2a-child">Step 1: add a child</a></li><li><a href="#p2a-routines">Step 2: choose their first routines</a></li><li><a href="#p2a-next">What next</a></li></ul></li><li><a href="#p2b" class="p"><span class="num">2b</span>Routines</a><ul><li><a href="#p2b-tab">The Routines tab</a></li><li><a href="#p2b-more">Adding more templates</a></li><li><a href="#p2b-create">Creating a routine</a></li><li><a href="#p2b-edit">Editing or deleting a routine</a></li><li><a href="#p2b-oneoff">Adding a one-off routine</a></li><li><a href="#p2b-print">Printing the week</a></li><li><a href="#p2b-report">Scanning the sheet or transferring the week (Premium)</a></li><li><a href="#p2b-today">The result in the Today tab</a></li></ul></li><li><a href="#p2c" class="p"><span class="num">2c</span>Rewards and history</a><ul><li><a href="#p2c-tab">The Rewards tab</a></li><li><a href="#p2c-catalog">Choosing from the catalogue</a></li><li><a href="#p2c-create">Creating a reward or an event</a></li><li><a href="#p2c-history">The History tab</a></li><li><a href="#p2c-malus">Broken stars</a></li></ul></li><li><a href="#p2d" class="p"><span class="num">2d</span>Members and the child's phone</a><ul><li><a href="#p2d-invite">Inviting a member</a></li><li><a href="#p2d-join">For the invited person: joining the family</a></li><li><a href="#p2d-members">Editing or removing a member</a></li><li><a href="#p2d-device">Connecting the child's phone</a></li><li><a href="#p2d-childmode">Child mode on your phone</a></li><li><a href="#p2d-editchild">Editing a child</a></li></ul></li><li><a href="#p3" class="p"><span class="num">3</span>A parent's daily routine</a><ul><li><a href="#p3-today">The Today screen</a></li><li><a href="#p3-validate">Ticking and approving routines</a></li><li><a href="#p3-redeem">Exchanging a reward</a></li><li><a href="#p3-pause-day">A day on a break</a></li></ul></li><li><a href="#p4" class="p"><span class="num">4</span>The child's side</a><ul><li><a href="#p4-routines">My routines</a></li><li><a href="#p4-pause-day">A break day</a></li><li><a href="#p4-timer">The timer challenge</a></li><li><a href="#p4-gifts">Rewards on the child's side</a></li><li><a href="#p4-garden">My garden</a></li><li><a href="#p4-reminders">My reminders</a></li><li><a href="#p4-badges">Badges</a></li></ul></li><li><a href="#p5" class="p"><span class="num">5</span>Settings</a><ul><li><a href="#p5-week">Week and time zone</a></li><li><a href="#p5-auto">Automatic approval after midnight</a></li><li><a href="#p5-push">Reminders</a></li><li><a href="#p5-account">Parent code, backup and account</a></li></ul></li><li><a href="#p6" class="p"><span class="num">6</span>Holidays and breaks</a><ul><li><a href="#p6-why">Break or holiday mode?</a></li><li><a href="#p6-pause">Scheduling a break</a></li><li><a href="#p6-edit-pause">Editing or stopping a break</a></li><li><a href="#p6-schedule">Scheduling holiday mode</a></li><li><a href="#p6-settings">Setting the routines</a></li><li><a href="#p6-during">During the holidays</a></li><li><a href="#p6-stop">Editing or stopping holidays</a></li></ul></li><li><a href="#premium" class="p"><span class="num">7</span>Free and Premium</a><ul><li><a href="#p7-nothing-is-lost">Nothing is lost</a></li><li><a href="#p7-on-the-childs-side">On the child's side</a></li><li><a href="#p7-my-plan">My plan</a></li></ul></li></ol></nav>
   <main id="haut">
-<section class="part" id="p0"><h2><span class="num"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f33b"/></svg></span> Introduction</h2>
-<p class="tagline">Fewer meltdowns, more flowers</p>
+<section class="part" id="p0"><h2 data-r="p0-1"><span class="num"><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#1f33b"/></svg></span> Introduction</h2>
+<p data-r="p0-2" class="tagline">Fewer meltdowns, more flowers</p>
 <div class="lead">
-<p><strong>Welcome to Gentle Seed.</strong> Gentle Seed helps your family build everyday routines: brushing teeth, packing the school bag, going to bed on time. Your child ticks off what they've done, an adult approves it, and their efforts become visible: stars, a growing flower, and rewards they look forward to.</p>
+<p data-r="p0-3"><strong>Welcome to Gentle Seed.</strong> Gentle Seed helps your family build everyday routines: brushing teeth, packing the school bag, going to bed on time. Your child ticks off what they've done, an adult approves it, and their efforts become visible: stars, a growing flower, and rewards they look forward to.</p>
 </div>
-<h3 id="p0-why">Why it works</h3>
+<h3 data-r="p0-4" id="p0-why">Why it works</h3>
 <ul>
-<li><strong>Your child sees their progress</strong>: every good day makes their flower grow.</li>
-<li><strong>They learn patience and saving</strong>: their stars are exchanged for rewards, big or small.</li>
-<li><strong>The adults speak with one voice</strong>: parents, grandparents or a nanny follow and approve the same routines.</li>
+<li data-r="p0-5"><strong>Your child sees their progress</strong>: every good day makes their flower grow.</li>
+<li data-r="p0-6"><strong>They learn patience and saving</strong>: their stars are exchanged for rewards, big or small.</li>
+<li data-r="p0-7"><strong>The adults speak with one voice</strong>: parents, grandparents or a nanny follow and approve the same routines.</li>
 </ul>
-<h3 id="p0-principles">The principles</h3>
+<h3 data-r="p0-8" id="p0-principles">The principles</h3>
 <ol>
-<li><strong>An adult approves.</strong> A star only counts once it is approved. By default, what the child ticks is approved after midnight unless it has been declined (<a href="#p3">part 3</a>).</li>
-<li><strong>No need to be perfect.</strong> A good day means at least 75% of the day's stars.</li>
-<li><strong>One flower per fortnight</strong>, more beautiful with each good day. The flowers make a flower bed each season and a garden each school year (<a href="#p4">part 4</a>).</li>
-<li><strong>Rewards that fit the child.</strong> Their price follows each child's pace (<a href="#p2c">part 2c</a>).</li>
-<li><strong>The unexpected isn't penalised.</strong> Holiday or rest: schedule a break, and those days are neutral (<a href="#p6-pause">part 6</a>).</li>
-<li><strong>Broken stars stay rare.</strong> For parents only, 3 stars at most, with no effect on the flower or the badges (<a href="#p2c-malus">part 2c</a>).</li>
-<li><strong>The child's phone doesn't need an account.</strong> A code given by a parent is enough (<a href="#p2d-device">part 2d</a>).</li>
+<li data-r="p0-9"><strong>An adult approves.</strong> A star only counts once it is approved. By default, what the child ticks is approved after midnight unless it has been declined (<a href="#p3">part 3</a>).</li>
+<li data-r="p0-10"><strong>No need to be perfect.</strong> A good day means at least 75% of the day's stars.</li>
+<li data-r="p0-11"><strong>One flower per fortnight</strong>, more beautiful with each good day. The flowers make a flower bed each season and a garden each school year (<a href="#p4">part 4</a>).</li>
+<li data-r="p0-12"><strong>Rewards that fit the child.</strong> Their price follows each child's pace (<a href="#p2c">part 2c</a>).</li>
+<li data-r="p0-13"><strong>The unexpected isn't penalised.</strong> Holiday or rest: schedule a break, and those days are neutral (<a href="#p6-pause">part 6</a>).</li>
+<li data-r="p0-14"><strong>Broken stars stay rare.</strong> For parents only, 3 stars at most, with no effect on the flower or the badges (<a href="#p2c-malus">part 2c</a>).</li>
+<li data-r="p0-15"><strong>The child's phone doesn't need an account.</strong> A code given by a parent is enough (<a href="#p2d-device">part 2d</a>).</li>
 </ol>
-<p>To get started, follow parts <a href="#p1">1</a>, <a href="#p2a">2a</a> and <a href="#p2b">2b</a> in order. Read the others when you need them. Tap any screenshot to enlarge it.</p>
+<p data-r="p0-16">To get started, follow parts <a href="#p1">1</a>, <a href="#p2a">2a</a> and <a href="#p2b">2b</a> in order. Read the others when you need them. Tap any screenshot to enlarge it.</p>
 <p class="note">This English translation is being reviewed. In the screenshots, the week starts on Monday, the weekend is Saturday and Sunday, and all data is fictitious.</p>
-<h3 id="rename">The app has a new name</h3>
-<p>SoisFier is now called <strong>Gentle Seed</strong>. The site address stays the same, and your account, routines and reminders are untouched, so there is nothing to redo.</p>
+<h3 data-r="p0-18" id="rename">The app has a new name</h3>
+<p data-r="p0-19">SoisFier is now called <strong>Gentle Seed</strong>. The site address stays the same, and your account, routines and reminders are untouched, so there is nothing to redo.</p>
 <ul>
-<li><strong>Android</strong>: the name and icon change by themselves within a few days, when Chrome updates the app.</li>
-<li><strong>iPhone</strong>: the name and icon on the home screen stay the old ones, and reminders may also show the old icon.</li>
+<li data-r="p0-20"><strong>Android</strong>: the name and icon change by themselves within a few days, when Chrome updates the app.</li>
+<li data-r="p0-21"><strong>iPhone</strong>: the name and icon on the home screen stay the old ones, and reminders may also show the old icon.</li>
 </ul>
-<p>On iPhone, do not delete the icon to add it again: you would have to sign in again and link your child's phone again with a new code.</p>
+<p data-r="p0-22">On iPhone, do not delete the icon to add it again: you would have to sign in again and link your child's phone again with a new code.</p>
 </section>
 
-<section class="part" id="p1"><h2><span class="num">1</span> Installation and account</h2>
-<p>This part installs Gentle Seed on an Android phone and creates a parent's account, in about 10 minutes.</p>
-<h3 id="p1-before">Before you start</h3>
+<section class="part" id="p1"><h2 data-r="p1-1"><span class="num">1</span> Installation and account</h2>
+<p data-r="p1-2">This part installs Gentle Seed on an Android phone and creates a parent's account, in about 10 minutes.</p>
+<h3 data-r="p1-3" id="p1-before">Before you start</h3>
 <ul>
-<li>An Android phone with Chrome.</li>
-<li>An e-mail address you can open on this phone.</li>
-<li>The app's address: https://pyramid85cl209.github.io/SoisFier2/</li>
-<li>To join an existing family: the 6-character invitation code given by a parent.</li>
+<li data-r="p1-4">An Android phone with Chrome.</li>
+<li data-r="p1-5">An e-mail address you can open on this phone.</li>
+<li data-r="p1-6">The app's address: https://pyramid85cl209.github.io/SoisFier2/</li>
+<li data-r="p1-7">To join an existing family: the 6-character invitation code given by a parent.</li>
 </ul>
-<p>The first time you open the app, a four-screen introduction, “How to get started”, explains the first steps: adding your child, letting them tick, approving, watching their flower grow. It appears once, after you create or join a family. To see it again: <a href="../../?intro=1">Show the introduction</a>.</p>
-<h3 id="p1-home">The home screen</h3>
-<p>The home screen has everything you need to get started: sign in, create an account, connect a child's phone or install the app.</p>
-<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="Gentle Seed&#x27;s home screen, with numbered areas" width="660" height="1513" loading="lazy" decoding="async"></a><figcaption>Gentle Seed&#x27;s home screen, with numbered areas</figcaption></figure>
+<p data-r="p1-8">The first time you open the app, a four-screen introduction, “How to get started”, explains the first steps: adding your child, letting them tick, approving, watching their flower grow. It appears once, after you create or join a family. To see it again: <a href="../../?intro=1">Show the introduction</a>.</p>
+<h3 data-r="p1-9" id="p1-home">The home screen</h3>
+<p data-r="p1-10">The home screen has everything you need to get started: sign in, create an account, connect a child's phone or install the app.</p>
+<figure><a href="img/m1.jpg" target="_blank" rel="noopener"><img src="img/m1.jpg" alt="Gentle Seed&#x27;s home screen, with numbered areas" width="660" height="1513" loading="lazy" decoding="async"></a><figcaption data-r="p1-11">Gentle Seed&#x27;s home screen, with numbered areas</figcaption></figure>
 <ol>
-<li><strong>Sign in / Create an account</strong>: switches between the two forms.</li>
-<li><strong>E-mail and password</strong>: the parent's login details.</li>
-<li><strong>Sign in</strong>: opens the parent area.</li>
-<li><strong>Forgotten password</strong>: sends a reset link to the address entered.</li>
-<li><strong>I have a child code</strong>: only on the child's phone (see step 4).</li>
-<li><strong>Install the app on this phone</strong>: adds Gentle Seed to the phone's home screen.</li>
+<li data-r="p1-12"><strong>Sign in / Create an account</strong>: switches between the two forms.</li>
+<li data-r="p1-13"><strong>E-mail and password</strong>: the parent's login details.</li>
+<li data-r="p1-14"><strong>Sign in</strong>: opens the parent area.</li>
+<li data-r="p1-15"><strong>Forgotten password</strong>: sends a reset link to the address entered.</li>
+<li data-r="p1-16"><strong>I have a child code</strong>: only on the child's phone (see step 4).</li>
+<li data-r="p1-17"><strong>Install the app on this phone</strong>: adds Gentle Seed to the phone's home screen.</li>
 <li><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg> Language</strong>: chooses the app's language on this device (see below).</li>
 </ol>
-<h3 id="p1-lang">Choosing the language</h3>
-<p>On the adult side, the <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg> button is at the top of every screen, next to the “?”. On the screen where the child code is entered it stands alone; in child mode it is next to the padlock. The chosen language applies immediately, on this device only, and is also used for the reminders it receives. Each family member, and the child's phone, can use a different language.</p>
-<figure><a href="img/l1.jpg" target="_blank" rel="noopener"><img src="img/l1.jpg" alt="The language button, then choosing the language" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The language button, then choosing the language</figcaption></figure>
-<h3 id="p1-install">Step 1: install the app</h3>
-<p>Once installed, Gentle Seed opens like an app, without an address bar.</p>
+<h3 data-r="p1-19" id="p1-lang">Choosing the language</h3>
+<p data-r="p1-20">On the adult side, the <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg> button is at the top of every screen, next to the “?”. On the screen where the child code is entered it stands alone; in child mode it is next to the padlock. The chosen language applies immediately, on this device only, and is also used for the reminders it receives. Each family member, and the child's phone, can use a different language.</p>
+<figure><a href="img/l1.jpg" target="_blank" rel="noopener"><img src="img/l1.jpg" alt="The language button, then choosing the language" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p1-21">The language button, then choosing the language</figcaption></figure>
+<h3 data-r="p1-22" id="p1-install">Step 1: install the app</h3>
+<p data-r="p1-23">Once installed, Gentle Seed opens like an app, without an address bar.</p>
 <ol>
-<li>Open https://pyramid85cl209.github.io/SoisFier2/ in <strong>Chrome</strong>.</li>
-<li>At the bottom of the home screen, tap <strong>Install the app on this phone</strong> (6). If the button doesn't appear: Chrome's ⋮ menu, then <strong>Add to home screen</strong>.</li>
-<li>In the window that opens, tap <strong>Install</strong>.</li>
-<li>The Gentle Seed icon appears on the phone's home screen. Open it: that's the one to use from now on.</li>
+<li data-r="p1-24">Open https://pyramid85cl209.github.io/SoisFier2/ in <strong>Chrome</strong>.</li>
+<li data-r="p1-25">At the bottom of the home screen, tap <strong>Install the app on this phone</strong> (6). If the button doesn't appear: Chrome's ⋮ menu, then <strong>Add to home screen</strong>.</li>
+<li data-r="p1-26">In the window that opens, tap <strong>Install</strong>.</li>
+<li data-r="p1-27">The Gentle Seed icon appears on the phone's home screen. Open it: that's the one to use from now on.</li>
 </ol>
-<figure><a href="../img/m2.jpg" target="_blank" rel="noopener"><img src="../img/m2.jpg" alt="Installing from Chrome, then the icon on the home screen (screenshot in French)" width="1270" height="1386" loading="lazy" decoding="async"></a><figcaption>Installing from Chrome, then the icon on the home screen (screenshot in French)</figcaption></figure>
-<h3 id="p1-account">Step 2: create your account</h3>
-<p>Each adult has their own account, with their own e-mail. An account is created only once.</p>
+<figure><a href="../img/m2.jpg" target="_blank" rel="noopener"><img src="../img/m2.jpg" alt="Installing from Chrome, then the icon on the home screen (screenshot in French)" width="1270" height="1386" loading="lazy" decoding="async"></a><figcaption data-r="p1-28">Installing from Chrome, then the icon on the home screen (screenshot in French)</figcaption></figure>
+<h3 data-r="p1-29" id="p1-account">Step 2: create your account</h3>
+<p data-r="p1-30">Each adult has their own account, with their own e-mail. An account is created only once.</p>
 <ol>
-<li>Tap the <strong>Create an account</strong> tab (1).</li>
-<li>Enter your <strong>first name</strong> (2), your <strong>e-mail</strong> (3) and a <strong>password</strong> of at least 6 characters (4).</li>
-<li>Tap <strong>Create my account</strong> (5). The “Check your inbox” message appears: tap <strong>Got it</strong>.</li>
-<li>Open the <strong>“Confirm your email address”</strong> e-mail sent by Supabase Auth and tap the <strong>Confirm email address</strong> link.</li>
-<li>Go back to Gentle Seed, <strong>Sign in</strong> tab, and sign in with your e-mail and password.</li>
+<li data-r="p1-31">Tap the <strong>Create an account</strong> tab (1).</li>
+<li data-r="p1-32">Enter your <strong>first name</strong> (2), your <strong>e-mail</strong> (3) and a <strong>password</strong> of at least 6 characters (4).</li>
+<li data-r="p1-33">Tap <strong>Create my account</strong> (5). The “Check your inbox” message appears: tap <strong>Got it</strong>.</li>
+<li data-r="p1-34">Open the <strong>“Confirm your email address”</strong> e-mail sent by Supabase Auth and tap the <strong>Confirm email address</strong> link.</li>
+<li data-r="p1-35">Go back to Gentle Seed, <strong>Sign in</strong> tab, and sign in with your e-mail and password.</li>
 </ol>
-<figure><a href="img/m3.jpg" target="_blank" rel="noopener"><img src="img/m3.jpg" alt="The account creation form and the confirmation message" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The account creation form and the confirmation message</figcaption></figure>
-<p>The confirmation link may open a page in the browser instead of the app. That's fine: the account is confirmed, just go back to the app to sign in.</p>
-<h3 id="p1-family">Step 3: create or join your family</h3>
-<p>After your first sign-in, the “Welcome” screen asks you to create a family or join one. One parent creates the family; the other members join it with a code.</p>
-<p><strong>First parent: create the family</strong></p>
+<figure><a href="img/m3.jpg" target="_blank" rel="noopener"><img src="img/m3.jpg" alt="The account creation form and the confirmation message" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p1-36">The account creation form and the confirmation message</figcaption></figure>
+<p data-r="p1-37">The confirmation link may open a page in the browser instead of the app. That's fine: the account is confirmed, just go back to the app to sign in.</p>
+<h3 data-r="p1-38" id="p1-family">Step 3: create or join your family</h3>
+<p data-r="p1-39">After your first sign-in, the “Welcome” screen asks you to create a family or join one. One parent creates the family; the other members join it with a code.</p>
+<p data-r="p1-40"><strong>First parent: create the family</strong></p>
 <ol>
-<li>Enter the <strong>family name</strong> (1).</li>
-<li>In <strong>I am</strong> (2), choose your relationship to the children: Dad, Mum, Grandad, Grandma, Uncle, Auntie, Godfather, Godmother or Nanny. Each member sees it in their own language.</li>
-<li>Check the <strong>week settings</strong> (3): the app suggests the first day of the week, the weekend days and the time zone from the phone. Tap <strong>Edit</strong> to change them (see below).</li>
-<li>Tap <strong>Create</strong> (4).</li>
+<li data-r="p1-41">Enter the <strong>family name</strong> (1).</li>
+<li data-r="p1-42">In <strong>I am</strong> (2), choose your relationship to the children: Dad, Mum, Grandad, Grandma, Uncle, Auntie, Godfather, Godmother or Nanny. Each member sees it in their own language.</li>
+<li data-r="p1-43">Check the <strong>week settings</strong> (3): the app suggests the first day of the week, the weekend days and the time zone from the phone. Tap <strong>Edit</strong> to change them (see below).</li>
+<li data-r="p1-44">Tap <strong>Create</strong> (4).</li>
 </ol>
-<p><strong>Other members: join the family</strong></p>
+<p data-r="p1-45"><strong>Other members: join the family</strong></p>
 <ol>
-<li>Ask a parent for an invitation code. They create it in <strong>Family &gt; Invite a member</strong>, choosing your relationship and your rights (parent or helper). The code is valid for 48 hours.</li>
-<li>Enter the 6-character <strong>invitation code</strong> (5) and tap <strong>Continue</strong> (6). A window shows the family, your relationship and your rights: tap <strong>Join</strong> to enter, or <strong>Cancel</strong> (the code stays valid).</li>
+<li data-r="p1-46">Ask a parent for an invitation code. They create it in <strong>Family &gt; Invite a member</strong>, choosing your relationship and your rights (parent or helper). The code is valid for 48 hours.</li>
+<li data-r="p1-47">Enter the 6-character <strong>invitation code</strong> (5) and tap <strong>Continue</strong> (6). A window shows the family, your relationship and your rights: tap <strong>Join</strong> to enter, or <strong>Cancel</strong> (the code stays valid).</li>
 </ol>
-<figure><a href="img/m4.jpg" target="_blank" rel="noopener"><img src="img/m4.jpg" alt="Creating or joining a family, then the first screen" width="1270" height="1677" loading="lazy" decoding="async"></a><figcaption>Creating or joining a family, then the first screen</figcaption></figure>
-<p>One account can belong to several families: see <a href="#p2d-families">Several families</a>.</p>
-<h4 id="p1-week">Week and time zone</h4>
-<p>These settings set the order of the days, the “Weekdays” and “Weekends” options, the week and weekend badges, the end of each garden fortnight and the time when a new day begins (automatic approval and reminders).</p>
-<figure><a href="img/w1.jpg" target="_blank" rel="noopener"><img src="img/w1.jpg" alt="Week and time zone settings" width="660" height="1533" loading="lazy" decoding="async"></a><figcaption>Week and time zone settings</figcaption></figure>
+<figure><a href="img/m4.jpg" target="_blank" rel="noopener"><img src="img/m4.jpg" alt="Creating or joining a family, then the first screen" width="1270" height="1677" loading="lazy" decoding="async"></a><figcaption data-r="p1-48">Creating or joining a family, then the first screen</figcaption></figure>
+<p data-r="p1-49">One account can belong to several families: see <a href="#p2d-families">Several families</a>.</p>
+<h4 data-r="p1-50" id="p1-week">Week and time zone</h4>
+<p data-r="p1-51">These settings set the order of the days, the “Weekdays” and “Weekends” options, the week and weekend badges, the end of each garden fortnight and the time when a new day begins (automatic approval and reminders).</p>
+<figure><a href="img/w1.jpg" target="_blank" rel="noopener"><img src="img/w1.jpg" alt="Week and time zone settings" width="660" height="1533" loading="lazy" decoding="async"></a><figcaption data-r="p1-52">Week and time zone settings</figcaption></figure>
 <ol>
-<li><strong>First day of the week</strong>: for example Monday, Saturday or Sunday.</li>
-<li><strong>Weekend days</strong>: up to 3 days, for example Saturday and Sunday.</li>
-<li><strong>Time zone</strong>: for example Europe/London.</li>
-<li><strong>Save</strong>.</li>
+<li data-r="p1-53"><strong>First day of the week</strong>: for example Monday, Saturday or Sunday.</li>
+<li data-r="p1-54"><strong>Weekend days</strong>: up to 3 days, for example Saturday and Sunday.</li>
+<li data-r="p1-55"><strong>Time zone</strong>: for example Europe/London.</li>
+<li data-r="p1-56"><strong>Save</strong>.</li>
 </ol>
-<p>You can change them later in <strong>Family &gt; Week and time zone</strong> (<a href="#p5-week">part 5</a>).</p>
-<h3 id="p1-first">Step 4: first settings</h3>
-<p>The first screen, “Shall we start?”, invites you to add a child. The five tabs at the bottom (Today, Routines, Rewards, History, Family) give access to everything else.</p>
+<p data-r="p1-57">You can change them later in <strong>Family &gt; Week and time zone</strong> (<a href="#p5-week">part 5</a>).</p>
+<h3 data-r="p1-58" id="p1-first">Step 4: first settings</h3>
+<p data-r="p1-59">The first screen, “Shall we start?”, invites you to add a child. The five tabs at the bottom (Today, Routines, Rewards, History, Family) give access to everything else.</p>
 <ul>
-<li>☐ <strong>Add a child</strong>: first name, avatar and the colour of their pot. Only the first name is stored.</li>
-<li>☐ <strong>Choose their routines</strong> with the quick start by age or from the templates, then adjust the days and stars.</li>
-<li>☐ <strong>Add rewards</strong> from the catalogue: prices are calculated from the child's pace.</li>
-<li>☐ <strong>Invite the other parent</strong> and relatives: Family &gt; Invite a member.</li>
-<li>☐ <strong>Turn on reminders</strong>: Family &gt; Reminders, then allow notifications.</li>
-<li>☐ <strong>Create a 4-digit parent code</strong>: it protects leaving child mode.</li>
+<li data-r="p1-60">☐ <strong>Add a child</strong>: first name, avatar and the colour of their pot. Only the first name is stored.</li>
+<li data-r="p1-61">☐ <strong>Choose their routines</strong> with the quick start by age or from the templates, then adjust the days and stars.</li>
+<li data-r="p1-62">☐ <strong>Add rewards</strong> from the catalogue: prices are calculated from the child's pace.</li>
+<li data-r="p1-63">☐ <strong>Invite the other parent</strong> and relatives: Family &gt; Invite a member.</li>
+<li data-r="p1-64">☐ <strong>Turn on reminders</strong>: Family &gt; Reminders, then allow notifications.</li>
+<li data-r="p1-65">☐ <strong>Create a 4-digit parent code</strong>: it protects leaving child mode.</li>
 </ul>
-<p><strong>Connecting the child's phone</strong></p>
+<p data-r="p1-66"><strong>Connecting the child's phone</strong></p>
 <ol>
-<li>On a parent's phone: <strong>Family</strong>, then <strong>Connect their device</strong> next to the child's name. A 6-character code appears, valid for 15 minutes.</li>
-<li>On the child's phone: install the app (step 1), tap <strong>I have a child code</strong>, enter the code (1) then <strong>Connect this phone</strong> (2). The child doesn't need an account.</li>
+<li data-r="p1-67">On a parent's phone: <strong>Family</strong>, then <strong>Connect their device</strong> next to the child's name. A 6-character code appears, valid for 15 minutes.</li>
+<li data-r="p1-68">On the child's phone: install the app (step 1), tap <strong>I have a child code</strong>, enter the code (1) then <strong>Connect this phone</strong> (2). The child doesn't need an account.</li>
 </ol>
-<p>If the child uses a parent's phone, use <strong>Child mode here</strong> in Family instead: no code needed.</p>
-<figure><a href="img/m5.jpg" target="_blank" rel="noopener"><img src="img/m5.jpg" alt="The child code screen" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The child code screen</figcaption></figure>
-<h3 id="p1-problems">If something goes wrong</h3>
+<p data-r="p1-69">If the child uses a parent's phone, use <strong>Child mode here</strong> in Family instead: no code needed.</p>
+<figure><a href="img/m5.jpg" target="_blank" rel="noopener"><img src="img/m5.jpg" alt="The child code screen" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p1-70">The child code screen</figcaption></figure>
+<h3 data-r="p1-71" id="p1-problems">If something goes wrong</h3>
 <div class="tbl"><table>
-<thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+<thead><tr><th data-r="p1-72">Problem</th><th data-r="p1-73">Solution</th></tr></thead>
 <tbody>
-<tr><td>Can't find the confirmation e-mail</td><td>Check your spam folder and search for “Supabase Auth”. Wait a few minutes before creating the account again.</td></tr>
-<tr><td>“Incorrect e-mail or password”</td><td>Check the address, otherwise tap <strong>Forgotten password</strong> on the sign-in screen.</td></tr>
-<tr><td>“First confirm your e-mail address”</td><td>Open the link in the Supabase Auth e-mail, then sign in again.</td></tr>
-<tr><td>Invitation code or child code rejected</td><td>The code has expired (48 hours for an invitation, 15 minutes for a child): create a new one.</td></tr>
-<tr><td>The install button doesn't appear</td><td>Chrome's ⋮ menu, then <strong>Add to home screen</strong>.</td></tr>
-<tr><td>The old version still shows after an update</td><td>Nothing to do: updates are automatic. If the old version still shows, close the app and reopen it.</td></tr>
-<tr><td>“Missing configuration”</td><td>The site is being deployed or was published incorrectly: try again later and tell the administrator.</td></tr>
+<tr><td data-r="p1-74">Can't find the confirmation e-mail</td><td data-r="p1-75">Check your spam folder and search for “Supabase Auth”. Wait a few minutes before creating the account again.</td></tr>
+<tr><td data-r="p1-76">“Incorrect e-mail or password”</td><td data-r="p1-77">Check the address, otherwise tap <strong>Forgotten password</strong> on the sign-in screen.</td></tr>
+<tr><td data-r="p1-78">“First confirm your e-mail address”</td><td data-r="p1-79">Open the link in the Supabase Auth e-mail, then sign in again.</td></tr>
+<tr><td data-r="p1-80">Invitation code or child code rejected</td><td data-r="p1-81">The code has expired (48 hours for an invitation, 15 minutes for a child): create a new one.</td></tr>
+<tr><td data-r="p1-82">The install button doesn't appear</td><td data-r="p1-83">Chrome's ⋮ menu, then <strong>Add to home screen</strong>.</td></tr>
+<tr><td data-r="p1-84">The old version still shows after an update</td><td data-r="p1-85">Nothing to do: updates are automatic. If the old version still shows, close the app and reopen it.</td></tr>
+<tr><td data-r="p1-86">“Missing configuration”</td><td data-r="p1-87">The site is being deployed or was published incorrectly: try again later and tell the administrator.</td></tr>
 </tbody></table></div>
 </section>
 
-<section class="part" id="p2a"><h2><span class="num">2a</span> The Family page and the first child</h2>
-<p>This part introduces the Family page and adds the first child with their routines, in about 5 minutes.</p>
-<p>It follows <a href="#p1">part 1</a>: the app is installed, the account is created and the family exists. Only a parent can add a child; a helper sees the Family page without these buttons.</p>
-<h3 id="p2a-page">The Family page</h3>
-<p>The <strong>Family</strong> tab (at the bottom) brings together the children, the members and all the settings, in 8 sections. Each section folds away: tap its title to open or close it. <strong>Children</strong> and <strong>Holidays and breaks</strong> are open to begin with; your phone then remembers what you opened or closed.</p>
-<figure><a href="img/a1.jpg" target="_blank" rel="noopener"><img src="img/a1.jpg" alt="The whole Family page, with numbered sections" width="660" height="2202" loading="lazy" decoding="async"></a><figcaption>The whole Family page, with numbered sections</figcaption></figure>
+<section class="part" id="p2a"><h2 data-r="p2a-1"><span class="num">2a</span> The Family page and the first child</h2>
+<p data-r="p2a-2">This part introduces the Family page and adds the first child with their routines, in about 5 minutes.</p>
+<p data-r="p2a-3">It follows <a href="#p1">part 1</a>: the app is installed, the account is created and the family exists. Only a parent can add a child; a helper sees the Family page without these buttons.</p>
+<h3 data-r="p2a-4" id="p2a-page">The Family page</h3>
+<p data-r="p2a-5">The <strong>Family</strong> tab (at the bottom) brings together the children, the members and all the settings, in 8 sections. Each section folds away: tap its title to open or close it. <strong>Children</strong> and <strong>Holidays and breaks</strong> are open to begin with; your phone then remembers what you opened or closed.</p>
+<figure><a href="img/a1.jpg" target="_blank" rel="noopener"><img src="img/a1.jpg" alt="The whole Family page, with numbered sections" width="660" height="2202" loading="lazy" decoding="async"></a><figcaption data-r="p2a-6">The whole Family page, with numbered sections</figcaption></figure>
 <ol>
-<li><strong>Children</strong>: the list of children, each with <strong>Child mode here</strong>, <strong>Edit</strong> and <strong>Connect their device</strong> (<a href="#p2d">part 2d</a>). <strong>Add a child</strong> is the first thing to do.</li>
-<li><strong>Holidays and breaks</strong>: holiday mode (Premium) and breaks, in a single list (<a href="#p6">part 6</a>).</li>
-<li><strong>Family members</strong>: each adult with their relationship (Dad, Mum…), shown in each member's language, and rights. <strong>Invite a member</strong> creates a code for the other parent or a relative.</li>
-<li><strong>Reminders</strong>: choose a morning and an evening time, then tap <strong>Turn on reminders</strong> and allow notifications.</li>
-<li><strong>Penalties</strong>: the family's preset penalties, shared by all children (Premium, <a href="#p2c-malus">part 2c</a>).</li>
-<li><strong>Settings</strong>: the week and time zone, automatic approval after midnight (leave it ticked to begin with) and the parent code (<a href="#p5">part 5</a>).</li>
-<li><strong>My plan</strong>: Free, Premium or Founder (<a href="#premium">part 7</a>).</li>
-<li><strong>Account and backup</strong>: rename the family, download a copy of the data, sign out.</li>
+<li data-r="p2a-7"><strong>Children</strong>: the list of children, each with <strong>Child mode here</strong>, <strong>Edit</strong> and <strong>Connect their device</strong> (<a href="#p2d">part 2d</a>). <strong>Add a child</strong> is the first thing to do.</li>
+<li data-r="p2a-8"><strong>Holidays and breaks</strong>: holiday mode (Premium) and breaks, in a single list (<a href="#p6">part 6</a>).</li>
+<li data-r="p2a-9"><strong>Family members</strong>: each adult with their relationship (Dad, Mum…), shown in each member's language, and rights. <strong>Invite a member</strong> creates a code for the other parent or a relative.</li>
+<li data-r="p2a-10"><strong>Reminders</strong>: choose a morning and an evening time, then tap <strong>Turn on reminders</strong> and allow notifications.</li>
+<li data-r="p2a-11"><strong>Penalties</strong>: the family's preset penalties, shared by all children (Premium, <a href="#p2c-malus">part 2c</a>).</li>
+<li data-r="p2a-12"><strong>Settings</strong>: the week and time zone, automatic approval after midnight (leave it ticked to begin with) and the parent code (<a href="#p5">part 5</a>).</li>
+<li data-r="p2a-13"><strong>My plan</strong>: Free, Premium or Founder (<a href="#premium">part 7</a>).</li>
+<li data-r="p2a-14"><strong>Account and backup</strong>: rename the family, download a copy of the data, sign out.</li>
 </ol>
-<p>The printable planner is in the <strong>Routines</strong> tab (<a href="#p2b-print">part 2b</a>).</p>
-<h3 id="p2a-child">Step 1: add a child</h3>
-<p class="small"><strong>Premium.</strong> The free version follows one child; Premium lets you add more (<a href="#premium">part 7</a>).</p>
-<p>Only the first name is stored: no surname or date of birth.</p>
+<p data-r="p2a-15">The printable planner is in the <strong>Routines</strong> tab (<a href="#p2b-print">part 2b</a>).</p>
+<h3 data-r="p2a-16" id="p2a-child">Step 1: add a child</h3>
+<p data-r="p2a-17" class="small"><strong>Premium.</strong> The free version follows one child; Premium lets you add more (<a href="#premium">part 7</a>).</p>
+<p data-r="p2a-18">Only the first name is stored: no surname or date of birth.</p>
 <ol>
-<li>Tap <strong>Add a child</strong>, in the Family tab or on the “Shall we start?” screen.</li>
-<li>Enter their <strong>first name</strong> (1).</li>
-<li>Choose an <strong>avatar</strong> (2). It appears next to their name everywhere in the app.</li>
-<li>Choose the <strong>colour of their pot</strong> (3). With several children, a different colour for each helps tell their plants apart.</li>
-<li>Tap <strong>Add</strong> (4).</li>
+<li data-r="p2a-19">Tap <strong>Add a child</strong>, in the Family tab or on the “Shall we start?” screen.</li>
+<li data-r="p2a-20">Enter their <strong>first name</strong> (1).</li>
+<li data-r="p2a-21">Choose an <strong>avatar</strong> (2). It appears next to their name everywhere in the app.</li>
+<li data-r="p2a-22">Choose the <strong>colour of their pot</strong> (3). With several children, a different colour for each helps tell their plants apart.</li>
+<li data-r="p2a-23">Tap <strong>Add</strong> (4).</li>
 </ol>
-<figure><a href="img/a2.jpg" target="_blank" rel="noopener"><img src="img/a2.jpg" alt="The add-a-child form" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The add-a-child form</figcaption></figure>
-<p>The name, avatar and colour can be changed later: Family, then <strong>Edit</strong> next to the child.</p>
-<h3 id="p2a-routines">Step 2: choose their first routines</h3>
-<p>Straight after adding the child, Gentle Seed asks <strong>How old is the child?</strong> and offers three age ranges: 3-5, 6-7 and 8-10. Tap one: a set of suitable routines and rewards appears, already ticked. Keep or remove whatever you like, then tap <strong>Add</strong>. The age is not saved. The rewards are shared by all the children in the family.</p>
-<p>To choose everything yourself, tap <strong>I'll choose myself</strong>: the list of 32 routine templates opens, sorted into six categories (Hygiene, Independence, School, Home, Behaviour, Spirituality) and, within each, by time of day: morning, lunchtime, during the day and evening.</p>
+<figure><a href="img/a2.jpg" target="_blank" rel="noopener"><img src="img/a2.jpg" alt="The add-a-child form" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2a-24">The add-a-child form</figcaption></figure>
+<p data-r="p2a-25">The name, avatar and colour can be changed later: Family, then <strong>Edit</strong> next to the child.</p>
+<h3 data-r="p2a-26" id="p2a-routines">Step 2: choose their first routines</h3>
+<p data-r="p2a-27">Straight after adding the child, Gentle Seed asks <strong>How old is the child?</strong> and offers three age ranges: 3-5, 6-7 and 8-10. Tap one: a set of suitable routines and rewards appears, already ticked. Keep or remove whatever you like, then tap <strong>Add</strong>. The age is not saved. The rewards are shared by all the children in the family.</p>
+<p data-r="p2a-28">To choose everything yourself, tap <strong>I'll choose myself</strong>: the list of 32 routine templates opens, sorted into six categories (Hygiene, Independence, School, Home, Behaviour, Spirituality) and, within each, by time of day: morning, lunchtime, during the day and evening.</p>
 <ol>
-<li>Scroll through the list and tick the routines that fit the child's day.</li>
-<li>Tap <strong>Add selection</strong> (1), at the bottom of the list.</li>
+<li data-r="p2a-29">Scroll through the list and tick the routines that fit the child's day.</li>
+<li data-r="p2a-30">Tap <strong>Add selection</strong> (1), at the bottom of the list.</li>
 </ol>
-<figure><a href="img/a3.jpg" target="_blank" rel="noopener"><img src="img/a3.jpg" alt="The routine templates list, top and bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The routine templates list, top and bottom</figcaption></figure>
-<p>A few tips for choosing:</p>
+<figure><a href="img/a3.jpg" target="_blank" rel="noopener"><img src="img/a3.jpg" alt="The routine templates list, top and bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2a-31">The routine templates list, top and bottom</figcaption></figure>
+<p data-r="p2a-32">A few tips for choosing:</p>
 <ul>
-<li><strong>Start small</strong>: 3 or 4 routines per time of day are enough for a young child. You can add more later.</li>
-<li><strong>“Weekdays”</strong>: the routine is scheduled on school days only (school bag, homework), meaning the days not set as weekend.</li>
-<li><strong>“Bonus”</strong>: the routine earns stars without counting towards a good day. Handy for little challenges.</li>
-<li>Each template comes with one or two stars and a place. You can adjust the days, stars and timer of each routine.</li>
+<li data-r="p2a-33"><strong>Start small</strong>: 3 or 4 routines per time of day are enough for a young child. You can add more later.</li>
+<li data-r="p2a-34"><strong>“Weekdays”</strong>: the routine is scheduled on school days only (school bag, homework), meaning the days not set as weekend.</li>
+<li data-r="p2a-35"><strong>“Bonus”</strong>: the routine earns stars without counting towards a good day. Handy for little challenges.</li>
+<li data-r="p2a-36">Each template comes with one or two stars and a place. You can adjust the days, stars and timer of each routine.</li>
 </ul>
-<h3 id="p2a-next">What next</h3>
-<p>The child appears in the <strong>Today</strong> tab with their pot and the day's routines. Their first flower starts the same day and opens on the last day of the week that falls at least 7 days later.</p>
-<p>For a second child, repeat these two steps from Family &gt; <strong>Add a child</strong>.</p>
-<p>Continue with <a href="#p2b">part 2b</a>: editing a routine, creating a new one, setting the days, stars and timer, and adding a one-off routine.</p>
+<h3 data-r="p2a-37" id="p2a-next">What next</h3>
+<p data-r="p2a-38">The child appears in the <strong>Today</strong> tab with their pot and the day's routines. Their first flower starts the same day and opens on the last day of the week that falls at least 7 days later.</p>
+<p data-r="p2a-39">For a second child, repeat these two steps from Family &gt; <strong>Add a child</strong>.</p>
+<p data-r="p2a-40">Continue with <a href="#p2b">part 2b</a>: editing a routine, creating a new one, setting the days, stars and timer, and adding a one-off routine.</p>
 </section>
 
-<section class="part" id="p2b"><h2><span class="num">2b</span> Routines</h2>
-<p>This part explains how to add, create, edit and delete a child's routines, as well as one-off routines.</p>
-<p>It follows <a href="#p2a">part 2a</a>: the child exists and has a few routines. Only a parent manages regular routines; a helper can also add one-off routines.</p>
-<h3 id="p2b-tab">The Routines tab</h3>
-<p>The <strong>Routines</strong> tab shows the child's regular routines, sorted by time of day, then the one-off routines at the bottom of the page.</p>
-<p>As long as the child has no routines, the tab shows a message suggesting you choose three or four from the templates. Start with <strong>Choose templates</strong> (1).</p>
-<figure><a href="img/b0.jpg" target="_blank" rel="noopener"><img src="img/b0.jpg" alt="The Routines tab, empty before the first routine" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The Routines tab, empty before the first routine</figcaption></figure>
-<p>Once routines have been added, the tab looks like this:</p>
-<figure><a href="img/b1.jpg" target="_blank" rel="noopener"><img src="img/b1.jpg" alt="The Routines tab, top and bottom, with numbered areas" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The Routines tab, top and bottom, with numbered areas</figcaption></figure>
+<section class="part" id="p2b"><h2 data-r="p2b-1"><span class="num">2b</span> Routines</h2>
+<p data-r="p2b-2">This part explains how to add, create, edit and delete a child's routines, as well as one-off routines.</p>
+<p data-r="p2b-3">It follows <a href="#p2a">part 2a</a>: the child exists and has a few routines. Only a parent manages regular routines; a helper can also add one-off routines.</p>
+<h3 data-r="p2b-4" id="p2b-tab">The Routines tab</h3>
+<p data-r="p2b-5">The <strong>Routines</strong> tab shows the child's regular routines, sorted by time of day, then the one-off routines at the bottom of the page.</p>
+<p data-r="p2b-6">As long as the child has no routines, the tab shows a message suggesting you choose three or four from the templates. Start with <strong>Choose templates</strong> (1).</p>
+<figure><a href="img/b0.jpg" target="_blank" rel="noopener"><img src="img/b0.jpg" alt="The Routines tab, empty before the first routine" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2b-7">The Routines tab, empty before the first routine</figcaption></figure>
+<p data-r="p2b-8">Once routines have been added, the tab looks like this:</p>
+<figure><a href="img/b1.jpg" target="_blank" rel="noopener"><img src="img/b1.jpg" alt="The Routines tab, top and bottom, with numbered areas" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2b-9">The Routines tab, top and bottom, with numbered areas</figcaption></figure>
 <ol>
-<li><strong>Selected child</strong>: with several children, tap a name to switch between them.</li>
-<li><strong>Print the week</strong>: the week's planner on an A4 page (see <a href="#p2b-print">below</a>).</li>
-<li><strong>Choose templates</strong>: adds ready-made routines.</li>
-<li><strong>Create a routine</strong>: a tailor-made routine.</li>
-<li><strong>A routine</strong>: tap it to edit or delete it. Under its name: the days, the place and the timer; on the side: its stars.</li>
-<li><strong>Current or upcoming one-offs</strong>: with their date, type and a <strong>Delete</strong> link.</li>
-<li><strong>+ One-off routine</strong>: a one-time task.</li>
-<li><strong>Manage templates</strong>: one-off routines saved as templates.</li>
+<li data-r="p2b-10"><strong>Selected child</strong>: with several children, tap a name to switch between them.</li>
+<li data-r="p2b-11"><strong>Print the week</strong>: the week's planner on an A4 page (see <a href="#p2b-print">below</a>).</li>
+<li data-r="p2b-12"><strong>Choose templates</strong>: adds ready-made routines.</li>
+<li data-r="p2b-13"><strong>Create a routine</strong>: a tailor-made routine.</li>
+<li data-r="p2b-14"><strong>A routine</strong>: tap it to edit or delete it. Under its name: the days, the place and the timer; on the side: its stars.</li>
+<li data-r="p2b-15"><strong>Current or upcoming one-offs</strong>: with their date, type and a <strong>Delete</strong> link.</li>
+<li data-r="p2b-16"><strong>+ One-off routine</strong>: a one-time task.</li>
+<li data-r="p2b-17"><strong>Manage templates</strong>: one-off routines saved as templates.</li>
 </ol>
-<h3 id="p2b-more">Adding more templates</h3>
-<p>The templates remain available after the first selection, to complete the child's day.</p>
+<h3 data-r="p2b-18" id="p2b-more">Adding more templates</h3>
+<p data-r="p2b-19">The templates remain available after the first selection, to complete the child's day.</p>
 <ol>
-<li>Tap <strong>Choose templates</strong>.</li>
-<li>Routines already added are greyed out with “already added” (1): they can't be added twice.</li>
-<li>Tick the new routines, then tap <strong>Add selection</strong> (2) at the bottom of the list.</li>
+<li data-r="p2b-20">Tap <strong>Choose templates</strong>.</li>
+<li data-r="p2b-21">Routines already added are greyed out with “already added” (1): they can't be added twice.</li>
+<li data-r="p2b-22">Tick the new routines, then tap <strong>Add selection</strong> (2) at the bottom of the list.</li>
 </ol>
-<figure><a href="img/b2.jpg" target="_blank" rel="noopener"><img src="img/b2.jpg" alt="Templates already added are greyed out, and a new selection" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Templates already added are greyed out, and a new selection</figcaption></figure>
-<p>The templates are sorted by category. The <strong>Quick start by age</strong> button at the top of the list reopens the choice by age range. With several children, the <strong>For</strong> line lets you tick the children concerned: the child shown is ticked by default, and each chosen routine is added to every ticked child in one go.</p>
-<h3 id="p2b-create">Creating a routine</h3>
-<p>Tap <strong>Create a routine</strong> for a routine that isn't in the templates, for example “Football practice”.</p>
-<figure><a href="img/b3.jpg" target="_blank" rel="noopener"><img src="img/b3.jpg" alt="The complete “New routine” form, with numbered fields" width="660" height="1829" loading="lazy" decoding="async"></a><figcaption>The complete “New routine” form, with numbered fields</figcaption></figure>
+<figure><a href="img/b2.jpg" target="_blank" rel="noopener"><img src="img/b2.jpg" alt="Templates already added are greyed out, and a new selection" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2b-23">Templates already added are greyed out, and a new selection</figcaption></figure>
+<p data-r="p2b-24">The templates are sorted by category. The <strong>Quick start by age</strong> button at the top of the list reopens the choice by age range. With several children, the <strong>For</strong> line lets you tick the children concerned: the child shown is ticked by default, and each chosen routine is added to every ticked child in one go.</p>
+<h3 data-r="p2b-25" id="p2b-create">Creating a routine</h3>
+<p data-r="p2b-26">Tap <strong>Create a routine</strong> for a routine that isn't in the templates, for example “Football practice”.</p>
+<figure><a href="img/b3.jpg" target="_blank" rel="noopener"><img src="img/b3.jpg" alt="The complete “New routine” form, with numbered fields" width="660" height="1829" loading="lazy" decoding="async"></a><figcaption data-r="p2b-27">The complete “New routine” form, with numbered fields</figcaption></figure>
 <ol>
-<li><strong>Name</strong>: short and concrete, the child will read it every day.</li>
-<li><strong>Icon</strong>: choose it from the list sorted by category (scroll through it), or type an emoji in the box.</li>
-<li><strong>Time of day</strong>: morning, lunchtime, day or evening. It sets the group the routine appears in.</li>
-<li><strong>Days</strong>: in green, the days the routine is scheduled, starting from the first day of the family's week. Tap a day to remove it, or use the shortcuts <strong>Every day</strong>, <strong>Weekdays</strong> and <strong>Weekends</strong>.</li>
-<li><strong>Stars</strong>: from 1 to 5. The more effort a routine takes, the more stars it gives.</li>
-<li><strong>Place</strong>: optional. It appears under the name to help the child find their way.</li>
-<li><strong>Timer challenge</strong>: optional. A 2 to 30-minute timer the child can start to turn the routine into a challenge.</li>
-<li><strong>Bonus routine</strong>: when ticked, the routine earns stars but doesn't count towards a good day.</li>
-<li><strong>Add</strong>: the routine appears in the Routines tab and in the child's day.</li>
+<li data-r="p2b-28"><strong>Name</strong>: short and concrete, the child will read it every day.</li>
+<li data-r="p2b-29"><strong>Icon</strong>: choose it from the list sorted by category (scroll through it), or type an emoji in the box.</li>
+<li data-r="p2b-30"><strong>Time of day</strong>: morning, lunchtime, day or evening. It sets the group the routine appears in.</li>
+<li data-r="p2b-31"><strong>Days</strong>: in green, the days the routine is scheduled, starting from the first day of the family's week. Tap a day to remove it, or use the shortcuts <strong>Every day</strong>, <strong>Weekdays</strong> and <strong>Weekends</strong>.</li>
+<li data-r="p2b-32"><strong>Stars</strong>: from 1 to 5. The more effort a routine takes, the more stars it gives.</li>
+<li data-r="p2b-33"><strong>Place</strong>: optional. It appears under the name to help the child find their way.</li>
+<li data-r="p2b-34"><strong>Timer challenge</strong>: optional. A 2 to 30-minute timer the child can start to turn the routine into a challenge.</li>
+<li data-r="p2b-35"><strong>Bonus routine</strong>: when ticked, the routine earns stars but doesn't count towards a good day.</li>
+<li data-r="p2b-36"><strong>Add</strong>: the routine appears in the Routines tab and in the child's day.</li>
 </ol>
-<h3 id="p2b-edit">Editing or deleting a routine</h3>
+<h3 data-r="p2b-37" id="p2b-edit">Editing or deleting a routine</h3>
 <ol>
-<li>In the Routines tab, tap the routine. The <strong>Edit routine</strong> form opens, already filled in.</li>
-<li>Change what you need: name, icon, time of day, days, stars, place, timer or “bonus”.</li>
-<li>At the bottom of the form, tap <strong>Save</strong> (2), or <strong>Delete</strong> (1) to remove the routine, then confirm.</li>
+<li data-r="p2b-38">In the Routines tab, tap the routine. The <strong>Edit routine</strong> form opens, already filled in.</li>
+<li data-r="p2b-39">Change what you need: name, icon, time of day, days, stars, place, timer or “bonus”.</li>
+<li data-r="p2b-40">At the bottom of the form, tap <strong>Save</strong> (2), or <strong>Delete</strong> (1) to remove the routine, then confirm.</li>
 </ol>
-<figure><a href="img/b5.jpg" target="_blank" rel="noopener"><img src="img/b5.jpg" alt="The edit routine form" width="660" height="1829" loading="lazy" decoding="async"></a><figcaption>The edit routine form</figcaption></figure>
-<p>Deleting a routine removes it from upcoming days. The stars it earned are kept, and the plant doesn't go backwards.</p>
-<h3 id="p2b-remind">A reminder at the time of a routine (Premium)</h3>
-<p>A regular routine can have its own reminder. In its form, the <strong>Remind at</strong> field offers “No reminder”, then times from 05:00 to 23:45 in quarter-hours. At the chosen time, a notification arrives if the routine is due that day and not yet ticked.</p>
-<p>It arrives on the child's phone if they have one. Otherwise it arrives on the phone of the parent who has turned on their reminders and uses <strong>Child mode here</strong> for that child. A routine with a reminder shows “<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#23f0"/></svg> 17:30” on its line. On the free plan the field is closed and points to the Premium plan (<a href="#premium">part 7</a>). One-off routines have no reminder.</p>
-<h3 id="p2b-oneoff">Adding a one-off routine</h3>
-<p class="small"><strong>Premium.</strong> One-off routines and their templates are part of Premium (<a href="#premium">part 7</a>).</p>
-<p>A one-off routine is a one-time task: on a given day, or before a certain date. Parents and helpers can add one, from the child's card in the Today tab.</p>
+<figure><a href="img/b5.jpg" target="_blank" rel="noopener"><img src="img/b5.jpg" alt="The edit routine form" width="660" height="1829" loading="lazy" decoding="async"></a><figcaption data-r="p2b-41">The edit routine form</figcaption></figure>
+<p data-r="p2b-42">Deleting a routine removes it from upcoming days. The stars it earned are kept, and the plant doesn't go backwards.</p>
+<h3 data-r="p2b-43" id="p2b-remind">A reminder at the time of a routine (Premium)</h3>
+<p data-r="p2b-44">A regular routine can have its own reminder. In its form, the <strong>Remind at</strong> field offers “No reminder”, then times from 05:00 to 23:45 in quarter-hours. At the chosen time, a notification arrives if the routine is due that day and not yet ticked.</p>
+<p data-r="p2b-45">It arrives on the child's phone if they have one. Otherwise it arrives on the phone of the parent who has turned on their reminders and uses <strong>Child mode here</strong> for that child. A routine with a reminder shows “<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#23f0"/></svg> 17:30” on its line. On the free plan the field is closed and points to the Premium plan (<a href="#premium">part 7</a>). One-off routines have no reminder.</p>
+<h3 data-r="p2b-46" id="p2b-oneoff">Adding a one-off routine</h3>
+<p data-r="p2b-47" class="small"><strong>Premium.</strong> One-off routines and their templates are part of Premium (<a href="#premium">part 7</a>).</p>
+<p data-r="p2b-48">A one-off routine is a one-time task: on a given day, or before a certain date. Parents and helpers can add one, from the child's card in the Today tab.</p>
 <ol>
-<li>Tap <strong>+ One-off routine</strong>.</li>
-<li>Choose one of your templates (1), one of the ten suggestions, or tap <strong>Create a new one</strong> at the bottom of the list.</li>
-<li>Complete the form:<ol>
-<li><strong>Name</strong> (1) and icon, filled in if you started from a suggestion.</li>
-<li><strong>When</strong> (2): <strong>On</strong> = that day only; <strong>Before</strong> = shows every day until it's done.</li>
-<li><strong>Date</strong> (3).</li>
-<li><strong>Type</strong> (4): <strong>Bonus</strong> (by default) earns stars without spoiling the day; <strong>Required</strong> counts towards a good day.</li>
-<li><strong>Stars and time of day</strong> (5).</li>
-<li><strong>Keep as a template</strong> (6): tick it for a task that will come up again. It will appear at the top of the list next time.</li>
+<li data-r="p2b-49">Tap <strong>+ One-off routine</strong>.</li>
+<li data-r="p2b-50">Choose one of your templates (1), one of the ten suggestions, or tap <strong>Create a new one</strong> at the bottom of the list.</li>
+<li data-r="p2b-51">Complete the form:<ol>
+<li data-r="p2b-52"><strong>Name</strong> (1) and icon, filled in if you started from a suggestion.</li>
+<li data-r="p2b-53"><strong>When</strong> (2): <strong>On</strong> = that day only; <strong>Before</strong> = shows every day until it's done.</li>
+<li data-r="p2b-54"><strong>Date</strong> (3).</li>
+<li data-r="p2b-55"><strong>Type</strong> (4): <strong>Bonus</strong> (by default) earns stars without spoiling the day; <strong>Required</strong> counts towards a good day.</li>
+<li data-r="p2b-56"><strong>Stars and time of day</strong> (5).</li>
+<li data-r="p2b-57"><strong>Keep as a template</strong> (6): tick it for a task that will come up again. It will appear at the top of the list next time.</li>
 </ol></li>
-<li>Tap <strong>Add</strong> (7).</li>
+<li data-r="p2b-58">Tap <strong>Add</strong> (7).</li>
 </ol>
-<figure><a href="img/b6.jpg" target="_blank" rel="noopener"><img src="img/b6.jpg" alt="The suggestions and the one-off routine form" width="1270" height="1705" loading="lazy" decoding="async"></a><figcaption>The suggestions and the one-off routine form</figcaption></figure>
-<p>The routine appears in the “Current or upcoming one-offs” section, then disappears once its date has passed. To delete a template you no longer need: <strong>Manage templates</strong>.</p>
-<h3 id="p2b-print">Printing the week</h3>
-<p>For the fridge or for a child without a phone: the current week on an A4 page, to tick off in pencil.</p>
-<figure><a href="img/i3.jpg" target="_blank" rel="noopener"><img src="img/i3.jpg" alt="The button and the planner preview" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The button and the planner preview</figcaption></figure>
+<figure><a href="img/b6.jpg" target="_blank" rel="noopener"><img src="img/b6.jpg" alt="The suggestions and the one-off routine form" width="1270" height="1705" loading="lazy" decoding="async"></a><figcaption data-r="p2b-59">The suggestions and the one-off routine form</figcaption></figure>
+<p data-r="p2b-60">The routine appears in the “Current or upcoming one-offs” section, then disappears once its date has passed. To delete a template you no longer need: <strong>Manage templates</strong>.</p>
+<h3 data-r="p2b-61" id="p2b-print">Printing the week</h3>
+<p data-r="p2b-62">For the fridge or for a child without a phone: the current week on an A4 page, to tick off in pencil.</p>
+<figure><a href="img/i3.jpg" target="_blank" rel="noopener"><img src="img/i3.jpg" alt="The button and the planner preview" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2b-63">The button and the planner preview</figcaption></figure>
 <ol>
-<li>In the <strong>Routines</strong> tab, tap <strong>Print the week</strong> (1). A window opens: choose whose planner to print (with a single child there is nothing to choose), leave <strong>Print the rewards</strong> ticked to get the rewards page too, then tap <strong>Print</strong>.</li>
-<li>Android opens the print preview: choose your printer, or <strong>Save as PDF</strong> to send it.</li>
+<li data-r="p2b-64">In the <strong>Routines</strong> tab, tap <strong>Print the week</strong> (1). A window opens: choose whose planner to print (with a single child there is nothing to choose), leave <strong>Print the rewards</strong> ticked to get the rewards page too, then tap <strong>Print</strong>.</li>
+<li data-r="p2b-65">Android opens the print preview: choose your printer, or <strong>Save as PDF</strong> to send it.</li>
 </ol>
-<p>The page shows the routines by time of day, with a circle for each scheduled day (grey boxes are days without that routine), starting from the first day of the family's week; the rewards and their prices are on a separate page right after the child's week (no QR code, nothing to scan). During holiday mode, it follows the holiday settings. Ticks on paper don't reach the app by themselves: enter them from the Today screen (up to 6 days back), or transfer the whole week in one go (<a href="#p2b-report">Scanning the sheet or transferring the week</a>, Premium). Each week page carries a small QR code and four black squares at the corners of the table: don't cover them.</p>
-<h3 id="p2b-report">Scanning the sheet or transferring the week (Premium)</h3>
-<p>Instead of ticking day by day in Today, transfer the ticks made on the paper sheet in one go, for example from a laminated sheet you reuse every week.</p>
+<p data-r="p2b-66">The page shows the routines by time of day, with a circle for each scheduled day (grey boxes are days without that routine), starting from the first day of the family's week; the rewards and their prices are on a separate page right after the child's week (no QR code, nothing to scan). During holiday mode, it follows the holiday settings. Ticks on paper don't reach the app by themselves: enter them from the Today screen (up to 6 days back), or transfer the whole week in one go (<a href="#p2b-report">Scanning the sheet or transferring the week</a>, Premium). Each week page carries a small QR code and four black squares at the corners of the table: don't cover them.</p>
+<h3 data-r="p2b-67" id="p2b-report">Scanning the sheet or transferring the week (Premium)</h3>
+<p data-r="p2b-68">Instead of ticking day by day in Today, transfer the ticks made on the paper sheet in one go, for example from a laminated sheet you reuse every week.</p>
 <ol>
-<li>In the <strong>Routines</strong> tab, tap <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.scan"/></svg> Scan a sheet</strong>. Lay the sheet flat in good light, without flash, frame the whole page, black squares included, holding the phone still, then tap <strong>Take the photo</strong>. You can also <strong>Choose a photo</strong> you already took. The app recognises the child on the sheet.</li>
-<li>Without a photo: tap <strong>Enter without a photo</strong>, then choose the child if you have several.</li>
-<li>Choose the week: <strong>This week</strong> or <strong>Last week</strong>. Upcoming days can't be ticked.</li>
-<li>Check the grid: circles read as ticked are already ticked; a circle marked <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.alert"/></svg> <strong>to check</strong> couldn't be read for sure. Tap a circle to correct it. A routine already approved that day is marked <strong>already done</strong>. A <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.wait"/></svg> <strong>waiting</strong> circle is a tick by the child that nobody has approved yet: you can still tick it.</li>
-<li>Tap <strong>Transfer</strong>: nothing is saved before.</li>
+<li data-r="p2b-69">In the <strong>Routines</strong> tab, tap <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.scan"/></svg> Scan a sheet</strong>. Lay the sheet flat in good light, without flash, frame the whole page, black squares included, holding the phone still, then tap <strong>Take the photo</strong>. You can also <strong>Choose a photo</strong> you already took. The app recognises the child on the sheet.</li>
+<li data-r="p2b-70">Without a photo: tap <strong>Enter without a photo</strong>, then choose the child if you have several.</li>
+<li data-r="p2b-71">Choose the week: <strong>This week</strong> or <strong>Last week</strong>. Upcoming days can't be ticked.</li>
+<li data-r="p2b-72">Check the grid: circles read as ticked are already ticked; a circle marked <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.alert"/></svg> <strong>to check</strong> couldn't be read for sure. Tap a circle to correct it. A routine already approved that day is marked <strong>already done</strong>. A <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.wait"/></svg> <strong>waiting</strong> circle is a tick by the child that nobody has approved yet: you can still tick it.</li>
+<li data-r="p2b-73">Tap <strong>Transfer</strong>: nothing is saved before.</li>
 </ol>
-<p>The photo is read on your phone: it is never sent or kept. For a good reading, tick with a dark felt pen (dry-erase on a laminated sheet) and tilt the sheet slightly if it reflects light. If the sheet isn't recognised (QR code or squares out of frame, another family's sheet), take the photo again or enter without a photo. A routine stopped since printing is flagged and not transferred.</p>
-<p>Each tick is approved in your name, with its stars, as if you had ticked it yourself; the flower, the streak and the badges are updated for those days. A routine that is already approved doesn't change; an empty circle removes nothing. If a routine isn't planned that day (for example during holidays), it is flagged and not transferred. Transferring needs an internet connection. On the free plan, the button carries the Premium tag and opens the presentation of the offer; printing the sheet stays free.</p>
-<h3 id="p2b-today">The result in the Today tab</h3>
-<p>The day's routines appear in the <strong>Today</strong> tab, on the child's card. The counter (1) shows the routines done out of the total (here 0/11), and the line under the name (2) shows the flower's progress.</p>
-<figure><a href="img/b7.jpg" target="_blank" rel="noopener"><img src="img/b7.jpg" alt="The Today tab with the day&#x27;s routines" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The Today tab with the day&#x27;s routines</figcaption></figure>
-<p>Continue with <a href="#p2c">part 2c</a>: rewards, the star history and broken stars.</p>
+<p data-r="p2b-74">The photo is read on your phone: it is never sent or kept. For a good reading, tick with a dark felt pen (dry-erase on a laminated sheet) and tilt the sheet slightly if it reflects light. If the sheet isn't recognised (QR code or squares out of frame, another family's sheet), take the photo again or enter without a photo. A routine stopped since printing is flagged and not transferred.</p>
+<p data-r="p2b-75">Each tick is approved in your name, with its stars, as if you had ticked it yourself; the flower, the streak and the badges are updated for those days. A routine that is already approved doesn't change; an empty circle removes nothing. If a routine isn't planned that day (for example during holidays), it is flagged and not transferred. Transferring needs an internet connection. On the free plan, the button carries the Premium tag and opens the presentation of the offer; printing the sheet stays free.</p>
+<h3 data-r="p2b-76" id="p2b-today">The result in the Today tab</h3>
+<p data-r="p2b-77">The day's routines appear in the <strong>Today</strong> tab, on the child's card. The counter (1) shows the routines done out of the total (here 0/11), and the line under the name (2) shows the flower's progress.</p>
+<figure><a href="img/b7.jpg" target="_blank" rel="noopener"><img src="img/b7.jpg" alt="The Today tab with the day&#x27;s routines" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2b-78">The Today tab with the day&#x27;s routines</figcaption></figure>
+<p data-r="p2b-79">Continue with <a href="#p2c">part 2c</a>: rewards, the star history and broken stars.</p>
 </section>
 
-<section class="part" id="p2c"><h2><span class="num">2c</span> Rewards and history</h2>
-<p>The <strong>Rewards</strong> tab sets what the child can get with their stars. Prices are calculated automatically from their pace. This part follows <a href="#p2a">parts 2a</a> (creating the child) and <a href="#p2b">2b</a> (creating the routines): without routines, the pace is zero and no price can be calculated. The <strong>History</strong> tab then shows, day by day, the stars earned, exchanged and broken.</p>
-<p>How prices work: <strong>effort time × pace</strong>. The pace is the average number of stars the child earns per day, that is 75% of the stars scheduled over the week divided by 7. With a pace of 11.4 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> a day, a 1-day reward costs about 11 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> and a 1-month reward about 340 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>. The price is rounded, then fixed when the reward is created; it doesn't change if the routines change afterwards.</p>
-<p>The price shown is the price saved: in the catalogue it is recalculated each time a box is ticked or unticked. It never exceeds 5000 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>. For a child with no mandatory routine there is no pace: the app says so and offers to go to the routines, or to tick “Fixed price”.</p>
-<h3 id="p2c-tab">The Rewards tab</h3>
-<p>Open the <strong>Rewards</strong> tab in the bottom bar. It shows the selected child's balance of stars to spend and their pace.</p>
-<figure><a href="img/c1.jpg" target="_blank" rel="noopener"><img src="img/c1.jpg" alt="The Rewards tab, empty then filled" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The Rewards tab, empty then filled</figcaption></figure>
+<section class="part" id="p2c"><h2 data-r="p2c-1"><span class="num">2c</span> Rewards and history</h2>
+<p data-r="p2c-2">The <strong>Rewards</strong> tab sets what the child can get with their stars. Prices are calculated automatically from their pace. This part follows <a href="#p2a">parts 2a</a> (creating the child) and <a href="#p2b">2b</a> (creating the routines): without routines, the pace is zero and no price can be calculated. The <strong>History</strong> tab then shows, day by day, the stars earned, exchanged and broken.</p>
+<p data-r="p2c-3">How prices work: <strong>effort time × pace</strong>. The pace is the average number of stars the child earns per day, that is 75% of the stars scheduled over the week divided by 7. With a pace of 11.4 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> a day, a 1-day reward costs about 11 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> and a 1-month reward about 340 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>. The price is rounded, then fixed when the reward is created; it doesn't change if the routines change afterwards.</p>
+<p data-r="p2c-4">The price shown is the price saved: in the catalogue it is recalculated each time a box is ticked or unticked. It never exceeds 5000 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>. For a child with no mandatory routine there is no pace: the app says so and offers to go to the routines, or to tick “Fixed price”.</p>
+<h3 data-r="p2c-5" id="p2c-tab">The Rewards tab</h3>
+<p data-r="p2c-6">Open the <strong>Rewards</strong> tab in the bottom bar. It shows the selected child's balance of stars to spend and their pace.</p>
+<figure><a href="img/c1.jpg" target="_blank" rel="noopener"><img src="img/c1.jpg" alt="The Rewards tab, empty then filled" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2c-7">The Rewards tab, empty then filled</figcaption></figure>
 <ol>
-<li><strong>Pace</strong>: average stars earned per day (here about 9.9). It's the basis for every price.</li>
-<li><strong>Choose from the catalogue</strong>: the quickest way to start.</li>
-<li><strong>Create a reward</strong>: a reward of your own.</li>
+<li data-r="p2c-8"><strong>Pace</strong>: average stars earned per day (here about 9.9). It's the basis for every price.</li>
+<li data-r="p2c-9"><strong>Choose from the catalogue</strong>: the quickest way to start.</li>
+<li data-r="p2c-10"><strong>Create a reward</strong>: a reward of your own.</li>
 </ol>
-<p>Once filled, the list is sorted by level, from cheapest to most expensive. Each card shows who it's for, the approximate effort time and the price. An event also shows its date. At the bottom of the list, <strong>See the history</strong> opens the History tab.</p>
-<h3 id="p2c-catalog">Choosing from the catalogue</h3>
-<p>The catalogue offers ready-made rewards sorted into six levels. The prices shown are already calculated for each child.</p>
-<figure><a href="img/c2.jpg" target="_blank" rel="noopener"><img src="img/c2.jpg" alt="The reward catalogue, from top to bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The reward catalogue, from top to bottom</figcaption></figure>
+<p data-r="p2c-11">Once filled, the list is sorted by level, from cheapest to most expensive. Each card shows who it's for, the approximate effort time and the price. An event also shows its date. At the bottom of the list, <strong>See the history</strong> opens the History tab.</p>
+<h3 data-r="p2c-12" id="p2c-catalog">Choosing from the catalogue</h3>
+<p data-r="p2c-13">The catalogue offers ready-made rewards sorted into six levels. The prices shown are already calculated for each child.</p>
+<figure><a href="img/c2.jpg" target="_blank" rel="noopener"><img src="img/c2.jpg" alt="The reward catalogue, from top to bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2c-14">The reward catalogue, from top to bottom</figcaption></figure>
 <ol>
-<li><strong>Tick</strong> the rewards that suit you, across all levels.</li>
-<li><strong>Create an event</strong> opens the event form, already filled in.</li>
-<li><strong>Add selection</strong> adds everything ticked in one go. The rewards added are for all children, each at their own price.</li>
+<li data-r="p2c-15"><strong>Tick</strong> the rewards that suit you, across all levels.</li>
+<li data-r="p2c-16"><strong>Create an event</strong> opens the event form, already filled in.</li>
+<li data-r="p2c-17"><strong>Add selection</strong> adds everything ticked in one go. The rewards added are for all children, each at their own price.</li>
 </ol>
 <div class="tbl"><table>
-<thead><tr><th>Level</th><th>Effort time</th><th>Example (pace 11.4)</th></tr></thead>
+<thead><tr><th data-r="p2c-18">Level</th><th data-r="p2c-19">Effort time</th><th data-r="p2c-20">Example (pace 11.4)</th></tr></thead>
 <tbody>
-<tr><td>Little boosts</td><td>about 1 day, for ages 3-5</td><td>One more story: 11 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
-<tr><td>Small treats</td><td>2 to 4 days</td><td>Choose dessert: 25 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
-<tr><td>Time together</td><td>1 to 2 weeks</td><td>Family film night: 160 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
-<tr><td>Outings</td><td>about 1 month</td><td>Visit to a children's farm: 340 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
-<tr><td>Big projects</td><td>about 3 months</td><td>A toy or piece of kit of your choice: 1000 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
-<tr><td>Events</td><td>on a set date</td><td>A show or workshop: created by hand</td></tr>
+<tr><td data-r="p2c-21">Little boosts</td><td data-r="p2c-22">about 1 day, for ages 3-5</td><td data-r="p2c-23">One more story: 11 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
+<tr><td data-r="p2c-24">Small treats</td><td data-r="p2c-25">2 to 4 days</td><td data-r="p2c-26">Choose dessert: 25 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
+<tr><td data-r="p2c-27">Time together</td><td data-r="p2c-28">1 to 2 weeks</td><td data-r="p2c-29">Family film night: 160 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
+<tr><td data-r="p2c-30">Outings</td><td data-r="p2c-31">about 1 month</td><td data-r="p2c-32">Visit to a children's farm: 340 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
+<tr><td data-r="p2c-33">Big projects</td><td data-r="p2c-34">about 3 months</td><td data-r="p2c-35">A toy or piece of kit of your choice: 1000 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg></td></tr>
+<tr><td data-r="p2c-36">Events</td><td data-r="p2c-37">on a set date</td><td data-r="p2c-38">A show or workshop: created by hand</td></tr>
 </tbody></table></div>
-<p>You can come back to the catalogue at any time to add more.</p>
-<h3 id="p2c-create">Creating a reward or an event</h3>
-<p>The form is the same for a reward and an event. Only the level changes: an event is a reward in the “Events” level, with a date.</p>
-<figure><a href="img/c4.jpg" target="_blank" rel="noopener"><img src="img/c4.jpg" alt="The “New event” form" width="660" height="1634" loading="lazy" decoding="async"></a><figcaption>The “New event” form</figcaption></figure>
+<p data-r="p2c-39">You can come back to the catalogue at any time to add more.</p>
+<h3 data-r="p2c-40" id="p2c-create">Creating a reward or an event</h3>
+<p data-r="p2c-41">The form is the same for a reward and an event. Only the level changes: an event is a reward in the “Events” level, with a date.</p>
+<figure><a href="img/c4.jpg" target="_blank" rel="noopener"><img src="img/c4.jpg" alt="The “New event” form" width="660" height="1634" loading="lazy" decoding="async"></a><figcaption data-r="p2c-42">The “New event” form</figcaption></figure>
 <ol>
-<li><strong>Name</strong>: what the child will see, for example “Puppet show”.</li>
-<li><strong>Icon</strong>: tap an icon in the grid or type an emoji.</li>
-<li><strong>Level</strong>: from “Little boosts” to “Events”. Used for sorting, it suggests a default effort time.</li>
-<li><strong>For</strong>: the child concerned.</li>
-<li><strong>Fixed price</strong>: tick this box for a single price for everyone instead of a price based on pace.</li>
-<li><strong>Effort time (days)</strong> if the box is unticked, or <strong>Fixed price (stars)</strong> if it is ticked. Only one field counts.</li>
-<li><strong>Calculated price</strong>: a preview of the price for each child. Here 30 days × 9.9 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>, rounded to 300 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>.</li>
-<li><strong>Date</strong> and <strong>Place</strong>: optional. For an event, set the date; it shows on the card.</li>
-<li><strong>Add</strong> saves the reward to the list.</li>
+<li data-r="p2c-43"><strong>Name</strong>: what the child will see, for example “Puppet show”.</li>
+<li data-r="p2c-44"><strong>Icon</strong>: tap an icon in the grid or type an emoji.</li>
+<li data-r="p2c-45"><strong>Level</strong>: from “Little boosts” to “Events”. Used for sorting, it suggests a default effort time.</li>
+<li data-r="p2c-46"><strong>For</strong>: the child concerned.</li>
+<li data-r="p2c-47"><strong>Fixed price</strong>: tick this box for a single price for everyone instead of a price based on pace.</li>
+<li data-r="p2c-48"><strong>Effort time (days)</strong> if the box is unticked, or <strong>Fixed price (stars)</strong> if it is ticked. Only one field counts.</li>
+<li data-r="p2c-49"><strong>Calculated price</strong>: a preview of the price for each child. Here 30 days × 9.9 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>, rounded to 300 <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg>.</li>
+<li data-r="p2c-50"><strong>Date</strong> and <strong>Place</strong>: optional. For an event, set the date; it shows on the card.</li>
+<li data-r="p2c-51"><strong>Add</strong> saves the reward to the list.</li>
 </ol>
-<p>Tip: for an event, choose an effort time that gives the child time to save up before the date. A show in 10 days ≈ 10 days of effort.</p>
-<h3 id="p2c-history">The History tab</h3>
-<p>The <strong>History</strong> tab shows where the selected child's balance comes from: the last 30 days, day by day, most recent first. Every adult in the family can see it; only parents can break a star or cancel.</p>
-<figure><a href="img/d1.jpg" target="_blank" rel="noopener"><img src="img/d1.jpg" alt="The History tab, top then further down" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The History tab, top then further down</figcaption></figure>
+<p data-r="p2c-52">Tip: for an event, choose an effort time that gives the child time to save up before the date. A show in 10 days ≈ 10 days of effort.</p>
+<h3 data-r="p2c-53" id="p2c-history">The History tab</h3>
+<p data-r="p2c-54">The <strong>History</strong> tab shows where the selected child's balance comes from: the last 30 days, day by day, most recent first. Every adult in the family can see it; only parents can break a star or cancel.</p>
+<figure><a href="img/d1.jpg" target="_blank" rel="noopener"><img src="img/d1.jpg" alt="The History tab, top then further down" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2c-55">The History tab, top then further down</figcaption></figure>
 <ol>
-<li><strong>Selected child</strong>: with several children, tap a name to switch between them.</li>
-<li><strong>Balance</strong>: the stars to spend, and those awaiting approval.</li>
-<li><strong>Break a star</strong>: applies a broken star (Premium, see below).</li>
-<li><strong>The day and its total</strong>: stars earned minus stars exchanged and broken, in green or red.</li>
-<li><strong>Routines approved</strong>: the stars earned that day. They count on the day of the routine, even if approved later.</li>
-<li><strong>Awaiting approval</strong>: routines ticked by the child, not yet approved. They're not included in the total.</li>
-<li><strong>An exchange or a broken star</strong>: the reason, who did it and when, the number of stars and <strong>Cancel</strong>.</li>
+<li data-r="p2c-56"><strong>Selected child</strong>: with several children, tap a name to switch between them.</li>
+<li data-r="p2c-57"><strong>Balance</strong>: the stars to spend, and those awaiting approval.</li>
+<li data-r="p2c-58"><strong>Break a star</strong>: applies a broken star (Premium, see below).</li>
+<li data-r="p2c-59"><strong>The day and its total</strong>: stars earned minus stars exchanged and broken, in green or red.</li>
+<li data-r="p2c-60"><strong>Routines approved</strong>: the stars earned that day. They count on the day of the routine, even if approved later.</li>
+<li data-r="p2c-61"><strong>Awaiting approval</strong>: routines ticked by the child, not yet approved. They're not included in the total.</li>
+<li data-r="p2c-62"><strong>An exchange or a broken star</strong>: the reason, who did it and when, the number of stars and <strong>Cancel</strong>.</li>
 </ol>
-<h3 id="p2c-malus">Broken stars</h3>
-<p class="small"><strong>Premium.</strong> Penalties are part of Premium (<a href="#premium">part 7</a>).</p>
-<p>A broken star takes 1 to 3 stars from the balance to spend, for an immediate slip. The balance never goes below zero, and neither the plant nor the badges are affected. Only a parent can break a star.</p>
-<h4>Preparing preset reasons</h4>
-<p>Preset reasons apply to all children. They make sure the same behaviour costs the same whichever parent is there. They're set up in <strong>Family</strong>, <strong>Penalties</strong> section. Do this once before the first broken star.</p>
-<figure><a href="img/d2.jpg" target="_blank" rel="noopener"><img src="img/d2.jpg" alt="The Penalties section of the Family page, then adding penalties" width="1270" height="1374" loading="lazy" decoding="async"></a><figcaption>The Penalties section of the Family page, then adding penalties</figcaption></figure>
+<h3 data-r="p2c-63" id="p2c-malus">Broken stars</h3>
+<p data-r="p2c-64" class="small"><strong>Premium.</strong> Penalties are part of Premium (<a href="#premium">part 7</a>).</p>
+<p data-r="p2c-65">A broken star takes 1 to 3 stars from the balance to spend, for an immediate slip. The balance never goes below zero, and neither the plant nor the badges are affected. Only a parent can break a star.</p>
+<h4 data-r="p2c-66">Preparing preset reasons</h4>
+<p data-r="p2c-67">Preset reasons apply to all children. They make sure the same behaviour costs the same whichever parent is there. They're set up in <strong>Family</strong>, <strong>Penalties</strong> section. Do this once before the first broken star.</p>
+<figure><a href="img/d2.jpg" target="_blank" rel="noopener"><img src="img/d2.jpg" alt="The Penalties section of the Family page, then adding penalties" width="1270" height="1374" loading="lazy" decoding="async"></a><figcaption data-r="p2c-68">The Penalties section of the Family page, then adding penalties</figcaption></figure>
 <ol>
-<li>The <strong>saved penalties</strong>, with their stars.</li>
-<li><strong>Delete</strong> removes a penalty from the list.</li>
-<li><strong>Add penalties</strong> opens the suggestions window.</li>
-<li><strong>Tick</strong> the suggestions that suit you.</li>
-<li><strong>Reason</strong>: for a reason of your own, type it here.</li>
-<li><strong>Stars</strong>: choose 1, 2 or 3.</li>
-<li><strong>Save</strong> adds the ticked boxes and the typed reason in one go. <strong>Back</strong> closes the window without saving.</li>
+<li data-r="p2c-69">The <strong>saved penalties</strong>, with their stars.</li>
+<li data-r="p2c-70"><strong>Delete</strong> removes a penalty from the list.</li>
+<li data-r="p2c-71"><strong>Add penalties</strong> opens the suggestions window.</li>
+<li data-r="p2c-72"><strong>Tick</strong> the suggestions that suit you.</li>
+<li data-r="p2c-73"><strong>Reason</strong>: for a reason of your own, type it here.</li>
+<li data-r="p2c-74"><strong>Stars</strong>: choose 1, 2 or 3.</li>
+<li data-r="p2c-75"><strong>Save</strong> adds the ticked boxes and the typed reason in one go. <strong>Back</strong> closes the window without saving.</li>
 </ol>
-<p>A reason typed by hand gets the broken heart icon.</p>
+<p data-r="p2c-76">A reason typed by hand gets the broken heart icon.</p>
 <div class="tbl"><table>
-<thead><tr><th>Suggestion</th><th>Stars</th></tr></thead>
+<thead><tr><th data-r="p2c-77">Suggestion</th><th data-r="p2c-78">Stars</th></tr></thead>
 <tbody>
-<tr><td>Refusing to tidy up after several reminders</td><td>1</td></tr>
-<tr><td>Rude word</td><td>1</td></tr>
-<tr><td>Fighting with a brother or sister</td><td>1</td></tr>
-<tr><td>Not listening</td><td>1</td></tr>
-<tr><td>Rough behaviour</td><td>2</td></tr>
-<tr><td>Telling a lie</td><td>2</td></tr>
+<tr><td data-r="p2c-79">Refusing to tidy up after several reminders</td><td data-r="p2c-80">1</td></tr>
+<tr><td data-r="p2c-81">Rude word</td><td data-r="p2c-82">1</td></tr>
+<tr><td data-r="p2c-83">Fighting with a brother or sister</td><td data-r="p2c-84">1</td></tr>
+<tr><td data-r="p2c-85">Not listening</td><td data-r="p2c-86">1</td></tr>
+<tr><td data-r="p2c-87">Rough behaviour</td><td data-r="p2c-88">2</td></tr>
+<tr><td data-r="p2c-89">Telling a lie</td><td data-r="p2c-90">2</td></tr>
 </tbody></table></div>
-<h4>Breaking a star</h4>
-<p>In the <strong>History</strong> tab, tap <strong>Break a star</strong>. The broken star applies to the child chosen at the top of the window (if there are several).</p>
-<figure><a href="img/d3.jpg" target="_blank" rel="noopener"><img src="img/d3.jpg" alt="The “Break a star” window" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The “Break a star” window</figcaption></figure>
+<h4 data-r="p2c-91">Breaking a star</h4>
+<p data-r="p2c-92">In the <strong>History</strong> tab, tap <strong>Break a star</strong>. The broken star applies to the child chosen at the top of the window (if there are several).</p>
+<figure><a href="img/d3.jpg" target="_blank" rel="noopener"><img src="img/d3.jpg" alt="The “Break a star” window" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2c-93">The “Break a star” window</figcaption></figure>
 <ol>
-<li><strong>Tap a preset reason</strong>: it applies straight away, with no further confirmation.</li>
-<li><strong>Other reason</strong>: for an unexpected situation, type the reason.</li>
-<li><strong>Stars</strong>: 1, 2 or 3.</li>
-<li><strong>Manage preset penalties</strong> opens the same window as on the Family page; <strong>Back</strong> returns here.</li>
-<li><strong>Break</strong> applies the other reason.</li>
+<li data-r="p2c-94"><strong>Tap a preset reason</strong>: it applies straight away, with no further confirmation.</li>
+<li data-r="p2c-95"><strong>Other reason</strong>: for an unexpected situation, type the reason.</li>
+<li data-r="p2c-96"><strong>Stars</strong>: 1, 2 or 3.</li>
+<li data-r="p2c-97"><strong>Manage preset penalties</strong> opens the same window as on the Family page; <strong>Back</strong> returns here.</li>
+<li data-r="p2c-98"><strong>Break</strong> applies the other reason.</li>
 </ol>
-<p>The text at the top of the window reminds you of the child's current balance. If the child has no stars to spend, the app says so: there's nothing to break.</p>
-<h4>Cancelling a broken star</h4>
-<figure><a href="img/d4.jpg" target="_blank" rel="noopener"><img src="img/d4.jpg" alt="A broken star in the History tab, then the confirmation" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>A broken star in the History tab, then the confirmation</figcaption></figure>
+<p data-r="p2c-99">The text at the top of the window reminds you of the child's current balance. If the child has no stars to spend, the app says so: there's nothing to break.</p>
+<h4 data-r="p2c-100">Cancelling a broken star</h4>
+<figure><a href="img/d4.jpg" target="_blank" rel="noopener"><img src="img/d4.jpg" alt="A broken star in the History tab, then the confirmation" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2c-101">A broken star in the History tab, then the confirmation</figcaption></figure>
 <ol>
-<li>The <strong>broken star's line</strong>, on the day it was applied: the reason, the parent who broke the star, the time and the number of stars.</li>
-<li><strong>Cancel</strong>: after confirming, the stars are given back to the child. Useful if you picked the wrong child or reason.</li>
+<li data-r="p2c-102">The <strong>broken star's line</strong>, on the day it was applied: the reason, the parent who broke the star, the time and the number of stars.</li>
+<li data-r="p2c-103"><strong>Cancel</strong>: after confirming, the stars are given back to the child. Useful if you picked the wrong child or reason.</li>
 </ol>
 </section>
 
-<section class="part" id="p2d"><h2><span class="num">2d</span> Members and the child's phone</h2>
-<p>The <strong>Family</strong> tab is used to invite the adults who look after the child and to connect the child's phone. This part follows <a href="#p2a">part 2a</a> (creating the child).</p>
-<p>There are two levels of rights:</p>
+<section class="part" id="p2d"><h2 data-r="p2d-1"><span class="num">2d</span> Members and the child's phone</h2>
+<p data-r="p2d-2">The <strong>Family</strong> tab is used to invite the adults who look after the child and to connect the child's phone. This part follows <a href="#p2a">part 2a</a> (creating the child).</p>
+<p data-r="p2d-3">There are two levels of rights:</p>
 <div class="tbl"><table>
-<thead><tr><th>Rights</th><th>What they can do</th></tr></thead>
+<thead><tr><th data-r="p2d-4">Rights</th><th data-r="p2d-5">What they can do</th></tr></thead>
 <tbody>
-<tr><td>Parent</td><td>Everything: routines, rewards, broken stars, members, phones, settings.</td></tr>
-<tr><td>Helper</td><td>Tick and approve routines, exchange rewards. Doesn't break stars or change the settings.</td></tr>
+<tr><td data-r="p2d-6">Parent</td><td data-r="p2d-7">Everything: routines, rewards, broken stars, members, phones, settings.</td></tr>
+<tr><td data-r="p2d-8">Helper</td><td data-r="p2d-9">Tick and approve routines, exchange rewards. Doesn't break stars or change the settings.</td></tr>
 </tbody></table></div>
-<p>Each approval keeps the name of the person who made it, so you know who approved what.</p>
-<p>On the Family page, tap a section's title to unfold it (here <strong>Family members</strong>).</p>
-<figure><a href="img/e1.jpg" target="_blank" rel="noopener"><img src="img/e1.jpg" alt="The Family page" width="660" height="2711" loading="lazy" decoding="async"></a><figcaption>The Family page</figcaption></figure>
+<p data-r="p2d-10">Each approval keeps the name of the person who made it, so you know who approved what.</p>
+<p data-r="p2d-11">On the Family page, tap a section's title to unfold it (here <strong>Family members</strong>).</p>
+<figure><a href="img/e1.jpg" target="_blank" rel="noopener"><img src="img/e1.jpg" alt="The Family page" width="660" height="2711" loading="lazy" decoding="async"></a><figcaption data-r="p2d-12">The Family page</figcaption></figure>
 <ol>
-<li><strong>Child mode here</strong>: your phone switches to child mode (see below).</li>
-<li><strong>Edit</strong> the child.</li>
-<li><strong>Connect their device</strong>: the child's phone.</li>
-<li><strong>Edit</strong> a member.</li>
-<li><strong>Invite a member</strong>.</li>
-<li><strong>Disconnect</strong>: shown under the child for each connected phone.</li>
+<li data-r="p2d-13"><strong>Child mode here</strong>: your phone switches to child mode (see below).</li>
+<li data-r="p2d-14"><strong>Edit</strong> the child.</li>
+<li data-r="p2d-15"><strong>Connect their device</strong>: the child's phone.</li>
+<li data-r="p2d-16"><strong>Edit</strong> a member.</li>
+<li data-r="p2d-17"><strong>Invite a member</strong>.</li>
+<li data-r="p2d-18"><strong>Disconnect</strong>: shown under the child for each connected phone.</li>
 </ol>
-<h3 id="p2d-invite">Inviting a member</h3>
-<p class="small"><strong>Premium.</strong> The free version brings two parents together. Inviting more adults, or helpers, is part of Premium (<a href="#premium">part 7</a>).</p>
-<p>Invitations use a 6-character code valid for 48 hours. Only a parent can invite.</p>
-<figure><a href="img/e2.jpg" target="_blank" rel="noopener"><img src="img/e2.jpg" alt="Inviting a member: the form, then the code" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Inviting a member: the form, then the code</figcaption></figure>
+<h3 data-r="p2d-19" id="p2d-invite">Inviting a member</h3>
+<p data-r="p2d-20" class="small"><strong>Premium.</strong> The free version brings two parents together. Inviting more adults, or helpers, is part of Premium (<a href="#premium">part 7</a>).</p>
+<p data-r="p2d-21">Invitations use a 6-character code valid for 48 hours. Only a parent can invite.</p>
+<figure><a href="img/e2.jpg" target="_blank" rel="noopener"><img src="img/e2.jpg" alt="Inviting a member: the form, then the code" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2d-22">Inviting a member: the form, then the code</figcaption></figure>
 <ol>
-<li><strong>Relationship to the children</strong>: Dad, Mum, Grandad, Grandma, Uncle, Auntie, Godfather, Godmother, Nanny or Other. Each member sees it in their own language (“Mum” shows as “Maman” in French).</li>
-<li><strong>Custom label</strong> (optional): the name shown, for example “Grandma Jo”. Useful when there are two grandmothers. It is shown as typed, without translation.</li>
-<li><strong>Rights</strong>: parent or helper (see the table above).</li>
-<li><strong>Create the code</strong> shows the invitation code.</li>
-<li><strong>Share</strong> sends the code by text message, WhatsApp or e-mail. Otherwise, read it out.</li>
+<li data-r="p2d-23"><strong>Relationship to the children</strong>: Dad, Mum, Grandad, Grandma, Uncle, Auntie, Godfather, Godmother, Nanny or Other. Each member sees it in their own language (“Mum” shows as “Maman” in French).</li>
+<li data-r="p2d-24"><strong>Custom label</strong> (optional): the name shown, for example “Grandma Jo”. Useful when there are two grandmothers. It is shown as typed, without translation.</li>
+<li data-r="p2d-25"><strong>Rights</strong>: parent or helper (see the table above).</li>
+<li data-r="p2d-26"><strong>Create the code</strong> shows the invitation code.</li>
+<li data-r="p2d-27"><strong>Share</strong> sends the code by text message, WhatsApp or e-mail. Otherwise, read it out.</li>
 </ol>
-<p>If the code expires before it is used, simply create a new one.</p>
-<h3 id="p2d-join">For the invited person: joining the family</h3>
-<p>The invited person does these steps on their own phone.</p>
+<p data-r="p2d-28">If the code expires before it is used, simply create a new one.</p>
+<h3 data-r="p2d-29" id="p2d-join">For the invited person: joining the family</h3>
+<p data-r="p2d-30">The invited person does these steps on their own phone.</p>
 <ol>
-<li>They install Gentle Seed and create their account as in <a href="#p1">part 1</a>.</li>
-<li>On the <strong>Welcome</strong> screen, they skip “Create my family” and scroll down to <strong>Join a family</strong> (see the step 3 screenshot in part 1).</li>
-<li>They enter the <strong>invitation code</strong>, then tap <strong>Continue</strong>. After reading the family and the rights shown, they tap <strong>Join</strong>.</li>
-<li>They arrive on the Today screen, with the children and routines in place. The relationship and rights chosen in the invitation apply automatically.</li>
+<li data-r="p2d-31">They install Gentle Seed and create their account as in <a href="#p1">part 1</a>.</li>
+<li data-r="p2d-32">On the <strong>Welcome</strong> screen, they skip “Create my family” and scroll down to <strong>Join a family</strong> (see the step 3 screenshot in part 1).</li>
+<li data-r="p2d-33">They enter the <strong>invitation code</strong>, then tap <strong>Continue</strong>. After reading the family and the rights shown, they tap <strong>Join</strong>.</li>
+<li data-r="p2d-34">They arrive on the Today screen, with the children and routines in place. The relationship and rights chosen in the invitation apply automatically.</li>
 </ol>
-<p>Careful: don't create a second family by mistake. The children and routines wouldn't be shared.</p>
-<h3 id="p2d-members">Editing or removing a member</h3>
-<p>Tap <strong>Edit</strong> next to the member. Everyone can change their own relationship and label. Rights and removing another member are for parents only.</p>
-<figure><a href="img/e4.jpg" target="_blank" rel="noopener"><img src="img/e4.jpg" alt="Your card, and another member&#x27;s card" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Your card, and another member&#x27;s card</figcaption></figure>
+<p data-r="p2d-35">Careful: don't create a second family by mistake. The children and routines wouldn't be shared.</p>
+<h3 data-r="p2d-36" id="p2d-members">Editing or removing a member</h3>
+<p data-r="p2d-37">Tap <strong>Edit</strong> next to the member. Everyone can change their own relationship and label. Rights and removing another member are for parents only.</p>
+<figure><a href="img/e4.jpg" target="_blank" rel="noopener"><img src="img/e4.jpg" alt="Your card, and another member&#x27;s card" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p2d-38">Your card, and another member&#x27;s card</figcaption></figure>
 <ol>
-<li><strong>Rights</strong>: change a member from parent to helper, or the other way round.</li>
-<li><strong>Remove from the family</strong>: after confirming, the person no longer has access to the family. The history of their approvals is kept.</li>
-<li><strong>Save</strong> confirms the changes.</li>
+<li data-r="p2d-39"><strong>Rights</strong>: change a member from parent to helper, or the other way round.</li>
+<li data-r="p2d-40"><strong>Remove from the family</strong>: after confirming, the person no longer has access to the family. The history of their approvals is kept.</li>
+<li data-r="p2d-41"><strong>Save</strong> confirms the changes.</li>
 </ol>
-<p>Your own card has no rights or removal: a parent can't lower their own rights or remove themselves by mistake.</p>
-<h3 id="p2d-families">Several families</h3>
-<p>One account can create up to 3 families and join others with an invitation code. In each family, your rights (parent or relative) are the ones that family gave you.</p>
+<p data-r="p2d-42">Your own card has no rights or removal: a parent can't lower their own rights or remove themselves by mistake.</p>
+<h3 data-r="p2d-43" id="p2d-families">Several families</h3>
+<p data-r="p2d-44">One account can create up to 3 families and join others with an invitation code. In each family, your rights (parent or relative) are the ones that family gave you.</p>
 <ol>
-<li>Tap <strong>Create or join another family</strong> on the Family tab (in the Account and backup section while you only have one family).</li>
-<li>From the second family on, the <strong>My families</strong> section lists them. Tap a family to open it: the app reloads on it, and will open it again next time on this phone.</li>
-<li>You need an internet connection to switch family. The <strong>Back</strong> link on the Welcome screen returns to the open family.</li>
+<li data-r="p2d-45">Tap <strong>Create or join another family</strong> on the Family tab (in the Account and backup section while you only have one family).</li>
+<li data-r="p2d-46">From the second family on, the <strong>My families</strong> section lists them. Tap a family to open it: the app reloads on it, and will open it again next time on this phone.</li>
+<li data-r="p2d-47">You need an internet connection to switch family. The <strong>Back</strong> link on the Welcome screen returns to the open family.</li>
 </ol>
-<p>Once you have created 3 families, the app says so: you can still join others with a code. You can only switch family from the Family tab.</p>
-<h3 id="p2d-device">Connecting the child's phone</h3>
-<p>The child has no account and no e-mail: their phone is connected with a single-use code, valid for 15 minutes.</p>
-<figure><a href="img/e5.jpg" target="_blank" rel="noopener"><img src="img/e5.jpg" alt="The code on the parent&#x27;s phone, entering it on the child&#x27;s phone, the child&#x27;s screen" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>The code on the parent&#x27;s phone, entering it on the child&#x27;s phone, the child&#x27;s screen</figcaption></figure>
+<p data-r="p2d-48">Once you have created 3 families, the app says so: you can still join others with a code. You can only switch family from the Family tab.</p>
+<h3 data-r="p2d-49" id="p2d-device">Connecting the child's phone</h3>
+<p data-r="p2d-50">The child has no account and no e-mail: their phone is connected with a single-use code, valid for 15 minutes.</p>
+<figure><a href="img/e5.jpg" target="_blank" rel="noopener"><img src="img/e5.jpg" alt="The code on the parent&#x27;s phone, entering it on the child&#x27;s phone, the child&#x27;s screen" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption data-r="p2d-51">The code on the parent&#x27;s phone, entering it on the child&#x27;s phone, the child&#x27;s screen</figcaption></figure>
 <ol>
-<li>On your phone: <strong>Family</strong>, then <strong>Connect their device</strong> under the child. A 6-character code appears.</li>
-<li>On the child's phone: open Gentle Seed and tap <strong>I have a child code</strong> on the sign-in screen (see <a href="#p1">part 1</a>).</li>
-<li>Enter the code, then tap <strong>Connect this phone</strong>.</li>
-<li>The child arrives on their screen: their name, stars, pot and the day's routines. The <strong>padlock</strong> (1) lets a parent disconnect this phone. If the code is forgotten, the <strong>Forgot the code?</strong> link asks for the account password; after too many attempts you have to wait. Offline, if some ticks have not been sent yet, a confirmation warns that they would be lost. The <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg> button (2) chooses this phone's language. Right after, Gentle Seed offers to turn on their reminders (<a href="#p4-reminders">part 4</a>).</li>
-<li>On your phone, tap <strong>Done</strong>. The phone appears under the child on the Family page.</li>
+<li data-r="p2d-52">On your phone: <strong>Family</strong>, then <strong>Connect their device</strong> under the child. A 6-character code appears.</li>
+<li data-r="p2d-53">On the child's phone: open Gentle Seed and tap <strong>I have a child code</strong> on the sign-in screen (see <a href="#p1">part 1</a>).</li>
+<li data-r="p2d-54">Enter the code, then tap <strong>Connect this phone</strong>.</li>
+<li data-r="p2d-55">The child arrives on their screen: their name, stars, pot and the day's routines. The <strong>padlock</strong> (1) lets a parent disconnect this phone. If the code is forgotten, the <strong>Forgot the code?</strong> link asks for the account password; after too many attempts you have to wait. Offline, if some ticks have not been sent yet, a confirmation warns that they would be lost. The <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.lang"/></svg> button (2) chooses this phone's language. Right after, Gentle Seed offers to turn on their reminders (<a href="#p4-reminders">part 4</a>).</li>
+<li data-r="p2d-56">On your phone, tap <strong>Done</strong>. The phone appears under the child on the Family page.</li>
 </ol>
-<p>To remove a phone (lost, replaced, an old test): <strong>Disconnect</strong> on its line, then confirm. A new code will be needed to reconnect it.</p>
-<figure><a href="img/e8.jpg" target="_blank" rel="noopener"><img src="img/e8.jpg" alt="Confirming a device disconnection" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>Confirming a device disconnection</figcaption></figure>
-<h3 id="p2d-childmode">Child mode on your phone</h3>
-<p>For a child without a phone, your phone can switch to child mode while they tick their routines.</p>
-<figure><a href="img/e6.jpg" target="_blank" rel="noopener"><img src="img/e6.jpg" alt="Creating the parent code, child mode, leaving child mode" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>Creating the parent code, child mode, leaving child mode</figcaption></figure>
+<p data-r="p2d-57">To remove a phone (lost, replaced, an old test): <strong>Disconnect</strong> on its line, then confirm. A new code will be needed to reconnect it.</p>
+<figure><a href="img/e8.jpg" target="_blank" rel="noopener"><img src="img/e8.jpg" alt="Confirming a device disconnection" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2d-58">Confirming a device disconnection</figcaption></figure>
+<h3 data-r="p2d-59" id="p2d-childmode">Child mode on your phone</h3>
+<p data-r="p2d-60">For a child without a phone, your phone can switch to child mode while they tick their routines.</p>
+<figure><a href="img/e6.jpg" target="_blank" rel="noopener"><img src="img/e6.jpg" alt="Creating the parent code, child mode, leaving child mode" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption data-r="p2d-61">Creating the parent code, child mode, leaving child mode</figcaption></figure>
 <ol>
-<li><strong>Family</strong>, then <strong>Child mode here</strong>, the first button under the child.</li>
-<li>The first time, create a <strong>4-digit parent code</strong>. It will be asked for to leave child mode on this phone; don't give it to the child.</li>
-<li>The child's screen appears, just as on their own phone.</li>
-<li>To go back to the parent area, tap the <strong>padlock</strong> (1) and enter the parent code.</li>
+<li data-r="p2d-62"><strong>Family</strong>, then <strong>Child mode here</strong>, the first button under the child.</li>
+<li data-r="p2d-63">The first time, create a <strong>4-digit parent code</strong>. It will be asked for to leave child mode on this phone; don't give it to the child.</li>
+<li data-r="p2d-64">The child's screen appears, just as on their own phone.</li>
+<li data-r="p2d-65">To go back to the parent area, tap the <strong>padlock</strong> (1) and enter the parent code.</li>
 </ol>
-<p>The phone appears under the child as “Dad's phone (child mode)”. Going back into child mode reuses the same line instead of creating a new one.</p>
-<h3 id="p2d-shared">One device for several children</h3>
-<p>A tablet or a phone can serve several children of the family. In <strong>Connect their device</strong> or <strong>Child mode here</strong>, tick one or more children. With a single child, nothing changes.</p>
+<p data-r="p2d-66">The phone appears under the child as “Dad's phone (child mode)”. Going back into child mode reuses the same line instead of creating a new one.</p>
+<h3 data-r="p2d-67" id="p2d-shared">One device for several children</h3>
+<p data-r="p2d-68">A tablet or a phone can serve several children of the family. In <strong>Connect their device</strong> or <strong>Child mode here</strong>, tick one or more children. With a single child, nothing changes.</p>
 <ol>
-<li>From two children, the opening screen asks <strong>Who are you?</strong>: each child taps their avatar.</li>
-<li>They then tap their 3 secret pictures out of 9 (animals and fruit), in order: this is the <strong>child's code</strong>. After 5 wrong tries, the child waits one minute.</li>
-<li>The <strong>Switch child</strong> button hands the device to another child.</li>
+<li data-r="p2d-69">From two children, the opening screen asks <strong>Who are you?</strong>: each child taps their avatar.</li>
+<li data-r="p2d-70">They then tap their 3 secret pictures out of 9 (animals and fruit), in order: this is the <strong>child's code</strong>. After 5 wrong tries, the child waits one minute.</li>
+<li data-r="p2d-71">The <strong>Switch child</strong> button hands the device to another child.</li>
 </ol>
-<p>A parent chooses each child's code when connecting the device, or later with <strong>Edit</strong>, then <strong>Child's code</strong>. It is never shown again: if it is forgotten, choose a new one. A child alone on their device has no code. Each child's ticks stay separate, even offline. <strong>Disconnect</strong> on the device under one child removes it for every connected child.</p>
-<h3 id="p2d-editchild">Editing a child</h3>
-<p>Tap <strong>Edit</strong> under the child to change their name, avatar or pot colour.</p>
-<figure><a href="img/e7.jpg" target="_blank" rel="noopener"><img src="img/e7.jpg" alt="The edit child card" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The edit child card</figcaption></figure>
-<p>Only the first name is stored: no surname or date of birth. <strong>Delete</strong> erases the child together with their routines, stars and garden. Only use it for a child created by mistake.</p>
+<p data-r="p2d-72">A parent chooses each child's code when connecting the device, or later with <strong>Edit</strong>, then <strong>Child's code</strong>. It is never shown again: if it is forgotten, choose a new one. A child alone on their device has no code. Each child's ticks stay separate, even offline. <strong>Disconnect</strong> on the device under one child removes it for every connected child.</p>
+<h3 data-r="p2d-73" id="p2d-editchild">Editing a child</h3>
+<p data-r="p2d-74">Tap <strong>Edit</strong> under the child to change their name, avatar or pot colour.</p>
+<figure><a href="img/e7.jpg" target="_blank" rel="noopener"><img src="img/e7.jpg" alt="The edit child card" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p2d-75">The edit child card</figcaption></figure>
+<p data-r="p2d-76">Only the first name is stored: no surname or date of birth. <strong>Delete</strong> erases the child together with their routines, stars and garden. Only use it for a child created by mistake.</p>
 </section>
 
-<section class="part" id="p3"><h2><span class="num">3</span> A parent's daily routine</h2>
-<p>Every day, a parent does three things: tick or approve routines, exchange rewards and, when needed, schedule a break. Everything happens in the <strong>Today</strong> and <strong>Rewards</strong> tabs; broken stars are in <a href="#p2c">part 2c</a>. Breaks are scheduled in <strong>Family</strong> (<a href="#p6-pause">part 6</a>).</p>
-<p>The rule to remember: a star only counts once it is <strong>approved</strong> by an adult. Anything not declined is approved automatically after midnight, in the family's time zone.</p>
-<h3 id="p3-today">The Today screen</h3>
-<p>This is the opening screen. For each child it shows the routines scheduled that day.</p>
-<figure><a href="img/f1.jpg" target="_blank" rel="noopener"><img src="img/f1.jpg" alt="The Today screen, top and bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The Today screen, top and bottom</figcaption></figure>
+<section class="part" id="p3"><h2 data-r="p3-1"><span class="num">3</span> A parent's daily routine</h2>
+<p data-r="p3-2">Every day, a parent does three things: tick or approve routines, exchange rewards and, when needed, schedule a break. Everything happens in the <strong>Today</strong> and <strong>Rewards</strong> tabs; broken stars are in <a href="#p2c">part 2c</a>. Breaks are scheduled in <strong>Family</strong> (<a href="#p6-pause">part 6</a>).</p>
+<p data-r="p3-3">The rule to remember: a star only counts once it is <strong>approved</strong> by an adult. Anything not declined is approved automatically after midnight, in the family's time zone.</p>
+<h3 data-r="p3-4" id="p3-today">The Today screen</h3>
+<p data-r="p3-5">This is the opening screen. For each child it shows the routines scheduled that day.</p>
+<figure><a href="img/f1.jpg" target="_blank" rel="noopener"><img src="img/f1.jpg" alt="The Today screen, top and bottom" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p3-6">The Today screen, top and bottom</figcaption></figure>
 <ol>
-<li><strong>Arrows</strong>: go back up to 6 days to tick a forgotten routine. You can't go into the future.</li>
-<li><strong>To spend</strong>: the child's star balance.</li>
-<li><strong>Day 6/14, 4 good days</strong>: the current flower's progress and its number of good days.</li>
-<li><strong>Counter</strong>: routines done out of the day's total.</li>
-<li><strong>Tick box</strong> for each routine.</li>
-<li><strong>+ One-off routine</strong>: adds a one-time routine (<a href="#p2b">part 2b</a>).</li>
+<li data-r="p3-7"><strong>Arrows</strong>: go back up to 6 days to tick a forgotten routine. You can't go into the future.</li>
+<li data-r="p3-8"><strong>To spend</strong>: the child's star balance.</li>
+<li data-r="p3-9"><strong>Day 6/14, 4 good days</strong>: the current flower's progress and its number of good days.</li>
+<li data-r="p3-10"><strong>Counter</strong>: routines done out of the day's total.</li>
+<li data-r="p3-11"><strong>Tick box</strong> for each routine.</li>
+<li data-r="p3-12"><strong>+ One-off routine</strong>: adds a one-time routine (<a href="#p2b">part 2b</a>).</li>
 </ol>
-<p>The light-bulb banner gives a different tip each day. It only shows on the current day.</p>
-<h3 id="p3-kidrow">Choosing the child shown</h3>
-<p>With several children, a row of avatars at the top of the Today, Routines, Rewards and History tabs chooses the child shown. On Today, <strong>All</strong> comes first and shows every child. The <strong>Approve all</strong> button only approves the routines of the child shown, or those of all the children with All. Your choice is kept on the phone. With a single child, there is nothing to choose.</p>
-<h3 id="p3-validate">Ticking and approving routines</h3>
-<p>It all depends on who ticks:</p>
+<p data-r="p3-13">The light-bulb banner gives a different tip each day. It only shows on the current day.</p>
+<h3 data-r="p3-14" id="p3-kidrow">Choosing the child shown</h3>
+<p data-r="p3-15">With several children, a row of avatars at the top of the Today, Routines, Rewards and History tabs chooses the child shown. On Today, <strong>All</strong> comes first and shows every child. The <strong>Approve all</strong> button only approves the routines of the child shown, or those of all the children with All. Your choice is kept on the phone. With a single child, there is nothing to choose.</p>
+<h3 data-r="p3-16" id="p3-validate">Ticking and approving routines</h3>
+<p data-r="p3-17">It all depends on who ticks:</p>
 <div class="tbl"><table>
-<thead><tr><th>Who ticks</th><th>What happens</th></tr></thead>
+<thead><tr><th data-r="p3-18">Who ticks</th><th data-r="p3-19">What happens</th></tr></thead>
 <tbody>
-<tr><td>An adult, from the Today screen</td><td>The routine is approved straight away: it turns green with “<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg> Dad”.</td></tr>
-<tr><td>The child, from their phone or in child mode</td><td>The routine moves to the <strong>To approve</strong> section at the top of the Today screen.</td></tr>
+<tr><td data-r="p3-20">An adult, from the Today screen</td><td data-r="p3-21">The routine is approved straight away: it turns green with “<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg> Dad”.</td></tr>
+<tr><td data-r="p3-22">The child, from their phone or in child mode</td><td data-r="p3-23">The routine moves to the <strong>To approve</strong> section at the top of the Today screen.</td></tr>
 </tbody></table></div>
-<figure><a href="img/f2.jpg" target="_blank" rel="noopener"><img src="img/f2.jpg" alt="The “To approve” section, then the approved routines" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The “To approve” section, then the approved routines</figcaption></figure>
+<figure><a href="img/f2.jpg" target="_blank" rel="noopener"><img src="img/f2.jpg" alt="The “To approve” section, then the approved routines" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p3-24">The “To approve” section, then the approved routines</figcaption></figure>
 <ol>
-<li><strong>Approve all</strong> approves all waiting routines in one go.</li>
-<li><strong>Decline</strong> (<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.close"/></svg>): the routine needs doing again, with no penalty. No stars are given.</li>
-<li><strong>Approve</strong> (<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg>): the stars are added to the balance and count towards the flower.</li>
+<li data-r="p3-25"><strong>Approve all</strong> approves all waiting routines in one go.</li>
+<li data-r="p3-26"><strong>Decline</strong> (<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.close"/></svg>): the routine needs doing again, with no penalty. No stars are given.</li>
+<li data-r="p3-27"><strong>Approve</strong> (<svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.check"/></svg>): the stars are added to the balance and count towards the flower.</li>
 </ol>
-<p>Each line shows the child, the day, the stars and who ticked the routine. If you do nothing, everything left is approved automatically after midnight.</p>
-<p>Ticked by mistake? Tap the box again within 5 minutes to untick it. After that the routine is approved for good; to take stars away, use a broken star.</p>
-<h3 id="p3-redeem">Exchanging a reward</h3>
-<p>When the child has enough stars, the exchange is done in the <strong>Rewards</strong> tab, choosing the child at the top if there are several.</p>
-<figure><a href="img/f3.jpg" target="_blank" rel="noopener"><img src="img/f3.jpg" alt="The prices available, then the confirmation" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>The prices available, then the confirmation</figcaption></figure>
+<p data-r="p3-28">Each line shows the child, the day, the stars and who ticked the routine. If you do nothing, everything left is approved automatically after midnight.</p>
+<p data-r="p3-29">Ticked by mistake? Tap the box again within 5 minutes to untick it. After that the routine is approved for good; to take stars away, use a broken star.</p>
+<h3 data-r="p3-30" id="p3-redeem">Exchanging a reward</h3>
+<p data-r="p3-31">When the child has enough stars, the exchange is done in the <strong>Rewards</strong> tab, choosing the child at the top if there are several.</p>
+<figure><a href="img/f3.jpg" target="_blank" rel="noopener"><img src="img/f3.jpg" alt="The prices available, then the confirmation" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p3-32">The prices available, then the confirmation</figcaption></figure>
 <ol>
-<li><strong>Price in solid green</strong>: the child has enough stars. Tap the price to exchange.</li>
-<li><strong>Price with a light outline</strong>: not enough stars yet, and the button does nothing.</li>
+<li data-r="p3-33"><strong>Price in solid green</strong>: the child has enough stars. Tap the price to exchange.</li>
+<li data-r="p3-34"><strong>Price with a light outline</strong>: not enough stars yet, and the button does nothing.</li>
 </ol>
-<p>Confirm with <strong>Exchange</strong>: the price is taken from the balance and the message “Reward exchanged” appears. The reward stays in the list and can be exchanged again later.</p>
-<p>The child can also exchange it themselves from their phone (<a href="#p4">part 4</a>).</p>
-<p>Each exchange is recorded in the <strong>History</strong> tab, on the day of the exchange, with the price, who made it and when. A parent can <strong>cancel</strong> it (1): after confirming, the stars are given back to the child.</p>
-<figure><a href="img/h2.jpg" target="_blank" rel="noopener"><img src="img/h2.jpg" alt="An exchange in the History tab" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>An exchange in the History tab</figcaption></figure>
-<p>Tapping a reward card (outside the price) opens it for editing or deleting.</p>
-<p>If the child's pace changes by more than 20% (routines added or deleted), a banner offers to recalculate the prices.</p>
-<h3 id="p3-pause-day">A day on a break</h3>
-<p>A break makes days neutral: they count neither for nor against the flower. Nothing is lost during a trip, some rest or a weekend at the grandparents'. Breaks are scheduled in <strong>Family</strong>, <strong>Holidays and breaks</strong> section (<a href="#p6-pause">part 6</a>).</p>
-<figure><a href="img/f4.jpg" target="_blank" rel="noopener"><img src="img/f4.jpg" alt="A child's card on a break day" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>A child's card on a break day</figcaption></figure>
+<p data-r="p3-35">Confirm with <strong>Exchange</strong>: the price is taken from the balance and the message “Reward exchanged” appears. The reward stays in the list and can be exchanged again later.</p>
+<p data-r="p3-36">The child can also exchange it themselves from their phone (<a href="#p4">part 4</a>).</p>
+<p data-r="p3-37">Each exchange is recorded in the <strong>History</strong> tab, on the day of the exchange, with the price, who made it and when. A parent can <strong>cancel</strong> it (1): after confirming, the stars are given back to the child.</p>
+<figure><a href="img/h2.jpg" target="_blank" rel="noopener"><img src="img/h2.jpg" alt="An exchange in the History tab" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p3-38">An exchange in the History tab</figcaption></figure>
+<p data-r="p3-39">Tapping a reward card (outside the price) opens it for editing or deleting.</p>
+<p data-r="p3-40">If the child's pace changes by more than 20% (routines added or deleted), a banner offers to recalculate the prices.</p>
+<h3 data-r="p3-41" id="p3-pause-day">A day on a break</h3>
+<p data-r="p3-42">A break makes days neutral: they count neither for nor against the flower. Nothing is lost during a trip, some rest or a weekend at the grandparents'. Breaks are scheduled in <strong>Family</strong>, <strong>Holidays and breaks</strong> section (<a href="#p6-pause">part 6</a>).</p>
+<figure><a href="img/f4.jpg" target="_blank" rel="noopener"><img src="img/f4.jpg" alt="A child's card on a break day" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p3-43">A child's card on a break day</figcaption></figure>
 <ol>
-<li><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg> On a break</strong> and the reason, under the child's name. The flower line says "neutral day".</li>
-<li>The <strong>counter</strong> is replaced by <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg>: the day doesn't count.</li>
-<li>The routines are still shown: you can still tick one, and it earns its stars.</li>
+<li data-r="p3-44"><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg> On a break</strong> and the reason, under the child's name. The flower line says "neutral day".</li>
+<li data-r="p3-45">The <strong>counter</strong> is replaced by <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg>: the day doesn't count.</li>
+<li data-r="p3-46">The routines are still shown: you can still tick one, and it earns its stars.</li>
 </ol>
-<p>If a break falls during adapted holidays, the break takes priority: <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg> replaces <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> and the day stays neutral.</p></section>
+<p data-r="p3-47">If a break falls during adapted holidays, the break takes priority: <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg> replaces <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> and the day stays neutral.</p></section>
 
-<section class="part" id="p4"><h2><span class="num">4</span> The child's side</h2>
-<p>This part shows what the child sees on their phone or in child mode (<a href="#p2d">part 2d</a>). Go through it with them the first time. The child's screens talk to them directly (“My routines”, “My garden”).</p>
+<section class="part" id="p4"><h2 data-r="p4-1"><span class="num">4</span> The child's side</h2>
+<p data-r="p4-2">This part shows what the child sees on their phone or in child mode (<a href="#p2d">part 2d</a>). Go through it with them the first time. The child's screens talk to them directly (“My routines”, “My garden”).</p>
 <div class="tbl"><table>
-<thead><tr><th>Tab</th><th>What they do there</th></tr></thead>
+<thead><tr><th data-r="p4-3">Tab</th><th data-r="p4-4">What they do there</th></tr></thead>
 <tbody>
-<tr><td>My routines</td><td>Tick what they've done, start a timer challenge and set their reminders.</td></tr>
-<tr><td>Rewards</td><td>See what they can get and how many stars they still need.</td></tr>
-<tr><td>My garden</td><td>Follow their flower, the season's flower bed and the year's garden.</td></tr>
-<tr><td>Badges</td><td>See the badges they've earned and the next ones.</td></tr>
+<tr><td data-r="p4-5">My routines</td><td data-r="p4-6">Tick what they've done, start a timer challenge and set their reminders.</td></tr>
+<tr><td data-r="p4-7">Rewards</td><td data-r="p4-8">See what they can get and how many stars they still need.</td></tr>
+<tr><td data-r="p4-9">My garden</td><td data-r="p4-10">Follow their flower, the season's flower bed and the year's garden.</td></tr>
+<tr><td data-r="p4-11">Badges</td><td data-r="p4-12">See the badges they've earned and the next ones.</td></tr>
 </tbody></table></div>
-<p>The child can't change anything: not the routines, the prices or the broken stars. The padlock at the top is for parents.</p>
-<h3 id="p4-routines">My routines</h3>
-<p>The opening screen shows the day's routines sorted by time of day: one-offs, morning, day, evening. If only bonus challenges are left, the screen says so: “Only bonus challenges today!”.</p>
-<figure><a href="img/g1.jpg" target="_blank" rel="noopener"><img src="img/g1.jpg" alt="My routines, before and after ticking" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>My routines, before and after ticking</figcaption></figure>
+<p data-r="p4-13">The child can't change anything: not the routines, the prices or the broken stars. The padlock at the top is for parents.</p>
+<h3 data-r="p4-14" id="p4-routines">My routines</h3>
+<p data-r="p4-15">The opening screen shows the day's routines sorted by time of day: one-offs, morning, day, evening. If only bonus challenges are left, the screen says so: “Only bonus challenges today!”.</p>
+<figure><a href="img/g1.jpg" target="_blank" rel="noopener"><img src="img/g1.jpg" alt="My routines, before and after ticking" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p4-16">My routines, before and after ticking</figcaption></figure>
 <ol>
-<li>The <strong>stars</strong> to spend.</li>
-<li>The <strong>padlock</strong>: for parents (parent code or a little sum).</li>
-<li>The <strong>current flower</strong>: its stage, a circle for each day and the date it opens.</li>
-<li>The <strong>tick box</strong>: the child taps it when the routine is done.</li>
-<li>The <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg></strong> at the end of the line opens <strong>My reminders</strong> (<a href="#p4-reminders">see below</a>).</li>
-<li>The routine turns yellow with an <strong>hourglass</strong>: “Your parents will approve”.</li>
-<li>The stars <strong>awaiting approval</strong> show under the flower; they join the balance once a parent approves them.</li>
+<li data-r="p4-17">The <strong>stars</strong> to spend.</li>
+<li data-r="p4-18">The <strong>padlock</strong>: for parents (parent code or a little sum).</li>
+<li data-r="p4-19">The <strong>current flower</strong>: its stage, a circle for each day and the date it opens.</li>
+<li data-r="p4-20">The <strong>tick box</strong>: the child taps it when the routine is done.</li>
+<li data-r="p4-21">The <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg></strong> at the end of the line opens <strong>My reminders</strong> (<a href="#p4-reminders">see below</a>).</li>
+<li data-r="p4-22">The routine turns yellow with an <strong>hourglass</strong>: “Your parents will approve”.</li>
+<li data-r="p4-23">The stars <strong>awaiting approval</strong> show under the flower; they join the balance once a parent approves them.</li>
 </ol>
-<p>The child can untick as long as a parent hasn't approved. Without internet, ticks are saved on the phone and sent as soon as the connection is back.</p>
-<h3 id="p4-pause-day">A break day</h3>
-<p>On a break day, the child's day stays calm: a message explains that the flower stays the same, and the routines are folded away.</p>
-<figure><a href="img/g7.jpg" target="_blank" rel="noopener"><img src="img/g7.jpg" alt="A break day, then the routines unfolded" width="1270" height="1243" loading="lazy" decoding="async"></a><figcaption>A break day, then the routines unfolded</figcaption></figure>
+<p data-r="p4-24">The child can untick as long as a parent hasn't approved. Without internet, ticks are saved on the phone and sent as soon as the connection is back.</p>
+<h3 data-r="p4-25" id="p4-pause-day">A break day</h3>
+<p data-r="p4-26">On a break day, the child's day stays calm: a message explains that the flower stays the same, and the routines are folded away.</p>
+<figure><a href="img/g7.jpg" target="_blank" rel="noopener"><img src="img/g7.jpg" alt="A break day, then the routines unfolded" width="1270" height="1243" loading="lazy" decoding="async"></a><figcaption data-r="p4-27">A break day, then the routines unfolded</figcaption></figure>
 <ol>
-<li>The <strong>Break day</strong> message: the flower stays the same, but stars can still be earned.</li>
-<li><strong>Do my routines anyway</strong> unfolds the day's list.</li>
-<li>Routines are ticked as usual and earn their stars.</li>
+<li data-r="p4-28">The <strong>Break day</strong> message: the flower stays the same, but stars can still be earned.</li>
+<li data-r="p4-29"><strong>Do my routines anyway</strong> unfolds the day's list.</li>
+<li data-r="p4-30">Routines are ticked as usual and earn their stars.</li>
 </ol>
-<p>If the child has already ticked something that day, the list stays unfolded.</p>
-<h3 id="p4-timer">The timer challenge</h3>
-<p>A routine can have a timer (set by the parent in the routine, <a href="#p2b">part 2b</a>). A yellow <strong>X-min challenge</strong> button then appears under the routine.</p>
-<figure><a href="img/g2.jpg" target="_blank" rel="noopener"><img src="img/g2.jpg" alt="The challenge button, the timer, the end of the challenge" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>The challenge button, the timer, the end of the challenge</figcaption></figure>
+<p data-r="p4-31">If the child has already ticked something that day, the list stays unfolded.</p>
+<h3 data-r="p4-32" id="p4-timer">The timer challenge</h3>
+<p data-r="p4-33">A routine can have a timer (set by the parent in the routine, <a href="#p2b">part 2b</a>). A yellow <strong>X-min challenge</strong> button then appears under the routine.</p>
+<figure><a href="img/g2.jpg" target="_blank" rel="noopener"><img src="img/g2.jpg" alt="The challenge button, the timer, the end of the challenge" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption data-r="p4-34">The challenge button, the timer, the end of the challenge</figcaption></figure>
 <ol>
-<li>The child taps <strong>2-min challenge</strong>: the timer starts.</li>
-<li>When they've finished, they tap <strong>I've finished!</strong>. Before the time is up, the message “Challenge won” appears.</li>
-<li>The routine is ticked and goes for approval as usual.</li>
+<li data-r="p4-35">The child taps <strong>2-min challenge</strong>: the timer starts.</li>
+<li data-r="p4-36">When they've finished, they tap <strong>I've finished!</strong>. Before the time is up, the message “Challenge won” appears.</li>
+<li data-r="p4-37">The routine is ticked and goes for approval as usual.</li>
 </ol>
-<p><strong>Stop</strong> stops the timer without ticking. A won challenge doesn't give an extra star, but it counts towards the “Challenges” badges, and the parent sees it in the “To approve” section (“timer challenge won”).</p>
-<h3 id="p4-gifts">Rewards on the child's side</h3>
-<figure><a href="img/g3.jpg" target="_blank" rel="noopener"><img src="img/g3.jpg" alt="The child&#x27;s Rewards tab" width="660" height="2069" loading="lazy" decoding="async"></a><figcaption>The child&#x27;s Rewards tab</figcaption></figure>
+<p data-r="p4-38"><strong>Stop</strong> stops the timer without ticking. A won challenge doesn't give an extra star, but it counts towards the “Challenges” badges, and the parent sees it in the “To approve” section (“timer challenge won”).</p>
+<h3 data-r="p4-39" id="p4-gifts">Rewards on the child's side</h3>
+<figure><a href="img/g3.jpg" target="_blank" rel="noopener"><img src="img/g3.jpg" alt="The child&#x27;s Rewards tab" width="660" height="2069" loading="lazy" decoding="async"></a><figcaption data-r="p4-40">The child&#x27;s Rewards tab</figcaption></figure>
 <ol>
-<li>The <strong>stars to spend</strong> at the top.</li>
-<li><strong>X <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> to go</strong>: what's still needed for each reward. When there are enough stars, the text becomes an <strong>I choose this</strong> button.</li>
+<li data-r="p4-41">The <strong>stars to spend</strong> at the top.</li>
+<li data-r="p4-42"><strong>X <svg class="ic" role="img" aria-label="star" focusable="false"><use href="../../img/icons-1.svg#mk.star"/></svg> to go</strong>: what's still needed for each reward. When there are enough stars, the text becomes an <strong>I choose this</strong> button.</li>
 </ol>
-<p>When the child has enough stars:</p>
-<figure><a href="img/g6.jpg" target="_blank" rel="noopener"><img src="img/g6.jpg" alt="Choosing, confirming, the screen to show the parents, my story" width="1400" height="730" loading="lazy" decoding="async"></a><figcaption>Choosing, confirming, the screen to show the parents, my story</figcaption></figure>
+<p data-r="p4-43">When the child has enough stars:</p>
+<figure><a href="img/g6.jpg" target="_blank" rel="noopener"><img src="img/g6.jpg" alt="Choosing, confirming, the screen to show the parents, my story" width="1400" height="730" loading="lazy" decoding="async"></a><figcaption data-r="p4-44">Choosing, confirming, the screen to show the parents, my story</figcaption></figure>
 <ol>
-<li>They tap <strong>I choose this</strong>, then confirm with <strong>Yes, I choose this!</strong>. The stars are taken straight away.</li>
-<li>A <strong>Well done!</strong> screen asks them to show it to their parents.</li>
-<li>The reward is added to <strong>My story</strong> (3) at the bottom of the tab.</li>
+<li data-r="p4-45">They tap <strong>I choose this</strong>, then confirm with <strong>Yes, I choose this!</strong>. The stars are taken straight away.</li>
+<li data-r="p4-46">A <strong>Well done!</strong> screen asks them to show it to their parents.</li>
+<li data-r="p4-47">The reward is added to <strong>My story</strong> (3) at the bottom of the tab.</li>
 </ol>
-<p>This step needs the internet. The parent sees the exchange in the History tab and can cancel it if needed (<a href="#p3">part 3</a>).</p>
-<h3 id="p4-garden">My garden</h3>
-<p>The garden shows how far the child has come, beyond the current flower.</p>
-<figure><a href="img/g4.jpg" target="_blank" rel="noopener"><img src="img/g4.jpg" alt="My garden, top and bottom of the tab" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>My garden, top and bottom of the tab</figcaption></figure>
+<p data-r="p4-48">This step needs the internet. The parent sees the exchange in the History tab and can cancel it if needed (<a href="#p3">part 3</a>).</p>
+<h3 data-r="p4-49" id="p4-garden">My garden</h3>
+<p data-r="p4-50">The garden shows how far the child has come, beyond the current flower.</p>
+<figure><a href="img/g4.jpg" target="_blank" rel="noopener"><img src="img/g4.jpg" alt="My garden, top and bottom of the tab" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p4-51">My garden, top and bottom of the tab</figcaption></figure>
 <ol>
-<li><strong>The season's flower bed</strong>: the season's flowers, one per fortnight.</li>
-<li><strong>Counter</strong>: finished flowers and the one growing.</li>
-<li><strong>The year's garden</strong>: four flower beds, from autumn to summer. The year changes on 23 September.</li>
-<li><strong>Streak</strong>: the number of good days in a row.</li>
+<li data-r="p4-52"><strong>The season's flower bed</strong>: the season's flowers, one per fortnight.</li>
+<li data-r="p4-53"><strong>Counter</strong>: finished flowers and the one growing.</li>
+<li data-r="p4-54"><strong>The year's garden</strong>: four flower beds, from autumn to summer. The year changes on 23 September.</li>
+<li data-r="p4-55"><strong>Streak</strong>: the number of good days in a row.</li>
 </ol>
 <div class="tbl"><table>
-<thead><tr><th>Flower</th><th>Share of good days in the fortnight</th></tr></thead>
+<thead><tr><th data-r="p4-56">Flower</th><th data-r="p4-57">Share of good days in the fortnight</th></tr></thead>
 <tbody>
-<tr><td>A big flower</td><td>90% or more</td></tr>
-<tr><td>A lovely flower</td><td>65% or more</td></tr>
-<tr><td>A little flower</td><td>35% or more</td></tr>
-<tr><td>A pretty bud</td><td>less than 35%</td></tr>
+<tr><td data-r="p4-58">A big flower</td><td data-r="p4-59">90% or more</td></tr>
+<tr><td data-r="p4-60">A lovely flower</td><td data-r="p4-61">65% or more</td></tr>
+<tr><td data-r="p4-62">A little flower</td><td data-r="p4-63">35% or more</td></tr>
+<tr><td data-r="p4-64">A pretty bud</td><td data-r="p4-65">less than 35%</td></tr>
 </tbody></table></div>
-<p>A good day = at least 75% of the day's scheduled stars approved. Days without routines or on a break count neither for nor against. Each fortnight runs from the first to the last day of the family's week, so two weeks.</p>
-<h3 id="p4-reminders">My reminders</h3>
-<p>The child's sound and reminders are set with the <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg></strong> bell at the end of the “0 of 11 routines done” line in My routines (on a break day, at the end of the break message). They apply to this phone.</p>
-<figure><a href="img/g8.jpg" target="_blank" rel="noopener"><img src="img/g8.jpg" alt="My reminders, then the offer after connecting the phone" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>My reminders, then the offer after connecting the phone</figcaption></figure>
+<p data-r="p4-66">A good day = at least 75% of the day's scheduled stars approved. Days without routines or on a break count neither for nor against. Each fortnight runs from the first to the last day of the family's week, so two weeks.</p>
+<h3 data-r="p4-67" id="p4-reminders">My reminders</h3>
+<p data-r="p4-68">The child's sound and reminders are set with the <strong><svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg></strong> bell at the end of the “0 of 11 routines done” line in My routines (on a break day, at the end of the break message). They apply to this phone.</p>
+<figure><a href="img/g8.jpg" target="_blank" rel="noopener"><img src="img/g8.jpg" alt="My reminders, then the offer after connecting the phone" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p4-69">My reminders, then the offer after connecting the phone</figcaption></figure>
 <ol>
-<li><strong>Morning reminder</strong>: time of the first reminder.</li>
-<li><strong>Evening reminder</strong>: time of the second.</li>
-<li><strong>Sound</strong> when a routine is ticked: can be turned off.</li>
-<li><strong>Turn on reminders</strong>, then accept notifications. Once on: <strong>Update reminders</strong> and <strong>Turn off</strong>.</li>
-<li><strong>Later</strong>: closes the window; reminders can still be set with the bell.</li>
-<li><strong>Turn on reminders</strong>: starts them straight away.</li>
+<li data-r="p4-70"><strong>Morning reminder</strong>: time of the first reminder.</li>
+<li data-r="p4-71"><strong>Evening reminder</strong>: time of the second.</li>
+<li data-r="p4-72"><strong>Sound</strong> when a routine is ticked: can be turned off.</li>
+<li data-r="p4-73"><strong>Turn on reminders</strong>, then accept notifications. Once on: <strong>Update reminders</strong> and <strong>Turn off</strong>.</li>
+<li data-r="p4-74"><strong>Later</strong>: closes the window; reminders can still be set with the bell.</li>
+<li data-r="p4-75"><strong>Turn on reminders</strong>: starts them straight away.</li>
 </ol>
-<p>Markers 5 and 6 are for the window that opens once, right after the child's phone is connected (<a href="#p2d-device">part 2d</a>).</p>
-<p>In child mode on a parent's phone, that phone has only one notification subscription: turning on the child's reminders may replace the parent's.</p>
-<h3 id="p4-badges">Badges</h3>
-<figure><a href="img/g5.jpg" target="_blank" rel="noopener"><img src="img/g5.jpg" alt="The Badges tab" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption>The Badges tab</figcaption></figure>
+<p data-r="p4-76">Markers 5 and 6 are for the window that opens once, right after the child's phone is connected (<a href="#p2d-device">part 2d</a>).</p>
+<p data-r="p4-77">In child mode on a parent's phone, that phone has only one notification subscription: turning on the child's reminders may replace the parent's.</p>
+<h3 data-r="p4-78" id="p4-badges">Badges</h3>
+<figure><a href="img/g5.jpg" target="_blank" rel="noopener"><img src="img/g5.jpg" alt="The Badges tab" width="660" height="1247" loading="lazy" decoding="async"></a><figcaption data-r="p4-79">The Badges tab</figcaption></figure>
 <ol>
-<li><strong>Total</strong>: badges earned out of 92.</li>
-<li><strong>Categories</strong>: each category shows its progress.</li>
+<li data-r="p4-80"><strong>Total</strong>: badges earned out of 92.</li>
+<li data-r="p4-81"><strong>Categories</strong>: each category shows its progress.</li>
 </ol>
-<p>An earned badge is in colour with its date. The others are greyed out with a progress bar (0 / 10, 0 / 50…). The milestones go a long way, up to 15,000 routines, to last for years. Broken stars never take a badge away. The “Perfect week” and “Perfect weekend” badges follow the family's week and weekend days.</p>
+<p data-r="p4-82">An earned badge is in colour with its date. The others are greyed out with a progress bar (0 / 10, 0 / 50…). The milestones go a long way, up to 15,000 routines, to last for years. Broken stars never take a badge away. The “Perfect week” and “Perfect weekend” badges follow the family's week and weekend days.</p>
 </section>
 
-<section class="part" id="p5"><h2><span class="num">5</span> Settings</h2>
-<p>The settings are in the <strong>Family</strong> tab, in the <strong>Reminders</strong>, <strong>Settings</strong> and <strong>Account and backup</strong> sections: tap a title to open the section. Some apply to the whole family, others only to the phone you set them on:</p>
+<section class="part" id="p5"><h2 data-r="p5-1"><span class="num">5</span> Settings</h2>
+<p data-r="p5-2">The settings are in the <strong>Family</strong> tab, in the <strong>Reminders</strong>, <strong>Settings</strong> and <strong>Account and backup</strong> sections: tap a title to open the section. Some apply to the whole family, others only to the phone you set them on:</p>
 <div class="tbl"><table>
-<thead><tr><th>Setting</th><th>Applies to</th></tr></thead>
+<thead><tr><th data-r="p5-3">Setting</th><th data-r="p5-4">Applies to</th></tr></thead>
 <tbody>
 <tr><td>Week and time zone</td><td>The whole family</td></tr>
-<tr><td>Automatic approval</td><td>The whole family</td></tr>
-<tr><td>Reminders</td><td>This phone (each parent turns on their own)</td></tr>
+<tr><td data-r="p5-7">Automatic approval</td><td data-r="p5-8">The whole family</td></tr>
+<tr><td data-r="p5-9">Reminders</td><td data-r="p5-10">This phone (each parent turns on their own)</td></tr>
 <tr><td>Language</td><td>This phone</td></tr>
-<tr><td>Parent code</td><td>This phone</td></tr>
-<tr><td>Backup</td><td>The whole family</td></tr>
-<tr><td>Family name</td><td>The whole family</td></tr>
+<tr><td data-r="p5-13">Parent code</td><td data-r="p5-14">This phone</td></tr>
+<tr><td data-r="p5-15">Backup</td><td data-r="p5-16">The whole family</td></tr>
+<tr><td data-r="p5-17">Family name</td><td data-r="p5-18">The whole family</td></tr>
 </tbody></table></div>
-<h3 id="p5-week">Week and time zone</h3>
-<figure><a href="img/w2.jpg" target="_blank" rel="noopener"><img src="img/w2.jpg" alt="The Week and time zone section, then editing" width="1270" height="1730" loading="lazy" decoding="async"></a><figcaption>The Week and time zone section, then editing</figcaption></figure>
+<h3 data-r="p5-19" id="p5-week">Week and time zone</h3>
+<figure><a href="img/w2.jpg" target="_blank" rel="noopener"><img src="img/w2.jpg" alt="The Week and time zone section, then editing" width="1270" height="1730" loading="lazy" decoding="async"></a><figcaption data-r="p5-20">The Week and time zone section, then editing</figcaption></figure>
 <ol>
-<li><strong>Edit</strong> opens the same window as when the family was created (<a href="#p1-week">part 1</a>).</li>
+<li data-r="p5-21"><strong>Edit</strong> opens the same window as when the family was created (<a href="#p1-week">part 1</a>).</li>
 </ol>
-<p>Badges already earned are kept. If you change the first day of the week, the current fortnight is extended to the new last day of the week (20 days at most), then the following fortnights last 14 days.</p>
-<h3 id="p5-auto">Automatic approval after midnight</h3>
-<p>When the child ticks a routine, their stars wait for your approval. This setting decides what happens if nobody approves during the day.</p>
-<figure><a href="img/i1.jpg" target="_blank" rel="noopener"><img src="img/i1.jpg" alt="Automatic approval on, then off" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Automatic approval on, then off</figcaption></figure>
+<p data-r="p5-22">Badges already earned are kept. If you change the first day of the week, the current fortnight is extended to the new last day of the week (20 days at most), then the following fortnights last 14 days.</p>
+<h3 data-r="p5-23" id="p5-auto">Automatic approval after midnight</h3>
+<p data-r="p5-24">When the child ticks a routine, their stars wait for your approval. This setting decides what happens if nobody approves during the day.</p>
+<figure><a href="img/i1.jpg" target="_blank" rel="noopener"><img src="img/i1.jpg" alt="Automatic approval on, then off" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p5-25">Automatic approval on, then off</figcaption></figure>
 <div class="tbl"><table>
-<thead><tr><th>The box (1)</th><th>After midnight, anything still awaiting approval…</th></tr></thead>
+<thead><tr><th data-r="p5-26">The box (1)</th><th data-r="p5-27">After midnight, anything still awaiting approval…</th></tr></thead>
 <tbody>
-<tr><td>Ticked (default)</td><td>is approved automatically. The child isn't penalised when parents forget.</td></tr>
-<tr><td>Unticked</td><td>keeps waiting for your decision. Message: “Manual approval only”.</td></tr>
+<tr><td data-r="p5-28">Ticked (default)</td><td data-r="p5-29">is approved automatically. The child isn't penalised when parents forget.</td></tr>
+<tr><td data-r="p5-30">Unticked</td><td data-r="p5-31">keeps waiting for your decision. Message: “Manual approval only”.</td></tr>
 </tbody></table></div>
-<p>Either way, what you tick yourself is approved straight away. Tip: leave the box ticked unless you want to check every routine.</p>
-<h3 id="p5-push">Reminders</h3>
-<p>At the chosen times, a notification summarises the remaining routines, in this phone's language. Each parent turns them on on their own phone; the child sets their own with the <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg> bell in My routines (<a href="#p4-reminders">part 4</a>).</p>
-<figure><a href="img/i2.jpg" target="_blank" rel="noopener"><img src="img/i2.jpg" alt="Choosing times, reminders on, notifications blocked" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption>Choosing times, reminders on, notifications blocked</figcaption></figure>
+<p data-r="p5-32">Either way, what you tick yourself is approved straight away. Tip: leave the box ticked unless you want to check every routine.</p>
+<h3 data-r="p5-33" id="p5-push">Reminders</h3>
+<p data-r="p5-34">At the chosen times, a notification summarises the remaining routines, in this phone's language. Each parent turns them on on their own phone; the child sets their own with the <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#ui.bell"/></svg> bell in My routines (<a href="#p4-reminders">part 4</a>).</p>
+<figure><a href="img/i2.jpg" target="_blank" rel="noopener"><img src="img/i2.jpg" alt="Choosing times, reminders on, notifications blocked" width="1400" height="967" loading="lazy" decoding="async"></a><figcaption data-r="p5-35">Choosing times, reminders on, notifications blocked</figcaption></figure>
 <ol>
-<li><strong>Morning</strong>: time of the first reminder.</li>
-<li><strong>Evening</strong>: time of the second.</li>
-<li><strong>Turn on reminders</strong>, then <strong>Allow</strong> when Chrome asks for permission to send notifications.</li>
-<li><strong>Update reminders</strong>: after changing a time.</li>
-<li><strong>Turn off</strong>: stops reminders on this phone.</li>
+<li data-r="p5-36"><strong>Morning</strong>: time of the first reminder.</li>
+<li data-r="p5-37"><strong>Evening</strong>: time of the second.</li>
+<li data-r="p5-38"><strong>Turn on reminders</strong>, then <strong>Allow</strong> when Chrome asks for permission to send notifications.</li>
+<li data-r="p5-39"><strong>Update reminders</strong>: after changing a time.</li>
+<li data-r="p5-40"><strong>Turn off</strong>: stops reminders on this phone.</li>
 </ol>
-<p>If you answered “Don't allow”, the app shows “Notifications are blocked”. To fix it: in Chrome, tap the padlock to the left of the address, then <strong>Permissions</strong>, then set <strong>Notifications</strong> to <strong>Allow</strong>. Then go back to “Turn on reminders”.</p>
-<p>The reminder at the time of a routine (Premium) is set routine by routine: see <a href="#p2b-remind">A reminder at the time of a routine</a>. If you are in several families, a single notification covers the routines of all your families.</p>
-<h3 id="p5-account">Parent code, backup and account</h3>
-<figure><a href="img/i4.jpg" target="_blank" rel="noopener"><img src="img/i4.jpg" alt="Parent code, backup, account, renaming the family" width="1270" height="1535" loading="lazy" decoding="async"></a><figcaption>Parent code, backup, account, renaming the family</figcaption></figure>
+<p data-r="p5-41">If you answered “Don't allow”, the app shows “Notifications are blocked”. To fix it: in Chrome, tap the padlock to the left of the address, then <strong>Permissions</strong>, then set <strong>Notifications</strong> to <strong>Allow</strong>. Then go back to “Turn on reminders”.</p>
+<p data-r="p5-42">The reminder at the time of a routine (Premium) is set routine by routine: see <a href="#p2b-remind">A reminder at the time of a routine</a>. If you are in several families, a single notification covers the routines of all your families.</p>
+<h3 data-r="p5-43" id="p5-account">Parent code, backup and account</h3>
+<figure><a href="img/i4.jpg" target="_blank" rel="noopener"><img src="img/i4.jpg" alt="Parent code, backup, account, renaming the family" width="1270" height="1535" loading="lazy" decoding="async"></a><figcaption data-r="p5-44">Parent code, backup, account, renaming the family</figcaption></figure>
 <ol>
-<li><strong>Parent code</strong>: <strong>Change the code</strong>, then 4 digits. It protects leaving child mode on this phone (<a href="#p2d">part 2d</a>). Without a code, the app asks a little sum instead.</li>
-<li><strong>Download a copy (JSON)</strong>: for parents only. A file with all the family's data (children, routines, stars, rewards, broken stars, badges, flowers, breaks, holidays, members without their e-mail addresses), saved in Downloads. Worth doing every three months, just in case.</li>
-<li><strong>Rename the family</strong>: changes the name shown at the top of the app for all members.</li>
-<li><strong>Sign out</strong>: signs your account out on this phone and erases its parent code (you'll create a new one the next time you use <strong>Child mode here</strong>). The data stays online; just sign in again with your e-mail and password.</li>
-<li><strong>Leave the family</strong>: you lose access to it, but the approvals you made stay counted. To come back, a parent has to invite you again. The only parent of a family cannot leave it: first name another parent in <strong>Members</strong>, or delete the family.</li>
-<li><strong>Delete the family</strong> (parents): erases the family and its children's data for all its members, with no way back. The app first offers to download a copy, then asks for the family name and your password. The other members see "This family is no longer accessible." the next time they open the app, and the children's phones are signed out.</li>
-<li><strong>Delete my account</strong>: erases your account and your place in all your families. The families and their children stay, and your past approvals stay counted as "A member". If you are the only parent of a family, the app says so: first name another parent, or delete the family.</li>
+<li data-r="p5-45"><strong>Parent code</strong>: <strong>Change the code</strong>, then 4 digits. It protects leaving child mode on this phone (<a href="#p2d">part 2d</a>). Without a code, the app asks a little sum instead.</li>
+<li data-r="p5-46"><strong>Download a copy (JSON)</strong>: for parents only. A file with all the family's data (children, routines, stars, rewards, broken stars, badges, flowers, breaks, holidays, members without their e-mail addresses), saved in Downloads. Worth doing every three months, just in case.</li>
+<li data-r="p5-47"><strong>Rename the family</strong>: changes the name shown at the top of the app for all members.</li>
+<li data-r="p5-48"><strong>Sign out</strong>: signs your account out on this phone and erases its parent code (you'll create a new one the next time you use <strong>Child mode here</strong>). The data stays online; just sign in again with your e-mail and password.</li>
+<li data-r="p5-49"><strong>Leave the family</strong>: you lose access to it, but the approvals you made stay counted. To come back, a parent has to invite you again. The only parent of a family cannot leave it: first name another parent in <strong>Members</strong>, or delete the family.</li>
+<li data-r="p5-50"><strong>Delete the family</strong> (parents): erases the family and its children's data for all its members, with no way back. The app first offers to download a copy, then asks for the family name and your password. The other members see "This family is no longer accessible." the next time they open the app, and the children's phones are signed out.</li>
+<li data-r="p5-51"><strong>Delete my account</strong>: erases your account and your place in all your families. The families and their children stay, and your past approvals stay counted as "A member". If you are the only parent of a family, the app says so: first name another parent, or delete the family.</li>
 </ol>
-<p>The parent code is in the <strong>Settings</strong> section; the copy, the family name, signing out, leaving and the deletions are in <strong>Account and backup</strong>, which also shows the account's e-mail.</p>
-<p>To protect the family's data, a session left unused for 14 days closes by itself: the app shows "To protect the family's data, please sign in again." and you just sign in. A child's phone is not affected. Someone who has just joined the family carries a <strong>New</strong> tag in the members list for 7 days, visible to parents only.</p>
-<p>The app updates itself: each time it opens, it checks for a new version and, if there is one, reloads once, in about a second (after any window being filled in is closed). The installed version is shown at the bottom of the <strong>Account and backup</strong> section.</p>
+<p data-r="p5-52">The parent code is in the <strong>Settings</strong> section; the copy, the family name, signing out, leaving and the deletions are in <strong>Account and backup</strong>, which also shows the account's e-mail.</p>
+<p data-r="p5-53">To protect the family's data, a session left unused for 14 days closes by itself: the app shows "To protect the family's data, please sign in again." and you just sign in. A child's phone is not affected. Someone who has just joined the family carries a <strong>New</strong> tag in the members list for 7 days, visible to parents only.</p>
+<p data-r="p5-54">The app updates itself: each time it opens, it checks for a new version and, if there is one, reloads once, in about a second (after any window being filled in is closed). The installed version is shown at the bottom of the <strong>Account and backup</strong> section.</p>
 </section>
 
-<section class="part" id="p6"><h2><span class="num">6</span> Holidays and breaks</h2>
-<p>The <strong>Holidays and breaks</strong> section of the <strong>Family</strong> page brings together the two ways of handling a special period: <strong>holiday mode</strong> (Premium) and the <strong>break</strong> (free). A single list shows, in date order, current and upcoming holidays <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> and breaks <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg>.</p>
-<h3 id="p6-why">Break or holiday mode?</h3>
+<section class="part" id="p6"><h2 data-r="p6-1"><span class="num">6</span> Holidays and breaks</h2>
+<p data-r="p6-2">The <strong>Holidays and breaks</strong> section of the <strong>Family</strong> page brings together the two ways of handling a special period: <strong>holiday mode</strong> (Premium) and the <strong>break</strong> (free). A single list shows, in date order, current and upcoming holidays <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> and breaks <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.pause"/></svg>.</p>
+<h3 data-r="p6-3" id="p6-why">Break or holiday mode?</h3>
 <ul>
-<li><strong>Break</strong>: the days count neither for nor against the flower. Ideal for a trip or some rest.</li>
-<li><strong>Holiday mode</strong>: routines continue, but adapted. For example, the school bag is paused, reading becomes required and "Water the plants" is added. The days count normally for the flower.</li>
+<li data-r="p6-4"><strong>Break</strong>: the days count neither for nor against the flower. Ideal for a trip or some rest.</li>
+<li data-r="p6-5"><strong>Holiday mode</strong>: routines continue, but adapted. For example, the school bag is paused, reading becomes required and "Water the plants" is added. The days count normally for the flower.</li>
 </ul>
-<p>If a break falls during adapted holidays, the break takes priority: the day stays neutral, and the break's line says so in the list.</p>
-<h3 id="p6-pause">Scheduling a break</h3>
-<figure><a href="img/h1.jpg" target="_blank" rel="noopener"><img src="img/h1.jpg" alt="The Holidays and breaks section, then a new break" width="1270" height="1641" loading="lazy" decoding="async"></a><figcaption>The Holidays and breaks section, then a new break</figcaption></figure>
+<p data-r="p6-6">If a break falls during adapted holidays, the break takes priority: the day stays neutral, and the break's line says so in the list.</p>
+<h3 data-r="p6-7" id="p6-pause">Scheduling a break</h3>
+<figure><a href="img/h1.jpg" target="_blank" rel="noopener"><img src="img/h1.jpg" alt="The Holidays and breaks section, then a new break" width="1270" height="1641" loading="lazy" decoding="async"></a><figcaption data-r="p6-8">The Holidays and breaks section, then a new break</figcaption></figure>
 <ol>
-<li>A <strong>break</strong> in the list: the reason, the child, the dates. <strong>Edit</strong> opens it.</li>
-<li><strong>The break takes priority over holiday mode</strong>: this break falls during adapted holidays.</li>
-<li><strong>Schedule a break</strong>.</li>
-<li><strong>Children</strong>: tick the child or children concerned.</li>
-<li><strong>From</strong> and <strong>To</strong>: the first and last days are included. The end must be after the start.</li>
-<li><strong>Reason</strong>: Trip, Rest or Other.</li>
-<li><strong>Save</strong>.</li>
+<li data-r="p6-9">A <strong>break</strong> in the list: the reason, the child, the dates. <strong>Edit</strong> opens it.</li>
+<li data-r="p6-10"><strong>The break takes priority over holiday mode</strong>: this break falls during adapted holidays.</li>
+<li data-r="p6-11"><strong>Schedule a break</strong>.</li>
+<li data-r="p6-12"><strong>Children</strong>: tick the child or children concerned.</li>
+<li data-r="p6-13"><strong>From</strong> and <strong>To</strong>: the first and last days are included. The end must be after the start.</li>
+<li data-r="p6-14"><strong>Reason</strong>: Trip, Rest or Other.</li>
+<li data-r="p6-15"><strong>Save</strong>.</li>
 </ol>
-<p>A break can be scheduled in advance or recorded afterwards, for example once the trip is over. During the break, the Today screen shows it (<a href="#p3-pause-day">part 3</a>), and so does the child's phone (<a href="#p4-pause-day">part 4</a>).</p>
-<h3 id="p6-edit-pause">Editing or stopping a break</h3>
-<figure><a href="img/h3.jpg" target="_blank" rel="noopener"><img src="img/h3.jpg" alt="Editing a break that has started, then stopping it" width="1270" height="1243" loading="lazy" decoding="async"></a><figcaption>Editing a break that has started, then stopping it</figcaption></figure>
-<p>Tap a break in the list to change its dates or reason. As long as it hasn't started, everything can be changed and <strong>Delete</strong> cancels it.</p>
+<p data-r="p6-16">A break can be scheduled in advance or recorded afterwards, for example once the trip is over. During the break, the Today screen shows it (<a href="#p3-pause-day">part 3</a>), and so does the child's phone (<a href="#p4-pause-day">part 4</a>).</p>
+<h3 data-r="p6-17" id="p6-edit-pause">Editing or stopping a break</h3>
+<figure><a href="img/h3.jpg" target="_blank" rel="noopener"><img src="img/h3.jpg" alt="Editing a break that has started, then stopping it" width="1270" height="1243" loading="lazy" decoding="async"></a><figcaption data-r="p6-18">Editing a break that has started, then stopping it</figcaption></figure>
+<p data-r="p6-19">Tap a break in the list to change its dates or reason. As long as it hasn't started, everything can be changed and <strong>Delete</strong> cancels it.</p>
 <ol>
-<li>Once the break has started, its <strong>first day</strong> no longer changes: days that are already neutral stay neutral.</li>
-<li>The <strong>end</strong> can be changed: to extend a rest, move it later.</li>
-<li><strong>Stop</strong> ends the break: a message confirms that the last day becomes yesterday and that days count again from today.</li>
+<li data-r="p6-20">Once the break has started, its <strong>first day</strong> no longer changes: days that are already neutral stay neutral.</li>
+<li data-r="p6-21">The <strong>end</strong> can be changed: to extend a rest, move it later.</li>
+<li data-r="p6-22"><strong>Stop</strong> ends the break: a message confirms that the last day becomes yesterday and that days count again from today.</li>
 </ol>
-<p>A typing mistake? For 24 hours after it is created, a break that has started can still be corrected or deleted.</p>
-<h3 id="p6-schedule">Scheduling holiday mode</h3>
-<figure><a href="img/v1.jpg" target="_blank" rel="noopener"><img src="img/v1.jpg" alt="Holiday mode in the list, then reviewing the routines" width="1270" height="2080" loading="lazy" decoding="async"></a><figcaption>Holiday mode in the list, then reviewing the routines</figcaption></figure>
+<p data-r="p6-23">A typing mistake? For 24 hours after it is created, a break that has started can still be corrected or deleted.</p>
+<h3 data-r="p6-24" id="p6-schedule">Scheduling holiday mode</h3>
+<figure><a href="img/v1.jpg" target="_blank" rel="noopener"><img src="img/v1.jpg" alt="Holiday mode in the list, then reviewing the routines" width="1270" height="2080" loading="lazy" decoding="async"></a><figcaption data-r="p6-25">Holiday mode in the list, then reviewing the routines</figcaption></figure>
 <ol>
-<li><strong>Family</strong>, <strong>Holidays and breaks</strong> section: <strong>Review</strong>, on the holidays' <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> line, opens their settings.</li>
-<li><strong>Schedule holiday mode</strong>: choose the child, give a name ("Christmas holidays") and the dates. The <strong>Reuse the settings of</strong> menu copies an earlier period of the same child. Then <strong>Continue</strong>.</li>
-<li><strong>Name and dates</strong> and <strong>Stop</strong> (or <strong>Delete</strong> if the holidays haven't started).</li>
-<li><strong>Usual routines</strong>: each one is "As usual" by default. Tap the ones to change.</li>
-<li><strong>Holiday routines</strong>: routines that only exist during these holidays. <strong>+ Holiday routine</strong>, <strong>Choose templates</strong> or <strong>Copy from a brother or sister</strong>.</li>
+<li data-r="p6-26"><strong>Family</strong>, <strong>Holidays and breaks</strong> section: <strong>Review</strong>, on the holidays' <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> line, opens their settings.</li>
+<li data-r="p6-27"><strong>Schedule holiday mode</strong>: choose the child, give a name ("Christmas holidays") and the dates. The <strong>Reuse the settings of</strong> menu copies an earlier period of the same child. Then <strong>Continue</strong>.</li>
+<li data-r="p6-28"><strong>Name and dates</strong> and <strong>Stop</strong> (or <strong>Delete</strong> if the holidays haven't started).</li>
+<li data-r="p6-29"><strong>Usual routines</strong>: each one is "As usual" by default. Tap the ones to change.</li>
+<li data-r="p6-30"><strong>Holiday routines</strong>: routines that only exist during these holidays. <strong>+ Holiday routine</strong>, <strong>Choose templates</strong> or <strong>Copy from a brother or sister</strong>.</li>
 </ol>
-<p>Two holidays of the same child can't overlap.</p>
-<h3 id="p6-settings">Setting the routines</h3>
-<figure><a href="img/v2.jpg" target="_blank" rel="noopener"><img src="img/v2.jpg" alt="Setting a routine for the holidays, then the Routines tab during the holidays" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Setting a routine for the holidays, then the Routines tab during the holidays</figcaption></figure>
+<p data-r="p6-31">Two holidays of the same child can't overlap.</p>
+<h3 data-r="p6-32" id="p6-settings">Setting the routines</h3>
+<figure><a href="img/v2.jpg" target="_blank" rel="noopener"><img src="img/v2.jpg" alt="Setting a routine for the holidays, then the Routines tab during the holidays" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p6-33">Setting a routine for the holidays, then the Routines tab during the holidays</figcaption></figure>
 <ol>
-<li><strong>During the holidays</strong>: As usual, Required, Bonus or Paused.</li>
-<li><strong>Days</strong>: for example every day instead of school days only.</li>
-<li><strong>Stars</strong>: the number of stars during these holidays.</li>
+<li data-r="p6-34"><strong>During the holidays</strong>: As usual, Required, Bonus or Paused.</li>
+<li data-r="p6-35"><strong>Days</strong>: for example every day instead of school days only.</li>
+<li data-r="p6-36"><strong>Stars</strong>: the number of stars during these holidays.</li>
 </ol>
-<p>These settings only apply to the period: the usual routine doesn't change and resumes as it was after the holidays. <strong>As usual</strong> removes the setting.</p>
-<h3 id="p6-during">During the holidays</h3>
+<p data-r="p6-37">These settings only apply to the period: the usual routine doesn't change and resumes as it was after the holidays. <strong>As usual</strong> removes the setting.</p>
+<h3 data-r="p6-38" id="p6-during">During the holidays</h3>
 <ol start="4">
-<li>In the <strong>Routines</strong> tab, a <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> banner shows the current holidays. The list shows the holiday version.</li>
-<li><strong>See the usual routines</strong> switches to the routines that resume afterwards, for example to prepare the new term.</li>
-<li>In the holiday version, every change only applies to the current holidays; a message says so on every save. A routine you create becomes a holiday routine.</li>
+<li data-r="p6-39">In the <strong>Routines</strong> tab, a <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> banner shows the current holidays. The list shows the holiday version.</li>
+<li data-r="p6-40"><strong>See the usual routines</strong> switches to the routines that resume afterwards, for example to prepare the new term.</li>
+<li data-r="p6-41">In the holiday version, every change only applies to the current holidays; a message says so on every save. A routine you create becomes a holiday routine.</li>
 </ol>
-<figure><a href="img/v3.jpg" target="_blank" rel="noopener"><img src="img/v3.jpg" alt="Scheduling holiday mode, then the child's phone" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption>Scheduling holiday mode, then the child's phone</figcaption></figure>
-<p>On the child's phone, a small <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> with the name of the holidays explains why their list has changed (marker 5). The printable planner follows the holidays too: holiday routines are marked <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg>.</p>
-<p>Reward prices are still based on the usual routines: they don't move during the holidays.</p>
-<h3 id="p6-stop">Editing or stopping holidays</h3>
-<p><strong>Name and dates</strong> changes the name and the end (and the start, as long as the holidays haven't begun). <strong>Stop</strong> ends holidays in progress: a message confirms that the last day becomes yesterday and that the usual routines resume from today. Stars already earned are kept.</p></section>
-<section class="part" id="premium"><a id="p7"></a><h2><span class="num">7</span> Free and Premium</h2>
-<p class="lead"><em>What stays free, what Premium adds</em></p>
-<p>Gentle Seed is free and ad-free. Everything that helps your child progress day to day stays free: routines, stars, approval, flower, rewards, reminders, breaks and the printable planner. Premium, linked to the family, lets you follow all your children and adds advanced tools for parents.</p>
+<figure><a href="img/v3.jpg" target="_blank" rel="noopener"><img src="img/v3.jpg" alt="Scheduling holiday mode, then the child's phone" width="1270" height="1300" loading="lazy" decoding="async"></a><figcaption data-r="p6-42">Scheduling holiday mode, then the child's phone</figcaption></figure>
+<p data-r="p6-43">On the child's phone, a small <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg> with the name of the holidays explains why their list has changed (marker 5). The printable planner follows the holidays too: holiday routines are marked <svg class="ic" aria-hidden="true" focusable="false"><use href="../../img/icons-1.svg#st.holiday"/></svg>.</p>
+<p data-r="p6-44">Reward prices are still based on the usual routines: they don't move during the holidays.</p>
+<h3 data-r="p6-45" id="p6-stop">Editing or stopping holidays</h3>
+<p data-r="p6-46"><strong>Name and dates</strong> changes the name and the end (and the start, as long as the holidays haven't begun). <strong>Stop</strong> ends holidays in progress: a message confirms that the last day becomes yesterday and that the usual routines resume from today. Stars already earned are kept.</p></section>
+<section class="part" id="premium"><a id="p7"></a><h2 data-r="premium-1"><span class="num">7</span> Free and Premium</h2>
+<p data-r="premium-2" class="lead"><em>What stays free, what Premium adds</em></p>
+<p data-r="premium-3">Gentle Seed is free and ad-free. Everything that helps your child progress day to day stays free: routines, stars, approval, flower, rewards, reminders, breaks and the printable planner. Premium, linked to the family, lets you follow all your children and adds advanced tools for parents.</p>
 <div class="tbl"><table>
-<thead><tr><th>Feature</th><th>Free</th><th>Premium</th></tr></thead>
+<thead><tr><th data-r="premium-4">Feature</th><th data-r="premium-5">Free</th><th data-r="premium-6">Premium</th></tr></thead>
 <tbody>
-<tr><td>Routines, templates, timer</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Stars, approval, reminders</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Rewards and events</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Current flower and the season's flower bed</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Breaks, printable planner, data copy</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Children</td><td>1</td><td>No limit</td></tr>
-<tr><td>Adults</td><td>2 parents</td><td>No limit, helpers included</td></tr>
-<tr><td>One-off routines and their templates</td><td>No</td><td>Yes</td></tr>
-<tr><td>Star history (30 days)</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Penalties (broken stars)</td><td>No</td><td>Yes</td></tr>
-<tr><td>This year's garden and past gardens</td><td>No</td><td>Yes</td></tr>
-<tr><td>Holiday mode</td><td>No</td><td>Yes</td></tr><tr><td>Scanning the sheet or transferring the week</td><td>No</td><td>Yes</td></tr>
-<tr><td>Badges</td><td>Routines, stars, regularity, flowers</td><td>All</td></tr>
-<tr><td>A reminder at the time of a routine</td><td>No</td><td>Yes</td></tr>
+<tr><td data-r="premium-7">Routines, templates, timer</td><td data-r="premium-8">Yes</td><td data-r="premium-9">Yes</td></tr>
+<tr><td data-r="premium-10">Stars, approval, reminders</td><td data-r="premium-11">Yes</td><td data-r="premium-12">Yes</td></tr>
+<tr><td data-r="premium-13">Rewards and events</td><td data-r="premium-14">Yes</td><td data-r="premium-15">Yes</td></tr>
+<tr><td data-r="premium-16">Current flower and the season's flower bed</td><td data-r="premium-17">Yes</td><td data-r="premium-18">Yes</td></tr>
+<tr><td data-r="premium-19">Breaks, printable planner, data copy</td><td data-r="premium-20">Yes</td><td data-r="premium-21">Yes</td></tr>
+<tr><td data-r="premium-22">Children</td><td data-r="premium-23">1</td><td data-r="premium-24">No limit</td></tr>
+<tr><td data-r="premium-25">Adults</td><td data-r="premium-26">2 parents</td><td data-r="premium-27">No limit, helpers included</td></tr>
+<tr><td data-r="premium-28">One-off routines and their templates</td><td data-r="premium-29">No</td><td data-r="premium-30">Yes</td></tr>
+<tr><td data-r="premium-31">Star history (30 days)</td><td data-r="premium-32">Yes</td><td data-r="premium-33">Yes</td></tr>
+<tr><td data-r="premium-34">Penalties (broken stars)</td><td data-r="premium-35">No</td><td data-r="premium-36">Yes</td></tr>
+<tr><td data-r="premium-37">This year's garden and past gardens</td><td data-r="premium-38">No</td><td data-r="premium-39">Yes</td></tr>
+<tr><td data-r="premium-40">Holiday mode</td><td data-r="premium-41">No</td><td data-r="premium-42">Yes</td></tr><tr><td data-r="premium-43">Scanning the sheet or transferring the week</td><td data-r="premium-44">No</td><td data-r="premium-45">Yes</td></tr>
+<tr><td data-r="premium-46">Badges</td><td data-r="premium-47">Routines, stars, regularity, flowers</td><td data-r="premium-48">All</td></tr>
+<tr><td data-r="premium-49">A reminder at the time of a routine</td><td data-r="premium-50">No</td><td data-r="premium-51">Yes</td></tr>
 </tbody></table></div>
-<h3 id="p7-nothing-is-lost">Nothing is lost</h3>
-<p>Flowers, statistics and badges are always saved. In the free version, the year's garden and the Premium badges are only hidden: everything appears as soon as you switch to Premium.</p>
-<h3 id="p7-on-the-childs-side">On the child's side</h3>
-<p>Your child never sees an offer or a locked badge: on their phone, they only see what the family has.</p>
-<h3 id="p7-my-plan">My plan</h3>
-<p>In <strong>Family</strong>, the <strong>My plan</strong> section shows whether the family is Free, Premium or Founder. Families who took part in the beta are <strong>Founders</strong>: Premium for life.</p>
-<p>Premium will be available soon.</p></section>
+<h3 data-r="premium-52" id="p7-nothing-is-lost">Nothing is lost</h3>
+<p data-r="premium-53">Flowers, statistics and badges are always saved. In the free version, the year's garden and the Premium badges are only hidden: everything appears as soon as you switch to Premium.</p>
+<h3 data-r="premium-54" id="p7-on-the-childs-side">On the child's side</h3>
+<p data-r="premium-55">Your child never sees an offer or a locked badge: on their phone, they only see what the family has.</p>
+<h3 data-r="premium-56" id="p7-my-plan">My plan</h3>
+<p data-r="premium-57">In <strong>Family</strong>, the <strong>My plan</strong> section shows whether the family is Free, Premium or Founder. Families who took part in the beta are <strong>Founders</strong>: Premium for life.</p>
+<p data-r="premium-58">Premium will be available soon.</p></section>
   </main>
 </div>
 <a class="top-link" href="#haut" aria-label="Back to top">↑</a>
