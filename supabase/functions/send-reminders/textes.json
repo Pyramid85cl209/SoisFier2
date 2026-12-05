@@ -1,0 +1,41 @@
+{
+  "fr": {
+    "childTitle": "C'est l'heure de tes routines",
+    "childBody": "Encore {n} à faire. Ta plante t'attend !",
+    "parentTitle": "Routines du jour",
+    "line": "{name} : {done}/{total}",
+    "lineFamily": "{family} · ",
+    "linePending": " ({n} à valider)",
+    "join": ", ",
+    "kidLine": "{name} : encore {n}",
+    "routineTitleHere": "C'est l'heure pour {child} !",
+    "routineTitleCommon": "{child}, c'est l'heure !",
+    "routineTitle": "C'est l'heure !"
+  },
+  "ar": {
+    "childTitle": "حان وقت أنشطتنا",
+    "childBody": "بقي {n} لننجزه. نبتتنا تنتظرنا!",
+    "parentTitle": "أنشطة اليوم",
+    "line": "{name}: {done}/{total}",
+    "lineFamily": "{family} · ",
+    "linePending": " ({n} بانتظار التأكيد)",
+    "join": "، ",
+    "kidLine": "{name}: بقي {n}",
+    "routineTitleHere": "حان الوقت لـ {child}!",
+    "routineTitleCommon": "{child}، حان الوقت!",
+    "routineTitle": "حان الوقت!"
+  },
+  "en": {
+    "childTitle": "Time for your routines",
+    "childBody": "{n} still to do. Your plant is waiting for you!",
+    "parentTitle": "Today's routines",
+    "line": "{name}: {done}/{total}",
+    "lineFamily": "{family} · ",
+    "linePending": " ({n} to approve)",
+    "join": ", ",
+    "kidLine": "{name}: {n} to do",
+    "routineTitleHere": "Time for {child}!",
+    "routineTitleCommon": "{child}, it's time!",
+    "routineTitle": "It's time!"
+  }
+}

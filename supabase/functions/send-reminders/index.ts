@@ -4,6 +4,7 @@
 // Compatible avec l'ancien format (title/body déjà rédigés par la base).
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import TEXTES from "./textes.json" with { type: "json" };
 
 type Child = { name: string; done: number; total: number; pending: number; family?: string | null };
 // Identifiants de dessin disponibles en PNG (app/img/notif, tools/icons/render.py) ; un test vérifie la liste.
@@ -14,37 +15,21 @@ type Item = { endpoint: string; p256dh: string; auth: string; locale?: string; k
   left?: number | null; children?: Child[] | null; kids?: { name: string; left: number }[] | null; title?: string; body?: string;
   mode?: "device" | "here"; child?: string; common?: boolean; at?: string; routines?: { title: string; emoji?: string }[] };
 
+// Textes des rappels : textes.json (une chaîne par entrée, variables {n}, {name}, {child}, {family}, {done}, {total}) ; même fichier publié en relecture/rappels.json (EP-19, ADR-77).
+type Textes = Record<string, string>;
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
 const T: Record<string, { childTitle: string; childBody: (n: number) => string; parentTitle: string;
   line: (c: Child) => string; join: string; kidLine: (k: { name: string; left: number }) => string;
-  routineTitle: (mode: string, common: boolean, child: string) => string }> = {
-  fr: {
-    childTitle: "C'est l'heure de tes routines",
-    childBody: n => `Encore ${n} à faire. Ta plante t'attend !`,
-    parentTitle: "Routines du jour",
-    line: c => (c.family ? `${c.family} · ` : "") + `${c.name} : ${c.done}/${c.total}` + (c.pending > 0 ? ` (${c.pending} à valider)` : ""),
-    join: ", ",
-    kidLine: k => `${k.name} : encore ${k.left}`,
-    routineTitle: (mode, common, child) => mode === "here" ? `C'est l'heure pour ${child} !` : common ? `${child}, c'est l'heure !` : "C'est l'heure !",
-  },
-  ar: {
-    childTitle: "حان وقت أنشطتنا",
-    childBody: n => `بقي ${n} لننجزه. نبتتنا تنتظرنا!`,
-    parentTitle: "أنشطة اليوم",
-    line: c => (c.family ? `${c.family} · ` : "") + `${c.name}: ${c.done}/${c.total}` + (c.pending > 0 ? ` (${c.pending} بانتظار التأكيد)` : ""),
-    join: "، ",
-    kidLine: k => `${k.name}: بقي ${k.left}`,
-    routineTitle: (mode, common, child) => mode === "here" ? `حان الوقت لـ ${child}!` : common ? `${child}، حان الوقت!` : "حان الوقت!",
-  },
-  en: {
-    childTitle: "Time for your routines",
-    childBody: n => `${n} still to do. Your plant is waiting for you!`,
-    parentTitle: "Today's routines",
-    line: c => (c.family ? `${c.family} · ` : "") + `${c.name}: ${c.done}/${c.total}` + (c.pending > 0 ? ` (${c.pending} to approve)` : ""),
-    join: ", ",
-    kidLine: k => `${k.name}: ${k.left} to do`,
-    routineTitle: (mode, common, child) => mode === "here" ? `Time for ${child}!` : common ? `${child}, it's time!` : "It's time!",
-  },
-};
+  routineTitle: (mode: string, common: boolean, child: string) => string }> = Object.fromEntries(
+  Object.entries(TEXTES as Record<string, Textes>).map(([lg, x]) => [lg, {
+    childTitle: x.childTitle,
+    childBody: (n: number) => fill(x.childBody, { n }),
+    parentTitle: x.parentTitle,
+    line: (c: Child) => (c.family ? fill(x.lineFamily, { family: c.family }) : "") + fill(x.line, { name: c.name, done: c.done, total: c.total }) + (c.pending > 0 ? fill(x.linePending, { n: c.pending }) : ""),
+    join: x.join,
+    kidLine: (k: { name: string; left: number }) => fill(x.kidLine, { name: k.name, n: k.left }),
+    routineTitle: (mode: string, common: boolean, child: string) => mode === "here" ? fill(x.routineTitleHere, { child }) : common ? fill(x.routineTitleCommon, { child }) : x.routineTitle,
+  }]));
 
 function iconKey(emoji: string | undefined, locale?: string): string | undefined {
   const id = [...(emoji ?? "")].map(c => c.codePointAt(0)!.toString(16)).filter(h => h !== "fe0f").join("-");

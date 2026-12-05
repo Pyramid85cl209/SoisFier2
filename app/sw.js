@@ -1,7 +1,9 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v36.3";
+const CACHE = "soisfier-v37";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
+// Page de relecture des traductions (EP-19, ADR-80) : hors service worker (sinon sa navigation remplacerait la copie hors ligne de l'application sous ./index.html), toujours servie par le réseau.
+const RELECTURE = new URL("relecture/", self.registration.scope).pathname;
 // Aperçu d'une branche (/preview/) : jamais servi par le service worker de la production (il a le sien).
 const APERCU = new URL("preview/", self.registration.scope).pathname;
 // Mode d'emploi (EP-09, DT14-09) : les 3 pages, le script et la feuille de style sont gardés pour le hors ligne ; réseau d'abord, copie seulement si le réseau manque.
@@ -47,6 +49,8 @@ self.addEventListener("fetch", e => {
   if (url.hostname.endsWith("supabase.co")) return; // données : toujours en direct
   if (url.origin === self.location.origin && url.pathname.startsWith(VITRINE)) return; // vitrine : hors service worker
   if (url.origin === self.location.origin && url.pathname.startsWith(APERCU)) return; // aperçu : hors service worker de la production
+  if (url.origin === self.location.origin && url.pathname.startsWith(RELECTURE)) return; // relecture : hors service worker (ADR-80)
+  if (req.cache === "no-store") return; // lecture demandée sans cache (textes publiés lus par la page de relecture) : toujours le réseau
   const cacheable = url.origin === self.location.origin;   // EP-14 : plus aucune ressource externe (DT00-06)
   if (!cacheable) return;
   // Mode d'emploi : réseau d'abord (jamais une version périmée en ligne), copie gardée seulement hors ligne
