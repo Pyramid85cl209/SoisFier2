@@ -175,16 +175,18 @@ function cardEl(c) {
   const fixWrap = el("div", { class: "f" }, el("label", { for: boxId, text: "Bonne version" }), ta, warn);
   fixWrap.hidden = v.state !== "corrected";
   ta.value = (v.r.correction || c.tr || "");
-  const showWarn = () => { const w = varsWarning(c.fr, ta.value); warn.textContent = w; warn.hidden = !w; ta.setAttribute("aria-invalid", w ? "true" : "false"); return w; };
+  const EMPTY = "Écrivez la bonne version pour enregistrer la correction, ou décrivez le problème dans la remarque.";   // R13-12, F13-05 CA10
+  const showWarn = () => { const empty = !ta.value.trim(), w = empty ? "" : varsWarning(c.fr, ta.value), m = empty ? EMPTY : w; warn.textContent = m; warn.hidden = !m; ta.setAttribute("aria-invalid", m ? "true" : "false"); return { empty, w }; };
   if (v.state === "corrected") showWarn();
   let last = v.r.correction || "", t1;
-  const commitFix = () => { clearTimeout(t1); const text = ta.value, w = showWarn(), cur = c.tr || "", corr = text === cur ? "" : text; if (corr === last) return; last = corr; gesture(c, "status", { status: "corrected", reviewed: cur, correction: corr, vars_warning: w }); };
+  const commitFix = () => { clearTimeout(t1); const { empty, w } = showWarn(), text = ta.value, cur = c.tr || ""; if (empty || text === cur || text === last) return; last = text; gesture(c, "status", { status: "corrected", reviewed: cur, correction: text, vars_warning: w }); };
   ta.addEventListener("input", () => { showWarn(); clearTimeout(t1); t1 = setTimeout(commitFix, 2000); });
   ta.addEventListener("blur", commitFix);
   e.append(fixWrap);
   ok.addEventListener("click", () => { const s = view(c).state; gesture(c, "status", s === "validated" ? { status: "", reviewed: "", correction: "" } : { status: "validated", reviewed: c.tr || "" }); fixWrap.hidden = true; });
   fix.addEventListener("click", () => { const s = view(c).state; if (s === "corrected") { clearTimeout(t1); gesture(c, "status", { status: "", reviewed: "", correction: "" }); fixWrap.hidden = true; last = ""; }
-    else { ta.value = c.tr || ""; last = ""; showWarn(); gesture(c, "status", { status: "corrected", reviewed: c.tr || "", correction: "" }); fixWrap.hidden = false; ta.focus(); } });
+    else if (!fixWrap.hidden) { clearTimeout(t1); fixWrap.hidden = true; }   // champ ouvert sans correction enregistrée : on le referme
+    else { ta.value = c.tr || ""; last = ""; fixWrap.hidden = false; showWarn(); ta.focus(); } });
   // remarque facultative
   const rid = id + "r", rta = el("textarea", { id: rid, rows: 2, maxlength: 500 }); rta.value = v.r.remark || "";
   let rlast = rta.value, t2; const commitR = () => { clearTimeout(t2); if (rta.value === rlast) return; rlast = rta.value; gesture(c, "remark", { remark: rta.value }); };

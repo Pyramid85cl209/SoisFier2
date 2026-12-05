@@ -40,6 +40,8 @@ class Server:   # serveur de relecture simulé : mêmes règles que les fonction
 
 OFF = "[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className)"
 
+def QUEUE_EMPTY(ls): return all(json.loads(v) == [] for k, v in ls.items() if k.startswith("sf-relecture-"))
+
 async def until(p, expr, t=8000):   # attente par évaluation répétée (wait_for_function est refusé par la CSP de la page)
     for _ in range(t // 100):
         if await p.evaluate(expr): return True
@@ -102,8 +104,15 @@ async def main():
     check("retouche : statut retiré", srv.saved[-1]["status"] in ("", None) and "0 / " in await p.inner_text(".rv-count"))
     # un texte de l'application avec {variable}
     await p.select_option("#f-ecran", ""); await p.fill("#f-q", "{n}"); await p.wait_for_timeout(500)
-    card = p.locator(".rv-card").first; await card.get_by_role("button", name="Corriger").click()
+    card = p.locator(".rv-card").first; await card.get_by_role("button", name="Valider").click(); await until(p, "document.querySelector('.rv-send').textContent==='Tout est enregistré'"); nv = len(srv.saved)
+    await card.get_by_role("button", name="Corriger").click()
     ta = card.get_by_label("Bonne version"); check("bonne version : zone visible, lang ar rtl", await ta.is_visible() and await ta.get_attribute("dir") == "rtl")
+    check("Corriger seul n'enregistre rien (aucun geste)", len(srv.saved) == nv and await p.evaluate("Object.values(localStorage).every(v=>!v.includes('corrected'))"))
+    # F13-05 CA10 : champ vide, rien n'est enregistré ni mis en file, le statut précédent reste, message annoncé sous le champ
+    await ta.fill(""); await p.keyboard.press("Tab"); await p.wait_for_timeout(2300)
+    msg = "Écrivez la bonne version pour enregistrer la correction, ou décrivez le problème dans la remarque."; w0 = card.locator(".rp-warn")
+    check("CA10 : message sous le champ vide, annoncé (role status), lié au champ", await w0.inner_text() == msg and await w0.get_attribute("role") == "status" and await ta.get_attribute("aria-describedby") == await w0.get_attribute("id") and await ta.get_attribute("aria-invalid") == "true")
+    check("CA10 : rien envoyé ni en file, la phrase reste validée", len(srv.saved) == nv and QUEUE_EMPTY(await p.evaluate("Object.fromEntries(Object.entries(localStorage))")) and await card.get_by_role("button", name="Valider").get_attribute("aria-pressed") == "true" and await card.get_by_role("button", name="Corriger").get_attribute("aria-pressed") == "false")
     await ta.fill("نص بلا متغير"); await p.wait_for_timeout(200)
     w = card.locator(".rp-warn"); check("avertissement de variables affiché et lié au champ", await w.is_visible() and await ta.get_attribute("aria-invalid") == "true" and await ta.get_attribute("aria-describedby") == await w.get_attribute("id"), await w.inner_text())
     await p.keyboard.press("Tab"); await until(p, "document.querySelector('.rv-send').textContent==='Tout est enregistré'")
@@ -113,7 +122,7 @@ async def main():
     # 4. hors réseau : gestes gardés, indicateur, envoi au retour
     n0 = len(srv.saved); srv.offline = True; await c.set_offline(True)
     await p.fill("#f-q", ""); await p.wait_for_timeout(500); await p.select_option("#f-ecran", "Messages de rappel"); await p.wait_for_selector(".rv-card")
-    cards = p.locator(".rv-card"); await cards.nth(0).get_by_role("button", name="Valider").click(); await cards.nth(1).get_by_role("button", name="Valider").click(); await cards.nth(2).get_by_role("button", name="Corriger").click()
+    cards = p.locator(".rv-card"); await cards.nth(0).get_by_role("button", name="Valider").click(); await cards.nth(1).get_by_role("button", name="Valider").click(); await cards.nth(2).get_by_role("button", name="Corriger").click(); await cards.nth(2).get_by_label("Bonne version").fill("نص مصحح"); await p.keyboard.press("Tab")
     await p.wait_for_timeout(300); s = await p.inner_text(".rv-send")
     check("hors réseau : 3 gestes en attente", s == "3 gestes en attente d'envoi" and await p.locator(".rv-badge.wait").count() == 3, s + " badges=" + str(await p.locator(".rv-badge.wait").count()))
     check("hors réseau : rien envoyé", len(srv.saved) == n0)
