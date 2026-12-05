@@ -171,7 +171,7 @@ const pin4 = v => /^\d{4}$/.test(v) ? "" : t("pin.need4");
 function pinSheet(title, text, opt = {}) {
   return new Promise(res => {
     openSheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p><label class="f">${t("pin.code4")}<input id="pin-in" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-      <div class="sheet-actions"><button class="btn ghost" id="pin-no">${t("btn.cancel")}</button><button class="btn" id="pin-ok">${t("btn.validate")}</button></div>
+      <div class="sheet-actions"><button class="btn ghost" id="pin-no">${t("btn.cancel")}</button><button class="btn" id="pin-ok">${t("btn.confirm")}</button></div>
       ${opt.forgot ? `<p class="center"><button class="link" id="pin-forgot">${t("pin.forgot")}</button></p>` : ""}`);
     const inp = $("#pin-in"), ok = $("#pin-ok"), sync = guardUi(inp, ok, opt.lockKey); setTimeout(() => { if (!inp.disabled) inp.focus(); }, 50);
     // La réponse part à l'événement « close » : la fenêtre est vraiment fermée quand l'appelant en ouvre une autre (« Code oublié ? »)
@@ -210,7 +210,7 @@ function kidCodeSheet(c) {
     openSheet(`<h2>${t("kidcode.chooseTitle", { name: `<bdi>${esc(c.name)}</bdi>` })}</h2><p>${t("kidcode.chooseText")}</p>
       <div class="kdots kshow" id="kd-slots" aria-hidden="true">${kidDots(0)}</div><p class="vh" id="kd-live" role="status" aria-live="polite"></p>
       <div class="kgrid" role="group" aria-label="${t("kidcode.gridAria")}">${KID_IMGS.map((e, i) => `<button type="button" class="kimg" data-i="${i}" aria-label="${t("kidcode.img." + i)}"><span aria-hidden="true">${ic(e)}</span></button>`).join("")}</div>
-      <div class="sheet-actions"><button class="btn ghost" id="kd-no">${t("btn.cancel")}</button><button class="btn ghost" id="kd-redo" disabled>${t("kidcode.redo")}</button><button class="btn" id="kd-ok" disabled>${t("btn.validate")}</button></div>`);
+      <div class="sheet-actions"><button class="btn ghost" id="kd-no">${t("btn.cancel")}</button><button class="btn ghost" id="kd-redo" disabled>${t("kidcode.redo")}</button><button class="btn" id="kd-ok" disabled>${t("btn.confirm")}</button></div>`);
     const upd = () => {
       $("#kd-slots").innerHTML = Array.from({ length: KID_LEN }, (_, i) => `<span class="kdot ${i < seq.length ? "on" : ""}">${i < seq.length ? ic(KID_IMGS[seq[i]]) : ""}</span>`).join("");
       $("#kd-live").textContent = seq.length ? t("kidcode.chosen", { n: seq.length, total: KID_LEN, names: seq.map(i => t("kidcode.img." + i)).join(t("sep")) }) : "";
@@ -245,7 +245,7 @@ async function ensureKidCodes(ids) {
 function passwordSheet(opt = {}) {
   return new Promise(res => {
     openSheet(`<h2>${t("pin.pwdTitle")}</h2><p>${t("pin.pwdText")}</p><label class="f">${t("auth.password")}<input id="pw-in" type="password" autocomplete="current-password"></label>
-      <div class="sheet-actions"><button class="btn ghost" id="pw-no">${t("btn.cancel")}</button><button class="btn" id="pw-ok">${t("btn.validate")}</button></div>`);
+      <div class="sheet-actions"><button class="btn ghost" id="pw-no">${t("btn.cancel")}</button><button class="btn" id="pw-ok">${t("btn.confirm")}</button></div>`);
     const inp = $("#pw-in"), ok = $("#pw-ok"), sync = guardUi(inp, ok, opt.lockKey); setTimeout(() => { if (!inp.disabled) inp.focus(); }, 50);
     let out = null; const done = v => { out = v; closeSheet(); };
     dlg.addEventListener("close", () => res(out), { once: true });

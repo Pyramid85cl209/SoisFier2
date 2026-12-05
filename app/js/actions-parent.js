@@ -379,7 +379,7 @@ A.childHere = async el => {
   if (!await ensurePin()) return;
   const cid = el.dataset.id; let ids = [cid];
   if (S.children.length >= 2) {   // F03-06 CA8 : un ou plusieurs enfants ; plusieurs ouvrent « Qui es-tu ? » (R03-10)
-    ids = await kidsSheet(cid, t("device.hereTitle"), t("device.hereHelp"), t("btn.validate")); if (!ids) return;
+    ids = await kidsSheet(cid, t("device.hereTitle"), t("device.hereHelp"), t("btn.confirm")); if (!ids) return;
     if (ids.length > 1 && !await ensureKidCodes(ids)) return;
   }
   // La ligne de ce téléphone est réutilisée si le serveur la reconnaît (R03-08) ; ses enfants sont mis à jour. Adresse d'envoi des rappels de l'adulte : notée sur la ligne (ADR-57, R11-10).
@@ -429,7 +429,7 @@ A.exitChild = async () => {
     const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
     const v = await new Promise(res => {
       openSheet(`<h2>${t("kid.parentSpace")}</h2><p>${t("pin.math", { a, b })}</p><label class="f">${t("pin.answer")}<input id="m-in" class="pin" inputmode="numeric" maxlength="3"></label>
-        <div class="sheet-actions"><button class="btn ghost" id="m-no">${t("btn.cancel")}</button><button class="btn" id="m-ok">${t("btn.validate")}</button></div>`);
+        <div class="sheet-actions"><button class="btn ghost" id="m-no">${t("btn.cancel")}</button><button class="btn" id="m-ok">${t("btn.confirm")}</button></div>`);
       $("#m-no").onclick = () => { closeSheet(); res(null); };
       $("#m-ok").onclick = () => { const x = $("#m-in").value; if (+x !== a * b) return fieldError($("#m-in"), t("pin.wrongAnswer")); closeSheet(); res(x); };
       dlg.addEventListener("close", () => res(null), { once: true });

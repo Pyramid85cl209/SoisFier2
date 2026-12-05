@@ -25,7 +25,7 @@ const KEYS = ["LS_PIN"];
   ok("ADR-71 : devicesQuery ne lit plus child_id de child_devices", !/select\("id,child_id/.test(dq) && !/\bd\.child_id\b/.test(dq) && !/\bd\.child_id\b/.test(src("parent.js") + src("actions-parent.js")));
   const sql = T.fs.readFileSync(T.SITE + "/supabase/migrations/20261204105812_ep16_offre_appareils.sql", "utf8");
   ok("migration d'ajout : ni drop ni delete de données (hors les delete existants de child_pair)", !/\bdrop\b/i.test(sql.replace(/--.*$/gm, "")) && !/delete\s+from\s+public\.(families|children|child_devices)\s*;?\s*$/im.test(sql));
-  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36\.2"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
+  ok("v36 : CACHE incrémenté", /const CACHE = "soisfier-v36\.3"/.test(T.fs.readFileSync(T.ROOT + "/sw.js", "utf8")));
   for (const [l, p] of [["fr", "index.html"], ["en", "en/index.html"], ["ar", "ar/index.html"]]) {
     const h = T.fs.readFileSync(T.SITE + "/guide/" + p, "utf8"), part7 = h.slice(h.indexOf('id="premium"'));
     const phrase = { fr: "Le Premium sera bientôt disponible.", en: "Premium will be available soon.", ar: "سنتيح بريميوم قريبًا." }[l];
@@ -233,6 +233,29 @@ const KEYS = ["LS_PIN"];
     for (const tab of ["today", "routines"]) { await page.evaluate(k => { S.tab = k; render(); }, tab); await wait(page, 150);
       r.push(await page.evaluate(() => ({ n: document.querySelectorAll(".rt-txt b").length, ow: getComputedStyle(document.querySelector(".rt-txt b")).overflowWrap, sc: document.documentElement.scrollWidth, vw: innerWidth, bx: document.querySelector(".rt-txt b").scrollWidth <= document.querySelector(".rt-txt").clientWidth }))); }
     ok(`R05-10 ${l} 320 px : mot de 35 caractères, Aujourd'hui et Routines sans défilement horizontal`, W.length === 35 && r.every(x => x.n >= 1 && x.ow === "anywhere" && x.sc <= x.vw && x.bx), JSON.stringify(r)); await ctx.close(); }
+  // v36.3 : retour du focus au déclencheur (clic par script), « Routine supprimée », dir="auto" et <bdi>, « Confirm » en, loadParent sur réponse vide
+  for (const [l, q, loc] of LANGS) {
+    const { page, ctx } = await T.open({ kids: 1, seen: true, q, locale: loc, w: 320, routines: [{ title: "Ranger les jouets avant le goûter et le bain du soir", child_id: "k1" }] });
+    await page.evaluate(() => { S.completions = ["r0", "gone"].map(id => ({ child_id: "k1", routine_id: id, day: todayISO(), stars: 1, source: "child", created_by: null })); S.routines[0].active = true; S.tab = "today"; S.viewAll = true; render(); }); await wait(page, 150);
+    const m = await page.evaluate(() => ({ auto: [...document.querySelectorAll(".vlist .grow b")].every(b => b.getAttribute("dir") === "auto"), bdi: [...document.querySelectorAll(".vlist .grow small")].every(x => x.querySelectorAll("bdi").length >= 2), del: [...document.querySelectorAll(".vlist .grow b")].some(b => b.textContent === t("routine.deleted")) }));
+    ok(`v36.3 ${l} : « À valider » : nom en dir=auto, prénom et auteur isolés (bdi), routine supprimée nommée`, m.auto && m.bdi && m.del, JSON.stringify(m));
+    // la routine arrêtée (active false, encore dans routinesAll) s'affiche « Routine supprimée »
+    await page.evaluate(() => { S.routinesAll = S.routines.map(r => ({ ...r })); S.routines = []; render(); }); await wait(page, 100);
+    ok(`CA3 F05-03 ${l} : routine arrêtée récemment : « Routine supprimée »`, await page.evaluate(() => [...document.querySelectorAll(".vlist .grow b")].every(b => b.textContent === t("routine.deleted"))));
+    // focus : clic par script sur « Langue », Échap (close), le focus revient au bouton
+    await page.evaluate(() => { S.tab = "family"; render(); }); await wait(page, 100);
+    await page.evaluate(() => { document.activeElement && document.activeElement.blur(); document.querySelector('[data-act="pickLang"]').click(); }); await wait(page, 100);
+    await page.evaluate(() => closeSheet()); await wait(page, 200);
+    ok(`X01c ${l} : après fermeture d'une fenêtre ouverte par clic sans focus, le focus revient au déclencheur`, await page.evaluate(() => document.activeElement && document.activeElement.dataset.act === "pickLang"));
+    await ctx.close(); }
+  { const { page, ctx } = await T.open({ kids: 1, seen: true, q: "?lang=en", locale: "en-GB" });
+    ok("en : confirmations « Confirm » (pas « Approve »), durée « The duration… », rendu des étoiles au futur", D.en.btn.confirm === "Confirm" && D.en.btn.validate === "Approve" && /duration/.test(D.en.reward.badDays) && /will be given back/.test(D.en.common.starsReturned) && D.fr.btn.confirm && D.ar.btn.confirm);
+    await page.evaluate(() => { S.screen = "parent"; }); 
+    const r = await page.evaluate(async () => { __db.family_members = []; sb.auth.getUser = async () => ({ data: { user: null }, error: { message: "session" } }); try { await loadParent(); return "ok:" + S.screen; } catch (e) { return "throw:" + S.screen; } });
+    ok("loadParent : réponse vide pour un compte qui a une famille, session invalide : erreur, pas « Bienvenue »", r.startsWith("throw:") && r !== "throw:onboard", r);
+    const r2 = await page.evaluate(async () => { sb.auth.getUser = async () => ({ data: { user: { id: "u1" } }, error: null }); try { await loadParent(); return S.screen; } catch (e) { return "throw"; } });
+    ok("loadParent : session valide et vraiment aucune famille : « Bienvenue » (onboard)", r2 === "onboard", r2);
+    await ctx.close(); }
   // ?lang=qps : phrases nouvelles passent par le dictionnaire
   { const { page, ctx } = await T.open({ kids: 1, seen: true, q: "?lang=qps" }); await page.evaluate(() => A.newReward()); await wait(page, 150);
     const h = await page.textContent("#w-place-h"); ok("?lang=qps : aide du Lieu pseudo-localisée (aucun texte en dur)", h !== D.fr.field.noSensitive && h.length > 0, h);

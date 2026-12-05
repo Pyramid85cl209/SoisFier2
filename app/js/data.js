@@ -6,9 +6,18 @@
 const famKey = uid => "family:" + uid;
 async function loadParent() {
   const uid = S.session.user.id;
-  let { data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name,created_by)").eq("user_id", uid).order("created_at");
-  if (error) ({ data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at"));   // base pas encore à jour : sans le créateur
+  const q = async () => {
+    let r = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name,created_by)").eq("user_id", uid).order("created_at");
+    if (r.error) r = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at");   // base pas encore à jour : sans le créateur
+    return r;
+  };
+  let { data: mem, error } = await q();
   if (error) throw error;
+  // Réponse vide alors que ce compte avait une famille (plusieurs onglets du même profil, jeton en cours de renouvellement) : on contrôle la session et on relit une fois, sans afficher « Bienvenue » à tort
+  if (!mem?.length && (S.family || store.get(famKey(uid)))) {
+    const u = await sb.auth.getUser?.(); if (u && (u.error || !u.data?.user)) throw u.error || new Error("session");
+    ({ data: mem, error } = await q()); if (error) throw error;
+  }
   S.families = (mem || []).map(m => ({ id: m.family_id, name: m.families?.name || t("onboard.defaultName"), role: m.role, created_by: m.families?.created_by || null }));
   if (!mem || !mem.length) { if (S.family) toast(t("acct.famGone"), false, true); S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
   const want = store.get(famKey(uid)), pick = mem.find(m => m.family_id === want) || mem[0];

@@ -10,7 +10,7 @@
   "deletedF": "Deleted.",
   "deletedM": "Deleted.",
   "savedM": "Saved.",
-  "starsReturned": "The stars have been given back to the child.",
+  "starsReturned": "The stars will be given back to the child.",
   "undone": "Action undone, please try again."
  },
  "days": {
@@ -426,6 +426,7 @@
   "close": "Close",
   "done": "Done",
   "validate": "Approve",
+  "confirm": "Confirm",
   "disable": "Turn off",
   "print": "Print",
   "share": "Share",
@@ -680,7 +681,7 @@
   "repriced": "{name}'s prices recalculated.",
   "needName": "Give the reward a name.",
   "badPrice": "The price must be between 1 and 5000 stars.",
-  "badDays": "The time must be between 1 and 365 days.",
+  "badDays": "The duration must be between 1 and 365 days.",
   "saved": "Reward saved.",
   "added": "Reward added.",
   "delTitle": "Delete this reward?",

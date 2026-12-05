@@ -9,7 +9,10 @@ function nameSheet() {
   else { dlg.removeAttribute("aria-labelledby"); dlg.setAttribute("aria-label", t("dialog")); }
 }
 let opener = null, openerSel = "";   // DT00-24 : le focus revient à l'élément qui a ouvert la fenêtre ; un rendu en arrière-plan peut le remplacer, on le retrouve par son action (et son id)
-function openSheet(html) { if (!dlg.open) { opener = document.activeElement; const d = opener && opener.dataset; openerSel = d && d.act ? `[data-act="${d.act}"]` + (d.id ? `[data-id="${d.id}"]` : "") : ""; } dlg.innerHTML = `<div class="sheet-in">${html}</div>`; nameSheet(); if (!dlg.open) dlg.showModal(); const f = dlg.querySelector("input:not([type=checkbox]),select"); if (f && f.dataset.autofocus !== undefined) f.focus(); }
+// Safari ne donne pas le focus au bouton touché, et un clic par script non plus : on retient le dernier élément à action touché (5 s) comme déclencheur de repli
+let lastAct = null;
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest("[data-act]"); if (el) lastAct = { el, at: Date.now() }; }, true);
+function openSheet(html) { if (!dlg.open) { opener = document.activeElement; if ((!opener || opener === document.body || opener === $("#app")) && lastAct && Date.now() - lastAct.at < 5000 && document.contains(lastAct.el)) opener = lastAct.el; const d = opener && opener.dataset; openerSel = d && d.act ? `[data-act="${d.act}"]` + (d.id ? `[data-id="${d.id}"]` : "") : ""; } dlg.innerHTML = `<div class="sheet-in">${html}</div>`; nameSheet(); if (!dlg.open) dlg.showModal(); const f = dlg.querySelector("input:not([type=checkbox]),select"); if (f && f.dataset.autofocus !== undefined) f.focus(); }
 function closeSheet() { if (dlg.open) dlg.close(); }
 dlg.addEventListener("close", () => {
   let o = opener; const sel = openerSel; opener = null;
