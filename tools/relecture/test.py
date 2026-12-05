@@ -141,6 +141,16 @@ async def main():
     c2, d = await new(); await d.goto(url); await d.wait_for_selector(".rv-card")
     cnt = await d.inner_text(".rv-count"); rel = int(cnt.split(" /")[0])
     check("autre appareil : statuts retrouvés", rel >= 5, cnt)
+    # F13-05 CA8 : états annoncés et visibles après rendu depuis la base (aria-pressed toujours écrit en « true » / « false »)
+    seg = await d.eval_on_selector_all(".seg button", "b=>b.map(x=>x.getAttribute('aria-pressed'))")
+    check("filtres : aria-pressed écrit sur chacun, un seul « true »", sorted(seg) == ["false", "false", "false", "true"], str(seg))
+    for badge, btn, flt in (("ok", "Valider", "Validées"), ("fix", "Corriger", "Corrigées")):
+        await d.get_by_role("button", name=flt, exact=True).click(); await d.wait_for_selector(".rv-card")
+        cd = d.locator(f".rv-card:has(.rv-badge.{badge})").first; b1 = cd.get_by_role("button", name=btn); other = cd.get_by_role("button", name="Corriger" if btn == "Valider" else "Valider")
+        bg = await b1.evaluate("e=>getComputedStyle(e).backgroundColor"); tr = await other.evaluate("e=>getComputedStyle(e).backgroundColor")
+        check(f"après rechargement, carte {'validée' if badge == 'ok' else 'corrigée'} : « {btn} » aria-pressed=true avec fond, l'autre false sans fond",
+              await b1.get_attribute("aria-pressed") == "true" and await other.get_attribute("aria-pressed") == "false" and bg != "rgba(0, 0, 0, 0)" and tr == "rgba(0, 0, 0, 0)", f"{bg} / {tr}")
+    await d.get_by_role("button", name="À relire", exact=True).click()
     # 6. texte modifié depuis la relecture : une ligne du serveur dont reviewed ≠ texte courant
     k = next(r for r in srv.rows.values() if r["kind"] == "reminder" and r["status"] == "validated"); k["reviewed"] = "ancien texte"
     await d.reload(); await d.wait_for_selector(".rv-card"); await d.select_option("#f-ecran", "Messages de rappel"); await d.wait_for_selector(".rv-card")

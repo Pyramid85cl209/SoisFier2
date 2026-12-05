@@ -11,7 +11,8 @@ const CODE = ((location.hash.match(/^#c=([A-Za-z0-9]{10,64})$/) || [])[1] || "")
 /* ---------- petits outils ---------- */
 const el = (tag, attrs, ...kids) => {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) { if (v === false || v == null) continue; if (k === "text") e.textContent = v; else if (k === "class") e.className = v; else e.setAttribute(k, v === true ? "" : v); }
+  for (let [k, v] of Object.entries(attrs || {})) { if (k.startsWith("aria-") && typeof v === "boolean") v = String(v);   // aria-pressed="false" doit rester écrit
+    if (v === false || v == null) continue; if (k === "text") e.textContent = v; else if (k === "class") e.className = v; else e.setAttribute(k, v === true ? "" : v); }
   for (const k of kids) if (k != null) e.append(k);
   return e;
 };
