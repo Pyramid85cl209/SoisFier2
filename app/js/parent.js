@@ -49,12 +49,12 @@ function pendingBlock() {
   if (!pend.length) return "";
   return `<section class="validate"><div class="v-head"><h2>${t("validate.title")}</h2><button class="btn sm" data-act="validateAll">${t("validate.all", { n: pend.length })}</button></div>
     <ul class="vlist">${pend.map(x => {
-      const r = (S.routinesAll || S.routines).find(y => y.id === x.routine_id) || { title: t("routine.deleted"), emoji: "⭐", stars: x.stars };
+      const found = S.routines.find(y => y.id === x.routine_id), r = found || { title: t("routine.deleted"), emoji: "⭐", stars: x.stars };
       const c = S.children.find(y => y.id === x.child_id) || { name: "" };
-      const parts = [esc(c.name), lower(fmtDay(x.day)), `+${starN(fmtNum(x.stars))}`];
+      const parts = [`<bdi>${esc(c.name)}</bdi>`, lower(fmtDay(x.day)), ...(found ? [momentLabel(found.moment)] : []), `+${starN(fmtNum(x.stars))}`];
       if (x.source === "timer") parts.push(t("validate.timer"));
-      parts.push(t("validate.checkedBy", { who: x.created_by ? esc(memberLabel(x.created_by)) : esc(c.name) }));
-      return `<li><span class="rt-emo" aria-hidden="true">${icFor("routine", r.emoji)}</span><span class="grow"><b>${esc(r.title)}</b><small>${parts.join(t("sep"))}</small></span>
+      parts.push(t("validate.checkedBy", { who: `<bdi>${x.created_by ? esc(memberLabel(x.created_by)) : esc(c.name)}</bdi>` }));
+      return `<li><span class="rt-emo" aria-hidden="true">${icFor("routine", r.emoji)}</span><span class="grow"><b dir="auto">${esc(r.title)}</b><small>${parts.join(t("sep"))}</small></span>
         <button class="vbtn no" data-act="refuseOne" data-id="${x.routine_id}" data-day="${x.day}" aria-label="${t("validate.refuse")}">${ic("ui.close")}</button>
         <button class="vbtn yes" data-act="validateOne" data-id="${x.routine_id}" data-day="${x.day}" aria-label="${t("btn.validate")}">${ic("ui.check")}</button></li>`;
     }).join("")}</ul>
@@ -128,7 +128,7 @@ function pRewards() {
 function pFamily() {
   const P = isParent(), me = S.session?.user.id;
   const kids = S.children.map(c => {
-    const devs = S.devices.filter(d => (d.child_ids || [d.child_id]).includes(c.id));
+    const devs = S.devices.filter(d => (d.child_ids || []).includes(c.id));
     const gn = gardenNow(S.gardens[c.id]);
     return `<div class="krow kid-row">${gn ? stageSVG(gn.stage, gn.species, kidVar(c.color)) : plantSVG(0, kidVar(c.color))}<div class="grow"><b>${icFor("child", c.emoji)} ${esc(c.name)}</b>
       ${devs.map(d => `<div class="dev"><span class="dev-t">${ic("1f4f1")} ${esc(d.label || t("family.hisPhone"))}${t("sep")}${t("family.since", { date: fmtDate(d.created_at) })}${(d.child_ids || []).length > 1 ? t("sep") + t("device.sharedWith", { names: d.child_ids.filter(i => i !== c.id).map(i => `<bdi>${esc(S.children.find(k => k.id === i)?.name || "")}</bdi>`).join(t("sep")) }) : ""}</span> ${P ? `<button class="link" data-act="revokeDevice" data-id="${d.id}" aria-label="${esc(t("a11y.disconnectDeviceSeen", { name: d.label || t("family.hisPhone"), date: fmtDate(d.last_seen || d.created_at) + " " + fmtTime(d.last_seen || d.created_at) }))}">${t("family.disconnect")}</button>` : ""}</div>`).join("")}</div>

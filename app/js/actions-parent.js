@@ -18,7 +18,7 @@ A.oneoffFrom = el => {
   S.form = { moment: r.moment, when: "le", type: r.is_bonus ? "bonus" : "oblig", tpl: tp ? tp.id : null };
   const seg = (group, opts, cur) => `<div class="seg" role="radiogroup">${opts.map(([k, l]) => `<button type="button" role="radio" aria-checked="${cur === k}" class="${cur === k ? "on" : ""}" data-act="seg" data-group="${group}" data-v="${k}">${l}</button>`).join("")}</div>`;
   openSheet(`<h2>${t("oneoff.for", { name: esc(c.name) })}</h2>
-    <label class="f">${t("form.name")}<input id="x-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("tpl.x.suitcase")}"></label>
+    <label class="f">${t("form.name")}<input id="x-title" maxlength="35" value="${esc(r.title)}" placeholder="${t("tpl.x.suitcase")}"></label>
     ${iconField("x-emoji", r.emoji, EMO_R)}
     <div class="f"><span>${t("oneoff.when")}</span>${seg("when", [["le", t("oneoff.on")], ["avant", t("oneoff.before")]], "le")}<input id="x-date" type="date" min="${td}" value="${td}" class="gap-t" aria-label="${t("oneoff.dateAria")}"></div>
     <div class="f"><span>${t("oneoff.type")}</span>${seg("type", [["bonus", t("oneoff.bonus")], ["oblig", t("oneoff.mandatory")]], S.form.type)}<small class="muted light">${t("oneoff.typeHelp")}</small></div>
@@ -28,8 +28,9 @@ A.oneoffFrom = el => {
     <div class="sheet-actions"><button class="btn" data-act="saveOneoff">${t("btn.add")}</button></div>`);
 };
 A.saveOneoff = async () => {
-  const title = $("#x-title").value.trim(), date = $("#x-date").value, td = todayISO(); if (!title) return toast(t("routine.needName"), true);
-  if (!date || date < td) return toast(t("oneoff.needDate"), true);
+  const title = $("#x-title").value.trim(), date = $("#x-date").value, td = todayISO(); if (!title) return fieldError($("#x-title"), t("routine.needName"));
+  if (title.length > 35) return fieldError($("#x-title"), t("routine.nameMax"));
+  if (!date || date < td) return fieldError($("#x-date"), t("oneoff.needDate"));
   const row = { family_id: S.family.id, child_id: S.oneoffChild, kind: "oneoff", title, emoji: $("#x-emoji").value.trim() || "⭐", stars: +$("#x-stars").value,
     moment: $("#x-moment").value, is_bonus: S.form.type !== "oblig", start_day: S.form.when === "avant" ? td : date, end_day: date, days: [], position: 0 };
   const { error } = await sb.from("routines").insert(row); if (error) throw error;
@@ -95,7 +96,7 @@ A.savePenalties = async () => {
   const rows = $$(".tpl input:checked", dlg).map(i => TPL_P[+i.value]).map(x => ({ family_id: S.family.id, title: x.t, emoji: x.e, stars: x.s }));
   const title = $("#np-title").value.trim();
   if (title) rows.push({ family_id: S.family.id, title, emoji: "💔", stars: +$("#np-stars").value });
-  if (!rows.length) return toast(t("malus.needOne"), true);
+  if (!rows.length) return fieldError($("#np-title"), t("malus.needOne"));
   const { error } = await sb.from("penalties").insert(rows); if (error) throw error;
   await reloadParent(t("malus.added", { n: rows.length }), ["pe"]); A.penaltyCatalog();
 };
@@ -111,7 +112,7 @@ A.newRoutine = () => routineForm(null);
 A.editRoutine = el => routineForm(S.routines.find(r => r.id === el.dataset.id));
 A.pickEmoji = el => { const t = $("#" + (el.dataset.target || "f-emoji")); if (t) t.value = el.dataset.e; $$(".emo-box .emo", dlg).forEach(b => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", String(b === el)); }); };
 A.seg = el => { S.form[el.dataset.group] = el.dataset.v; $$("button", el.parentElement).forEach(b => { const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); };
-const syncDays = () => $$(".day", dlg).forEach(b => { const on = S.form.days.includes(+b.dataset.v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+const syncDays = () => { const g = $("#f-days", dlg); if (g) clearListError(g); $$(".day", dlg).forEach(b => { const on = S.form.days.includes(+b.dataset.v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); };
 A.toggleDay = el => { const v = +el.dataset.v; S.form.days = S.form.days.includes(v) ? S.form.days.filter(d => d !== v) : [...S.form.days, v]; syncDays(); };
 A.daysPreset = el => { S.form.days = { all: [1, 2, 3, 4, 5, 6, 7], week: workDays(), we: weekendDays() }[el.dataset.v]; syncDays(); };
 // « Pour » (DEC-09) : à partir de deux enfants, hors vacances, la routine ou les modèles vont aux enfants cochés ; l'enfant affiché est coché d'office (au moins un reste coché)
@@ -127,7 +128,8 @@ const REMIND_TIMES = (() => { const o = []; for (let h = 5; h < 24; h++) for (co
 A.saveRoutine = async el => {
   const title = $("#f-title").value.trim();
   if (!title) return fieldError($("#f-title"), t("routine.needName"));
-  if (!S.form.days.length) return toast(t("routine.needDay"), true);
+  if (title.length > 35) return fieldError($("#f-title"), t("routine.nameMax"));
+  if (!S.form.days.length) return listError($("#f-days"), t("routine.needDay"));
   const row = { title, emoji: $("#f-emoji").value.trim() || "⭐", moment: S.form.moment, days: [...S.form.days].sort((a, b) => a - b),
     stars: +$("#f-stars").value, place: $("#f-place").value || null, timer_minutes: $("#f-timer").value ? +$("#f-timer").value : null, is_bonus: $("#f-bonus").checked };
   const rem = $("#f-remind"); if (rem && !rem.disabled) row.remind_at = rem.value || null;   // gratuit : champ fermé, le serveur refuse aussi (SF:premium_reminder) ; l'heure déjà réglée est gardée
@@ -169,12 +171,12 @@ function tplList(ids, checked) {
 A.routineTemplates = () => {
   const c = curChild();
   openSheet(`<h2>${S.hctx ? ic("st.holiday") + " " : ""}${t("routine.tplFor", { name: esc(c.name) })}</h2>${S.hctx ? `<p class="muted">${t("hol.tplHelp")}</p>` : `<p><button class="btn ghost sm" data-act="quickStart" data-id="${c.id}">${ic("st.timer")} ${t("quick.open")}</button></p>`}${forField(c.id, "for-l")}
-    <div id="tpl-list">${tplList([c.id], new Set())}</div><div class="sheet-actions"><button class="btn" data-act="addRoutineTpl">${t("common.addSelection")}</button></div>`);
+    <div id="tpl-list" role="group" aria-labelledby="sheet-title">${tplList([c.id], new Set())}</div><div class="sheet-actions"><button class="btn" data-act="addRoutineTpl">${t("common.addSelection")}</button></div>`);
   dlg.onForChange = () => { const keep = new Set($$("#tpl-list input:checked", dlg).map(i => +i.value)); $("#tpl-list").innerHTML = tplList(forIds(), keep); };
 };
 A.addRoutineTpl = async () => {
   const picks = $$(".tpl input:checked:not(:disabled)", dlg).map(i => TPL_R[+i.value]);
-  if (!picks.length) return toast(t("routine.needOne"), true);
+  if (!picks.length) return listError($("#tpl-list"), t("routine.needOne"));
   const ids = forIds(), rows = [];
   for (const cid of ids) {   // un modèle déjà présent pour un enfant n'est créé que pour les autres (F04-02 CA10) ; une seule écriture pour tous (ADR-56)
     const have = haveTitles(cid); let n = S.routines.filter(r => r.child_id === cid).length;
@@ -199,14 +201,14 @@ A.quickAge = el => {
   const rs = st.r.map(k => TPL_R.findIndex(x => x.k === k)), ws = st.w.map(k => TPL_W.findIndex(x => x.k === k));
   const line = (x, had, extra) => `<li><label class="${had ? "had" : ""}"><input type="checkbox" class="${extra.cls}" value="${extra.i}" ${had ? "disabled" : "checked"}><span>${icFor(extra.cls === "qw" ? "reward" : "routine", x.e)} ${esc(x.t)}${t("sep")}${extra.note}${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`;
   openSheet(`<h2>${t("quick.setTitle", { name: `<bdi>${esc(c.name)}</bdi>`, age: t("quick.age." + el.dataset.i) })}</h2>
-    <h3 class="grp">${t("quick.routines")}</h3><ul class="tpl">${rs.map(i => line(TPL_R[i], hasTpl(haveR, TPL_R[i]), { cls: "qr", i, note: momentLabel(TPL_R[i].m) })).join("")}</ul>
+    <h3 class="grp" id="qr-l">${t("quick.routines")}</h3><ul class="tpl" id="qr-list" role="group" aria-labelledby="qr-l">${rs.map(i => line(TPL_R[i], hasTpl(haveR, TPL_R[i]), { cls: "qr", i, note: momentLabel(TPL_R[i].m) })).join("")}</ul>
     <h3 class="grp">${t("quick.rewards")}</h3><ul class="tpl">${ws.map(i => line(TPL_W[i], hasTpl(haveW, TPL_W[i]), { cls: "qw", i, note: t(`tier.${TPL_W[i].tier}.name`) })).join("")}</ul>
     <div class="sheet-actions"><button class="btn ghost" data-act="quickStart" data-id="${c.id}">${t("intro.back")}</button><button class="btn" data-act="quickAdd" data-id="${c.id}">${t("btn.add")}</button></div>`);
 };
 A.quickAdd = async el => {
   const c = S.children.find(k => k.id === el.dataset.id);
   const rs = $$(".qr:checked:not(:disabled)", dlg).map(i => TPL_R[+i.value]), ws = $$(".qw:checked:not(:disabled)", dlg).map(i => +i.value);
-  if (!rs.length) return toast(t("routine.needOne"), true);
+  if (!rs.length) return listError($("#qr-list"), t("routine.needOne"));
   el.disabled = true;
   try {
     const base = S.routines.filter(r => r.child_id === c.id).length;
@@ -238,8 +240,8 @@ A.goRoutines = el => { closeSheet(); S.tab = "routines"; S.currentChild = el.dat
 A.saveReward = async el => {
   const title = $("#w-title").value.trim(), fixed = $("#w-fixed").checked, days = parseInt($("#w-days").value, 10), cost = parseInt($("#w-cost").value, 10);
   if (!title) return fieldError($("#w-title"), t("reward.needName"));
-  if (fixed && !(cost >= 1 && cost <= PRICE_CAP)) return toast(t("reward.badPrice"), true);
-  if (!fixed && !(days >= 1 && days <= 365)) return toast(t("reward.badDays"), true);
+  if (fixed && !(cost >= 1 && cost <= PRICE_CAP)) return fieldError($("#w-cost"), t("reward.badPrice"));
+  if (!fixed && !(days >= 1 && days <= 365)) return fieldError($("#w-days"), t("reward.badDays"));
   const who = $("#w-for").value || null, ids = who ? [who] : S.children.map(k => k.id), id = el.dataset.id, old = id ? S.rewards.find(w => w.id === id) : null, tier = $("#w-tier").value;
   let costs = {}, base = cost;
   if (!fixed) {
@@ -280,7 +282,7 @@ A.rewardTemplates = () => {
   if (!ids.some(hasRhythm)) return noRhythmSheet([c.id]);   // DEC-47 : message à la place de la liste
   const pr = tplPrices(new Set());
   openSheet(`<h2>${t("reward.tplTitle")}</h2><p class="muted">${hasRhythm(c.id) ? t("reward.tplHelp", { name: esc(c.name), n: fmtNum(Math.round(rhythmOf(c.id) * 10) / 10) }) : t("reward.tplHelpNoRhythm", { name: esc(c.name) })}</p>
-    ${TIERS().filter(([k]) => k !== "event").map(([k, l, d]) => `<h3 class="tier-h">${l}<small>${d}</small></h3><ul class="tpl">${TPL_W.map((x, i) => ({ ...x, i })).filter(x => x.tier === k).map(x => { const had = hasTpl(have, x); return `<li><label class="${had ? "had" : ""}"><input type="checkbox" value="${x.i}" ${had ? "disabled" : ""}><span>${icFor("reward", x.e)} ${esc(x.t)} <span class="tp" data-i="${x.i}">${tplPriceText(pr[x.i], c)}</span>${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`; }).join("")}</ul>`).join("")}
+    <div id="rw-list" role="group" aria-labelledby="sheet-title">${TIERS().filter(([k]) => k !== "event").map(([k, l, d]) => `<h3 class="tier-h">${l}<small>${d}</small></h3><ul class="tpl">${TPL_W.map((x, i) => ({ ...x, i })).filter(x => x.tier === k).map(x => { const had = hasTpl(have, x); return `<li><label class="${had ? "had" : ""}"><input type="checkbox" value="${x.i}" ${had ? "disabled" : ""}><span>${icFor("reward", x.e)} ${esc(x.t)} <span class="tp" data-i="${x.i}">${tplPriceText(pr[x.i], c)}</span>${had ? t("sep") + t("common.alreadyAdded") : ""}</span></label></li>`; }).join("")}</ul>`).join("")}</div>
     <h3 class="tier-h">${t("tier.event.name")}<small>${t("tier.event.hint")}</small></h3><p class="muted">${t("reward.eventHelp")}</p>
     <div class="sheet-actions"><button class="btn ghost" data-act="newEvent">${t("reward.createEvent")}</button><button class="btn" data-act="addRewardTpl">${t("common.addSelection")}</button></div>`);
   // F06-02 CA9 : à chaque case cochée ou décochée, les prix affichés sont recalculés
@@ -296,7 +298,7 @@ function tplRewardRows(chk) {
 }
 A.addRewardTpl = async () => {
   const chk = $$(".tpl input:checked", dlg).map(i => +i.value);
-  if (!chk.length) return toast(t("reward.needOne"), true);
+  if (!chk.length) return listError($("#rw-list"), t("reward.needOne"));
   const ids = S.children.map(k => k.id);
   if (!ids.some(hasRhythm)) return noRhythmSheet(ids);
   const rows = tplRewardRows(chk);
@@ -345,7 +347,7 @@ A.delChild = async el => {
   const other = x => x.child_id !== c.id;
   S.children = S.children.filter(k => k.id !== c.id);
   ["routines", "completions", "redemptions", "pevents", "pauses", "holidays", "hp", "ho"].forEach(k => { if (Array.isArray(S[k])) S[k] = S[k].filter(other); });
-  S.devices = (S.devices || []).map(d => ({ ...d, child_ids: (d.child_ids || [d.child_id]).filter(x => x !== c.id) })).filter(d => d.child_ids.length);   // l'appareil reste pour les enfants qui restent (F03-09 CA9)
+  S.devices = (S.devices || []).map(d => ({ ...d, child_ids: (d.child_ids || []).filter(x => x !== c.id) })).filter(d => d.child_ids.length);   // l'appareil reste pour les enfants qui restent (F03-09 CA9)
   if (S.currentChild === c.id) S.currentChild = S.children[0]?.id || null;
   saveParentCache(); render(); toast(t("common.deletedM"));
   refreshParts(["c", "w", "d"]).then(render).catch(() => {});
@@ -377,7 +379,7 @@ A.childHere = async el => {
   if (!await ensurePin()) return;
   const cid = el.dataset.id; let ids = [cid];
   if (S.children.length >= 2) {   // F03-06 CA8 : un ou plusieurs enfants ; plusieurs ouvrent « Qui es-tu ? » (R03-10)
-    ids = await kidsSheet(cid, t("device.hereTitle"), t("device.hereHelp"), t("btn.validate")); if (!ids) return;
+    ids = await kidsSheet(cid, t("device.hereTitle"), t("device.hereHelp"), t("btn.confirm")); if (!ids) return;
     if (ids.length > 1 && !await ensureKidCodes(ids)) return;
   }
   // La ligne de ce téléphone est réutilisée si le serveur la reconnaît (R03-08) ; ses enfants sont mis à jour. Adresse d'envoi des rappels de l'adulte : notée sur la ligne (ADR-57, R11-10).
@@ -400,15 +402,16 @@ A.childHere = async el => {
 };
 // « Code oublié ? » : le mot de passe du compte connecté sur ce téléphone remplace le code (DEC-28). Compteur propre, vérifié avant tout envoi (DEC-55).
 async function forgotPin(sess) {
-  const wait = guardLeft("pwdGuard"); if (wait) { toast(t("pin.locked", { n: wait }), true); return false; }
-  const pw = await passwordSheet(); if (pw === null) return false;
-  if (!navigator.onLine) { toast(t("pin.pwdNeedNet"), true); return false; }
-  const { error } = await sb.auth.signInWithPassword({ email: sess.user.email, password: pw });
-  if (error) {
-    if (isNetErr(error)) { toast(t("pin.pwdNeedNet"), true); return false; }
-    if (error.status === 429 || /rate limit|too many/i.test(error.message || "")) { toast(t("err.rateLimit"), true); return false; }
-    const n = guardFail("pwdGuard"); toast(n ? t("pin.locked", { n }) : t("pin.pwdWrong"), true); return false;
-  }
+  // Erreurs sous le champ, fenêtre ouverte (R00-15, ADR-72) ; l'attente après 5 mots de passe faux est écrite sous le champ (DEC-55)
+  const pw = await passwordSheet({ lockKey: "pwdGuard", check: async p => {
+    if (!navigator.onLine) return t("pin.pwdNeedNet");
+    const { error } = await sb.auth.signInWithPassword({ email: sess.user.email, password: p });
+    if (!error) return "";
+    if (isNetErr(error)) return t("pin.pwdNeedNet");
+    if (error.status === 429 || /rate limit|too many/i.test(error.message || "")) return t("err.rateLimit");
+    const n = guardFail("pwdGuard"); return n ? t("pin.locked", { n }) : t("pin.pwdWrong");
+  } });
+  if (pw === null) return false;
   guardReset("pwdGuard"); guardReset("pinGuard"); store.del("pinH"); S.askPin = true;   // code effacé : un nouveau est proposé à l'arrivée dans l'espace parent
   return true;
 }
@@ -416,24 +419,22 @@ A.exitChild = async () => {
   await pinMigrate();
   if (hasPin()) {
     const sess = (await sb.auth.getSession()).data.session;   // parent connecté (Mode enfant ici) : « Code oublié ? » possible
-    const wait = guardLeft("pinGuard");
-    const v = await pinSheet(t("kid.parentSpace"), wait ? t("pin.locked", { n: wait }) : t("pin.enter"), { forgot: !!sess, locked: !!wait });
+    const v = await pinSheet(t("kid.parentSpace"), t("pin.enter"), { forgot: !!sess, lockKey: "pinGuard", check: async c => {   // code faux : message sous le champ, fenêtre ouverte (R00-15)
+      if (await pinCheck(c)) { guardReset("pinGuard"); return ""; }
+      const n = guardFail("pinGuard"); return n ? t("pin.locked", { n }) : t("pin.wrong");
+    } });
     if (v === null) return;
-    if (v.forgot) { if (!await forgotPin(sess)) return; }
-    else {
-      if (!await pinCheck(v)) { const n = guardFail("pinGuard"); return toast(n ? t("pin.locked", { n }) : t("pin.wrong"), true); }
-      guardReset("pinGuard");
-    }
+    if (v.forgot && !await forgotPin(sess)) return;
   } else {
     const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
     const v = await new Promise(res => {
       openSheet(`<h2>${t("kid.parentSpace")}</h2><p>${t("pin.math", { a, b })}</p><label class="f">${t("pin.answer")}<input id="m-in" class="pin" inputmode="numeric" maxlength="3"></label>
-        <div class="sheet-actions"><button class="btn ghost" id="m-no">${t("btn.cancel")}</button><button class="btn" id="m-ok">${t("btn.validate")}</button></div>`);
+        <div class="sheet-actions"><button class="btn ghost" id="m-no">${t("btn.cancel")}</button><button class="btn" id="m-ok">${t("btn.confirm")}</button></div>`);
       $("#m-no").onclick = () => { closeSheet(); res(null); };
-      $("#m-ok").onclick = () => { const x = $("#m-in").value; closeSheet(); res(x); };
+      $("#m-ok").onclick = () => { const x = $("#m-in").value; if (+x !== a * b) return fieldError($("#m-in"), t("pin.wrongAnswer")); closeSheet(); res(x); };
       dlg.addEventListener("close", () => res(null), { once: true });
     });
-    if (v === null) return; if (+v !== a * b) return toast(t("pin.wrongAnswer"), true);
+    if (v === null) return;
   }
   await flushQueue();
   // DT03-04 : coches pas encore envoyées (hors ligne) : avertissement, la sortie peut être annulée

@@ -6,9 +6,18 @@
 const famKey = uid => "family:" + uid;
 async function loadParent() {
   const uid = S.session.user.id;
-  let { data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name,created_by)").eq("user_id", uid).order("created_at");
-  if (error) ({ data: mem, error } = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at"));   // base pas encore à jour : sans le créateur
+  const q = async () => {
+    let r = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name,created_by)").eq("user_id", uid).order("created_at");
+    if (r.error) r = await sb.from("family_members").select("family_id,display_name,role,created_at,families(name)").eq("user_id", uid).order("created_at");   // base pas encore à jour : sans le créateur
+    return r;
+  };
+  let { data: mem, error } = await q();
   if (error) throw error;
+  // Réponse vide alors que ce compte avait une famille (plusieurs onglets du même profil, jeton en cours de renouvellement) : on contrôle la session et on relit une fois, sans afficher « Bienvenue » à tort
+  if (!mem?.length && (S.family || store.get(famKey(uid)))) {
+    const u = await sb.auth.getUser?.(); if (u && (u.error || !u.data?.user)) throw u.error || new Error("session");
+    ({ data: mem, error } = await q()); if (error) throw error;
+  }
   S.families = (mem || []).map(m => ({ id: m.family_id, name: m.families?.name || t("onboard.defaultName"), role: m.role, created_by: m.families?.created_by || null }));
   if (!mem || !mem.length) { if (S.family) toast(t("acct.famGone"), false, true); S.family = null; S.screen = "onboard"; store.del(famKey(uid)); return; }
   const want = store.get(famKey(uid)), pick = mem.find(m => m.family_id === want) || mem[0];
@@ -23,14 +32,14 @@ async function loadParent() {
 // Familles créées par ce compte (DEC-19) : 3 au plus ; le serveur refuse aussi la 4e (SF:family_limit)
 const FAMILY_MAX = 3;
 const familyLimitReached = () => (S.families || []).filter(f => f.created_by && f.created_by === S.session?.user.id).length >= FAMILY_MAX;
-// Appareils et enfants reliés (EP-01, ADR-52) : la table de liaison est la source ; à défaut (base pas encore à jour), le premier enfant de l'appareil
+// Appareils et enfants reliés (EP-01, ADR-52) : la table de liaison est la seule source (child_devices.child_id n'est plus lue depuis v36, ADR-71)
 async function devicesQuery(f) {
   const [a, b] = await Promise.all([
-    sb.from("child_devices").select("id,child_id,created_at,last_seen,label").eq("family_id", f).order("created_at"),
+    sb.from("child_devices").select("id,created_at,last_seen,label").eq("family_id", f).order("created_at"),
     sb.from("child_device_children").select("device_id,child_id").eq("family_id", f)]);
   if (a.error) return a;
   const by = {}; if (!b.error) b.data.forEach(l => (by[l.device_id] = by[l.device_id] || []).push(l.child_id));
-  return { data: a.data.map(d => ({ ...d, child_ids: by[d.id] || (d.child_id ? [d.child_id] : []) })), error: null };
+  return { data: a.data.map(d => ({ ...d, child_ids: by[d.id] || [] })), error: null };
 }
 /* Requêtes du parent, par partie : refreshParent recharge tout, refreshParts seulement ce qu'une action a changé */
 const PQ = {

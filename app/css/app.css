@@ -76,6 +76,7 @@ button{cursor:pointer}
 .rt-emo{font-size:1.75rem;width:42px;height:42px;display:grid;place-items:center;background:var(--surface);border-radius:var(--r-m);flex:none}
 .rt-txt{flex:1;display:flex;flex-direction:column;min-width:0}
 .rt-txt small{color:var(--muted)}
+.rt-txt b{overflow-wrap:anywhere}
 .rt-stars{font-weight:700;font-size:0.875rem;white-space:nowrap}
 .pot{width:44px;height:44px;border-radius:50%;border:3px solid var(--border);display:grid;place-items:center;flex:none;font-size:1rem}
 .rt.done{background:var(--success-soft)}
@@ -123,7 +124,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .f.two label{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2)}
 .f.two input,.f.two select{min-width:0;width:100%}
 .check{display:flex;gap:var(--sp-3);align-items:flex-start;margin:var(--sp-3) 0}
-.check input{width:22px;height:22px;flex:none;accent-color:var(--primary)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--primary)}
 .emo-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .emo-in{width:64px;text-align:center;font-size:1.375rem!important;padding:var(--sp-2)!important}
 .emo{width:44px;height:44px;border:0;border-radius:var(--r-m);background:var(--sunken);font-size:1.375rem}
@@ -147,7 +148,7 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .sw.on{border-color:var(--text)}
 .tpl{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-2)}
 .tpl label{display:flex;gap:var(--sp-3);align-items:center;background:var(--sunken);border-radius:var(--r-m);padding:var(--sp-3) var(--sp-3);font-weight:400}
-.tpl input{width:22px;height:22px;accent-color:var(--primary)}
+.tpl input{width:24px;height:24px;flex:none;accent-color:var(--primary)}
 .tpl .had{opacity:.5}
 .code{direction:ltr;font-family:var(--display);font-size:2.25rem;letter-spacing:.18em;text-align:center;background:var(--accent-soft);border-radius:var(--r-l);padding:var(--sp-4);margin:var(--sp-3) 0;user-select:all}
 .pin{direction:ltr;font-size:2.25rem!important;letter-spacing:.4em;text-align:center}
@@ -188,8 +189,9 @@ dialog#sheet::backdrop{background:var(--scrim)}
 .kcard{width:100%;display:flex;align-items:center;gap:var(--sp-4);border:0;border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4);background:var(--surface);text-align:start;
   box-shadow:var(--lift);min-height:78px}
 .k-emo{font-size:2.25rem;width:58px;height:58px;display:grid;place-items:center;background:var(--sunken);border-radius:var(--r-l);flex:none}
-.k-txt{flex:1;display:flex;flex-direction:column}
+.k-txt{flex:1;display:flex;flex-direction:column;min-width:0}
 .k-txt b{font-size:1.125rem}
+.vlist .grow b,.k-txt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;unicode-bidi:plaintext}   /* nom coupé à 3 lignes (R05-10, ADR-75) ; le texte complet reste dans la page */
 .k-txt small{color:var(--muted)}
 .k-stars{font-size:0.875rem;white-space:nowrap}
 .k-pot{width:56px;height:56px;flex:none;border-radius:50%;border:4px solid var(--border);display:grid;place-items:center;font-size:1.75rem;font-weight:700;color:var(--on-success)}
@@ -283,7 +285,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .bump{animation:bump .6s ease-out}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .hero-plant .sway{transform-origin:100px 166px;animation:sway 5s ease-in-out infinite}
-@media (max-width:400px){.rt{gap:var(--sp-2);padding-inline:var(--sp-2)}.kcard{gap:var(--sp-3);padding-inline:var(--sp-3)}}   /* cases rondes 44/56 px : la colonne du nom garde sa largeur */
+@media (max-width:400px){.rt,.vlist li{gap:var(--sp-2);padding-inline:var(--sp-2)}.kcard{gap:var(--sp-3);padding-inline:var(--sp-3)}}   /* cases rondes 44/56 px : la colonne du nom garde sa largeur */
 @media (prefers-reduced-motion: reduce){ .bump,.hero-plant .sway{animation:none} }
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 

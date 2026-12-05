@@ -10,7 +10,7 @@
   "deletedF": "Deleted.",
   "deletedM": "Deleted.",
   "savedM": "Saved.",
-  "starsReturned": "The stars have been given back to the child.",
+  "starsReturned": "The stars will be given back to the child.",
   "undone": "Action undone, please try again."
  },
  "days": {
@@ -241,10 +241,10 @@
    "calm": "Speak calmly",
    "listen": "Listen the first time",
    "help": "Help someone at home",
-   "prayerMorning": "A moment of prayer or reflection (morning)",
-   "prayerEvening": "A moment of prayer or reflection (evening)",
-   "inspire": "Read or listen to something that inspires me",
-   "thanks": "Say thank you for a moment of my day",
+   "prayerMorning": "Prayer or reflection",
+   "prayerEvening": "Prayer or reflection",
+   "inspire": "Read or listen to an inspiring text",
+   "thanks": "Say thank you for a moment today",
    "invocation": "Say a short prayer (invocation)"
   },
   "w": {
@@ -426,6 +426,7 @@
   "close": "Close",
   "done": "Done",
   "validate": "Approve",
+  "confirm": "Confirm",
   "disable": "Turn off",
   "print": "Print",
   "share": "Share",
@@ -612,6 +613,7 @@
   "unchecked": "Routine unticked.",
   "alreadyValidated": "Routine already approved. To take stars away, use a broken star (History tab).",
   "needName": "Give the routine a name.",
+  "nameMax": "The name can have 35 characters at most.",
   "needDay": "Choose at least one day.",
   "saved": "Routine saved.",
   "added": "Routine added.",
@@ -679,7 +681,7 @@
   "repriced": "{name}'s prices recalculated.",
   "needName": "Give the reward a name.",
   "badPrice": "The price must be between 1 and 5000 stars.",
-  "badDays": "The time must be between 1 and 365 days.",
+  "badDays": "The duration must be between 1 and 365 days.",
   "saved": "Reward saved.",
   "added": "Reward added.",
   "delTitle": "Delete this reward?",

@@ -26,7 +26,7 @@
     completions: [],
     redemptions: [{ id: "Z1", child_id: "C1", title: W.story, emoji: "📖", cost: 11, created_at: at(-2, 18), created_by: "U" }],
     child_stats: [{ child_id: "C1", family_id: "F", earned: 140, done_count: 120, pending_stars: 0, pending_count: 0, spent: 11, redeemed_count: 1, broken: 1, broken_count: 1 }],
-    child_devices: [{ id: "DV1", child_id: "C1", created_at: at(-9, 10), label: null }],
+    child_devices: [{ id: "DV1", created_at: at(-9, 10), label: null }], child_device_children: [{ device_id: "DV1", child_id: "C1", family_id: "F" }],
     families: [{ name: L.family, auto_validate: true, week_start: L.week_start, weekend_days: L.weekend, timezone: L.tz }],
     penalties: [{ id: "P1", family_id: "F", title: P.swear, emoji: "🗯️", stars: 1, active: true }, { id: "P2", family_id: "F", title: P.lie, emoji: "🤥", stars: 2, active: true }],
     penalty_events: [{ id: "PE1", child_id: "C1", title: P.swear, emoji: "🗯️", stars: 1, created_at: at(-1, 17), created_by: "U" }],

@@ -72,6 +72,17 @@ function fieldError(inp, msg) {
   inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", inp.id + "-e" + (h ? " " + inp.id + "-h" : ""));
   inp.focus();
 }
+// Liste de cases ou de jours (EP-16, ADR-72) : le message s'écrit après la liste, qui reste un groupe nommé par son titre ; premier élément focalisé ; effacé au premier toucher
+function clearListError(list) { const e = $("#" + list.id + "-e"); if (e) e.remove(); list.removeAttribute("aria-invalid"); list.removeAttribute("aria-describedby"); }
+function listError(list, msg) {
+  if (!list) return toast(msg, true);
+  clearListError(list);
+  list.insertAdjacentHTML("afterend", `<p class="rp-warn" id="${list.id}-e">${ic("ui.alert")} ${esc(msg)}</p>`);
+  list.setAttribute("aria-invalid", "true"); list.setAttribute("aria-describedby", list.id + "-e");
+  const first = list.querySelector("input:not(:disabled),button"); if (first) first.focus({ preventScroll: true });   // sans défiler : une longue liste renverrait en haut, le message resterait hors de l'écran
+  $("#" + list.id + "-e").scrollIntoView({ block: "nearest" });
+}
+document.addEventListener("click", e => { const l = e.target.closest && e.target.closest('[role="group"][aria-invalid="true"]'); if (l) clearListError(l); });
 document.addEventListener("input", e => { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") clearFieldError(e.target); });
 function routineForm(r) {
   const isNew = !r;
@@ -80,10 +91,10 @@ function routineForm(r) {
   const rt = r.remind_at ? String(r.remind_at).slice(0, 5) : "", prem = isPremium();
   openSheet(`<h2>${isNew ? t("routine.new") : t("routine.edit")}</h2>
     ${isNew ? forField(S.currentChild, "for-l") : ""}
-    <label class="f">${t("form.name")}<input id="f-title" maxlength="60" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}" aria-describedby="f-title-h"></label>${fieldHelp("f-title", "field.noSensitive")}
+    <label class="f">${t("form.name")}<input id="f-title" maxlength="35" value="${esc(r.title)}" placeholder="${t("routine.placeholder")}" aria-describedby="f-title-h"></label>${fieldHelp("f-title", "field.noSensitive")}
     ${iconField("f-emoji", r.emoji, EMO_R)}
     <div class="f"><span>${t("form.moment")}</span><div class="seg" role="radiogroup">${MOMENTS().map(([k, , sh, e]) => `<button type="button" role="radio" aria-checked="${r.moment === k}" class="${r.moment === k ? "on" : ""}" data-act="seg" data-group="moment" data-v="${k}">${ic(e)} ${sh}</button>`).join("")}</div></div>
-    <div class="f"><span>${t("form.days")}</span><div class="days">${weekOrder().map(d => `<button type="button" class="day ${r.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
+    <div class="f"><span id="f-days-l">${t("form.days")}</span><div class="days" id="f-days" role="group" aria-labelledby="f-days-l">${weekOrder().map(d => `<button type="button" class="day ${r.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
       <div class="presets"><button type="button" class="link" data-act="daysPreset" data-v="all">${t("days.all")}</button>${WEEK.weekend.length ? `<button type="button" class="link" data-act="daysPreset" data-v="week">${t("days.week")}</button><button type="button" class="link" data-act="daysPreset" data-v="we">${t("days.weekend")}</button>` : ""}</div></div>
     <div class="f two"><label>${t("form.stars")}<select id="f-stars">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === r.stars ? "selected" : ""}>${fmtNum(n)}</option>`).join("")}</select></label>
       <label>${t("form.place")}<select id="f-place"><option value="">${t("form.noPlace")}</option>${[...PLACE_KEYS, ...(r.place && !PLACE_KEYS.includes(r.place) ? [r.place] : [])].map(p => `<option value="${esc(p)}" ${p === r.place ? "selected" : ""}>${esc(placeLabel(p))}</option>`).join("")}</select></label></div>
@@ -106,7 +117,7 @@ function rewardForm(w, preset) {
     <div class="f two"><label>${t("reward.effortDays")}<input id="w-days" type="number" inputmode="numeric" min="1" max="365" value="${w.duration_days || TIER_DAYS[w.tier] || 10}"></label>
       <label>${t("reward.fixedPrice")}<input id="w-cost" type="number" inputmode="numeric" min="1" max="${PRICE_CAP}" value="${w.cost}"></label></div>
     <p class="muted" id="w-preview"></p>
-    <div class="f two"><label>${t("reward.date")}<input id="w-date" type="date" value="${esc(w.event_date || "")}"></label><label>${t("reward.place")}<input id="w-place" maxlength="80" value="${esc(w.place || "")}"></label></div>
+    <div class="f two"><label>${t("reward.date")}<input id="w-date" type="date" value="${esc(w.event_date || "")}"></label><label>${t("reward.place")}<input id="w-place" maxlength="80" value="${esc(w.place || "")}" aria-describedby="w-place-h"></label></div>${fieldHelp("w-place", "field.noSensitive")}
     <div class="sheet-actions">${isNew ? "" : `<button class="btn danger ghost" data-act="delReward" data-id="${w.id}">${t("btn.delete")}</button>`}<button class="btn" data-act="saveReward" data-id="${w.id || ""}">${isNew ? t("btn.add") : t("btn.save")}</button></div>`);
   const upd = () => { const d = +$("#w-days").value || 0, fx = $("#w-fixed").checked, who = $("#w-for").value, tier = $("#w-tier").value, ex = isNew ? null : w.id;
     const kids = who ? [S.children.find(k => k.id === who)] : S.children, res = fx ? null : pricesFor(d, kids.map(k => k.id), tier, ex);
@@ -136,23 +147,43 @@ function weekForm(mode) {
   const zones = tzList(); if (!zones.includes(w.tz)) zones.unshift(w.tz);
   openSheet(`<h2>${t("week.title")}</h2><p class="muted">${t("week.help")}</p>
     <label class="f">${t("week.firstDay")}<select id="wk-start">${[1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}" ${d === w.start ? "selected" : ""}>${dayName(d)}</option>`).join("")}</select></label>
-    <div class="f"><span>${t("week.weekendDays")}</span><ul class="tpl">${[1, 2, 3, 4, 5, 6, 7].map(d => `<li><label><input type="checkbox" class="wk-we" value="${d}" ${w.weekend.includes(d) ? "checked" : ""}> ${dayName(d)}</label></li>`).join("")}</ul></div>
+    <div class="f"><span id="wk-we-l">${t("week.weekendDays")}</span><ul class="tpl" id="wk-we-list" role="group" aria-labelledby="wk-we-l">${[1, 2, 3, 4, 5, 6, 7].map(d => `<li><label><input type="checkbox" class="wk-we" value="${d}" ${w.weekend.includes(d) ? "checked" : ""}> ${dayName(d)}</label></li>`).join("")}</ul></div>
     <label class="f">${t("week.timezone")}<select id="wk-tz">${zones.map(z => `<option value="${esc(z)}" ${z === w.tz ? "selected" : ""}>${esc(tzLabel(z))}</option>`).join("")}</select></label>
     ${mode === "family" ? `<p class="muted small">${t("week.changeNote")}</p>` : ""}
     <div class="sheet-actions"><button class="btn" data-act="saveWeek">${t("btn.save")}</button></div>`);
 }
-// Saisie du code parent. Options : forgot = lien « Code oublié ? » (résout {forgot:true}), locked = attente en cours (saisie désactivée)
+// Attente après des essais faux (DEC-22, ADR-72) : saisie et bouton désactivés, message sous le champ jusqu'à la fin de l'attente (compteur `key`)
+function guardUi(inp, ok, key) {
+  let shown = 0, tick = null;
+  const sync = () => {
+    const n = key ? guardLeft(key) : 0; if (n === shown) return; shown = n;
+    inp.disabled = ok.disabled = !!n;
+    if (n) { fieldError(inp, t("pin.locked", { n })); $("#" + inp.id + "-e").setAttribute("role", "alert"); if (!tick) tick = setInterval(sync, 1000); }
+    else { clearFieldError(inp); inp.focus(); clearInterval(tick); tick = null; }
+  };
+  dlg.addEventListener("close", () => clearInterval(tick), { once: true });
+  sync(); return sync;
+}
+// Contrôle d'un code de 4 chiffres : renvoie le message d'erreur, ou « » si le code est bon (pinSheet, opt.check)
+const pin4 = v => /^\d{4}$/.test(v) ? "" : t("pin.need4");
+// Saisie du code parent. Options : forgot = lien « Code oublié ? » (résout {forgot:true}), lockKey = compteur d'attente (saisie désactivée tant qu'il court),
+// check(valeur) = contrôle asynchrone qui renvoie un message : la fenêtre reste ouverte, le message est écrit sous le champ (R00-15) ; sans message, la valeur est résolue
 function pinSheet(title, text, opt = {}) {
   return new Promise(res => {
-    openSheet(`<h2>${esc(title)}</h2><p${opt.locked ? ` role="alert"` : ""}>${esc(text)}</p><label class="f">${t("pin.code4")}<input id="pin-in" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"${opt.locked ? " disabled" : ""}></label>
-      <div class="sheet-actions"><button class="btn ghost" id="pin-no">${t("btn.cancel")}</button><button class="btn" id="pin-ok"${opt.locked ? " disabled" : ""}>${t("btn.validate")}</button></div>
+    openSheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p><label class="f">${t("pin.code4")}<input id="pin-in" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <div class="sheet-actions"><button class="btn ghost" id="pin-no">${t("btn.cancel")}</button><button class="btn" id="pin-ok">${t("btn.confirm")}</button></div>
       ${opt.forgot ? `<p class="center"><button class="link" id="pin-forgot">${t("pin.forgot")}</button></p>` : ""}`);
-    const inp = $("#pin-in"); setTimeout(() => inp.focus(), 50);
+    const inp = $("#pin-in"), ok = $("#pin-ok"), sync = guardUi(inp, ok, opt.lockKey); setTimeout(() => { if (!inp.disabled) inp.focus(); }, 50);
     // La réponse part à l'événement « close » : la fenêtre est vraiment fermée quand l'appelant en ouvre une autre (« Code oublié ? »)
     let out = null; const done = v => { out = v; closeSheet(); };
     dlg.addEventListener("close", () => res(out), { once: true });
     $("#pin-no").onclick = () => done(null);
-    $("#pin-ok").onclick = () => done(inp.value.trim());
+    ok.onclick = async () => {
+      const v = inp.value.trim(); if (!opt.check) return done(v);
+      ok.disabled = true; const msg = await opt.check(v); ok.disabled = false;
+      if (!msg) return done(v);
+      inp.value = ""; if (opt.lockKey && guardLeft(opt.lockKey)) sync(); else fieldError(inp, msg);
+    };
     if (opt.forgot) $("#pin-forgot").onclick = () => done({ forgot: true });
   });
 }
@@ -160,14 +191,14 @@ function pinSheet(title, text, opt = {}) {
 function kidsSheet(firstId, title, text, okLabel) {
   return new Promise(res => {
     openSheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p>
-      <ul class="tpl">${S.children.map(c => `<li><label><input type="checkbox" class="ks-in" value="${esc(c.id)}" ${c.id === firstId ? "checked" : ""}> <span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></label></li>`).join("")}</ul>
+      <ul class="tpl" id="ks-list" role="group" aria-labelledby="sheet-title">${S.children.map(c => `<li><label><input type="checkbox" class="ks-in" value="${esc(c.id)}" ${c.id === firstId ? "checked" : ""}> <span aria-hidden="true">${icFor("child", c.emoji)}</span> <bdi>${esc(c.name)}</bdi></label></li>`).join("")}</ul>
       <div class="sheet-actions"><button class="btn ghost" id="ks-no">${t("btn.cancel")}</button><button class="btn" id="ks-ok">${esc(okLabel)}</button></div>`);
     let out = null; const done = v => { out = v; closeSheet(); };
     dlg.addEventListener("close", () => res(out), { once: true });
     $("#ks-no").onclick = () => done(null);
     $("#ks-ok").onclick = () => {
       const ids = $$(".ks-in", dlg).filter(i => i.checked).map(i => i.value);
-      if (!ids.length) return toast(t("device.pickNeed"), true);
+      if (!ids.length) return listError($("#ks-list"), t("device.pickNeed"));
       done(S.children.map(c => c.id).filter(id => ids.includes(id)));   // ordre de la famille
     };
   });
@@ -179,7 +210,7 @@ function kidCodeSheet(c) {
     openSheet(`<h2>${t("kidcode.chooseTitle", { name: `<bdi>${esc(c.name)}</bdi>` })}</h2><p>${t("kidcode.chooseText")}</p>
       <div class="kdots kshow" id="kd-slots" aria-hidden="true">${kidDots(0)}</div><p class="vh" id="kd-live" role="status" aria-live="polite"></p>
       <div class="kgrid" role="group" aria-label="${t("kidcode.gridAria")}">${KID_IMGS.map((e, i) => `<button type="button" class="kimg" data-i="${i}" aria-label="${t("kidcode.img." + i)}"><span aria-hidden="true">${ic(e)}</span></button>`).join("")}</div>
-      <div class="sheet-actions"><button class="btn ghost" id="kd-no">${t("btn.cancel")}</button><button class="btn ghost" id="kd-redo" disabled>${t("kidcode.redo")}</button><button class="btn" id="kd-ok" disabled>${t("btn.validate")}</button></div>`);
+      <div class="sheet-actions"><button class="btn ghost" id="kd-no">${t("btn.cancel")}</button><button class="btn ghost" id="kd-redo" disabled>${t("kidcode.redo")}</button><button class="btn" id="kd-ok" disabled>${t("btn.confirm")}</button></div>`);
     const upd = () => {
       $("#kd-slots").innerHTML = Array.from({ length: KID_LEN }, (_, i) => `<span class="kdot ${i < seq.length ? "on" : ""}">${i < seq.length ? ic(KID_IMGS[seq[i]]) : ""}</span>`).join("");
       $("#kd-live").textContent = seq.length ? t("kidcode.chosen", { n: seq.length, total: KID_LEN, names: seq.map(i => t("kidcode.img." + i)).join(t("sep")) }) : "";
@@ -210,23 +241,28 @@ async function ensureKidCodes(ids) {
   }
   return true;
 }
-// Mot de passe du compte connecté sur ce téléphone (« Code oublié ? », DEC-28)
-function passwordSheet() {
+// Mot de passe du compte connecté sur ce téléphone (« Code oublié ? », DEC-28). Options comme pinSheet (lockKey, check) ; un champ vide est une erreur, pas une annulation
+function passwordSheet(opt = {}) {
   return new Promise(res => {
     openSheet(`<h2>${t("pin.pwdTitle")}</h2><p>${t("pin.pwdText")}</p><label class="f">${t("auth.password")}<input id="pw-in" type="password" autocomplete="current-password"></label>
-      <div class="sheet-actions"><button class="btn ghost" id="pw-no">${t("btn.cancel")}</button><button class="btn" id="pw-ok">${t("btn.validate")}</button></div>`);
-    const inp = $("#pw-in"); setTimeout(() => inp.focus(), 50);
+      <div class="sheet-actions"><button class="btn ghost" id="pw-no">${t("btn.cancel")}</button><button class="btn" id="pw-ok">${t("btn.confirm")}</button></div>`);
+    const inp = $("#pw-in"), ok = $("#pw-ok"), sync = guardUi(inp, ok, opt.lockKey); setTimeout(() => { if (!inp.disabled) inp.focus(); }, 50);
     let out = null; const done = v => { out = v; closeSheet(); };
     dlg.addEventListener("close", () => res(out), { once: true });
     $("#pw-no").onclick = () => done(null);
-    $("#pw-ok").onclick = () => done(inp.value || null);
+    ok.onclick = async () => {
+      if (!inp.value) return fieldError(inp, t("pin.pwdWrong"));
+      if (!opt.check) return done(inp.value);
+      ok.disabled = true; const msg = await opt.check(inp.value); ok.disabled = false;
+      if (!msg) return done(inp.value);
+      inp.value = ""; if (opt.lockKey && guardLeft(opt.lockKey)) sync(); else fieldError(inp, msg);
+    };
   });
 }
 async function ensurePin() {
   await pinMigrate();
   if (hasPin()) return true;
-  const p = await pinSheet(t("pin.createTitle"), t("pin.createText"));
+  const p = await pinSheet(t("pin.createTitle"), t("pin.createText"), { check: async v => pin4(v) });
   if (!p) return false;
-  if (!/^\d{4}$/.test(p.forgot ? "" : p)) { toast(t("pin.need4"), true); return false; }
   await pinSave(p); toast(t("pin.saved")); return true;
 }

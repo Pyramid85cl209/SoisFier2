@@ -44,8 +44,8 @@ A.holNew = el => {
 A.holCreate = async () => {
   const f = S.hform, name = $("#h-name").value.trim(), a = $("#h-from").value, b = $("#h-to").value, copy = $("#h-copy") ? $("#h-copy").value : "";
   if (!name) return fieldError($("#h-name"), t("hol.needName"));
-  if (!a || !b || b < a) return toast(t("pause.badDates"), true);
-  if (b < todayISO()) return toast(t("hol.pastDates"), true);
+  if (!a || !b || b < a) return fieldError($("#h-to"), t("pause.badDates"));
+  if (b < todayISO()) return fieldError($("#h-to"), t("hol.pastDates"));
   const { data: id, error } = await sb.rpc("holiday_create", { p_child: f.child, p_name: name, p_from: a, p_to: b, p_copy: copy || null });
   if (error) throw error;
   S.hform = null; S.currentChild = f.child; await refreshParts(["hp", "ho", "r"]); A.holReview({ dataset: { id } }); render();
@@ -82,7 +82,7 @@ A.holEdit = el => {
   const opts = [["", t("hol.same")], ["required", cap(t("routine.mandatory"))], ["bonus", cap(t("routine.bonus"))], ["off", t("hol.off")]];
   openSheet(`<h2>${icFor("routine", r.emoji)} ${esc(r.title)}</h2><p class="muted">${ic("st.holiday")} ${esc(p.name)}${t("sep")}${t("hol.usually", { what: [daysLabel(r.days), t("hol.starsN", { n: r.stars }), r.is_bonus ? t("routine.bonus") : t("routine.mandatory")].join(t("sep")) })}</p>
     <div class="f"><span>${t("hol.status")}</span><div class="seg" role="radiogroup">${opts.map(([k, l]) => `<button type="button" role="radio" aria-checked="${S.form.st === k}" class="${S.form.st === k ? "on" : ""}" data-act="seg" data-group="st" data-v="${k}">${l}</button>`).join("")}</div></div>
-    <div class="f"><span>${t("form.days")}</span><div class="days">${weekOrder().map(d => `<button type="button" class="day ${S.form.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${S.form.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
+    <div class="f"><span id="f-days-l">${t("form.days")}</span><div class="days" id="f-days" role="group" aria-labelledby="f-days-l">${weekOrder().map(d => `<button type="button" class="day ${S.form.days.includes(d) ? "on" : ""}" data-act="toggleDay" data-v="${d}" aria-pressed="${S.form.days.includes(d)}" aria-label="${dayName(d)}">${DAYS()[d - 1]}</button>`).join("")}</div>
       <div class="presets"><button type="button" class="link" data-act="daysPreset" data-v="all">${t("days.all")}</button>${WEEK.weekend.length ? `<button type="button" class="link" data-act="daysPreset" data-v="week">${t("days.week")}</button><button type="button" class="link" data-act="daysPreset" data-v="we">${t("days.weekend")}</button>` : ""}</div></div>
     <label class="f">${t("form.stars")}<select id="h-stars">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === (o.stars || r.stars) ? "selected" : ""}>${fmtNum(n)}</option>`).join("")}</select></label>
     <p class="muted small">${t("hol.editHelp")}</p>
@@ -90,7 +90,7 @@ A.holEdit = el => {
 };
 A.holSave = async () => {
   const f = S.form, p = S.holidays.find(x => x.id === f.p), r = S.routines.find(x => x.id === f.r);
-  if (!f.days.length) return toast(t("routine.needDay"), true);
+  if (!f.days.length) return listError($("#f-days"), t("routine.needDay"));
   const days = [...f.days].sort((a, b) => a - b), stars = +$("#h-stars").value;
   const row = { period_id: p.id, routine_id: r.id, child_id: r.child_id, family_id: S.family.id, status: f.st && f.st !== (r.is_bonus ? "bonus" : "required") ? f.st : null,   // DT10-10 : le statut habituel est « Comme d'habitude »
     days: days.join() === [...r.days].sort((a, b) => a - b).join() ? null : days, stars: stars === r.stars ? null : stars };
@@ -119,7 +119,7 @@ A.holDates = el => {
 A.holSaveDates = async el => {
   const name = $("#h-name").value.trim(), a = $("#h-from").value, b = $("#h-to").value;
   if (!name) return fieldError($("#h-name"), t("hol.needName"));
-  if (!a || !b || b < a) return toast(t("pause.badDates"), true);
+  if (!a || !b || b < a) return fieldError($("#h-to"), t("pause.badDates"));
   const { error } = await sb.from("holiday_periods").update({ name, start_day: a, end_day: b }).eq("id", el.dataset.id); if (error) throw error;
   await refreshParts(["hp"]); A.holReview(el); render(); toast(t("common.savedM"));
 };
