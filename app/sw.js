@@ -1,5 +1,5 @@
 /* SoisFier – service worker : hors ligne + notifications */
-const CACHE = "soisfier-v37.2";
+const CACHE = "soisfier-v38";
 // Vitrine provisoire : jamais mise en cache, toujours servie en direct (retours des bêta-testeurs sur la dernière version).
 const VITRINE = new URL("vitrine/", self.registration.scope).pathname;
 // Page de relecture des traductions (EP-19, ADR-80) : hors service worker (sinon sa navigation remplacerait la copie hors ligne de l'application sous ./index.html), toujours servie par le réseau.

@@ -408,6 +408,17 @@ async def main(only=None):
             await s.act(p, "A.cReminders({ ask: true }); document.activeElement.blur();")
             b = await s.shot(p, "g8b", [("dialog[open] [data-act=closeSheet]", 5), ("button[data-act=pushChild]", 6)], sheet=True)
             await s.compose("g8", [(a, C("g8", 0)), (b, C("g8", 1))])
+        # ---------- Réinstallation de l'icône (EP-20) : fr seulement, mêmes images dans les trois guides ----------
+        if await scene("rn1"):
+            p = await s.page(js="Object.defineProperty(navigator, 'userAgentData', { value: { platform: 'Android' } }); const mm = matchMedia.bind(window); window.matchMedia = q => q.includes('standalone') ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : mm(q);")
+            await s.act(p, "A.idUpdate(); $('#idu-url').textContent = 'https://pyramid85cl209.github.io/SoisFier2/'; document.activeElement.blur();")
+            a = await s.shot(p, "rn1", [("button[data-act=copyAddr]", 1)], sheet=True)
+            await s.compose("rn1", [(a, "")])
+        if await scene("rn4"):
+            p = await s.page()
+            await s.act(p, "installEvt = { prompt(){}, userChoice: Promise.resolve() }; store.set('famOpen', { account: true }); A.tab({ dataset: { tab: 'family' } }); scrollTo(0, $('[data-sec=account]').offsetTop - 70);")
+            a = await s.shot(p, "rn4", [("button[data-act=install]", 1)])
+            await s.compose("rn4", [(a, "")])
         print("erreurs:", s.errs)
 
 asyncio.run(main(set(sys.argv[1:]) or None))

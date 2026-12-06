@@ -98,6 +98,22 @@ const topButtons = (help = true) => `<div class="help-float">${langBtn()}${help 
 const myMemberName = () => { const me = (S.members || []).find(m => m.user_id === S.session?.user?.id); return (me && me.display_name) || S.session?.user?.user_metadata?.display_name || ""; };
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (S.screen === "auth" || (S.screen === "parent" && S.tab === "family")) render(); });
+// F15-07, R15-08 : « Mettre à jour le nom et l'icône », une fois par appareil et par identité (repère local, rien en base) ; ID_VERSION + 1 à chaque nouvelle icône ou nouveau nom
+const ID_VERSION = 2;
+const idCanShow = () => S.screen === "parent" && matchMedia("(display-mode: standalone)").matches && (navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent));
+const idUpdateDue = () => idCanShow() && store.get("idSeen", 0) < ID_VERSION;
+window.addEventListener("appinstalled", () => store.set("idSeen", ID_VERSION));   // installation faite depuis la page (réinstallation du pas à pas comprise) : déjà la nouvelle icône
+function idUpdateSheet() {
+  const addr = new URL("./", location.href).href;
+  openSheet(`<h2 tabindex="-1">${t("idupd.title")}</h2><p class="muted">${t("idupd.intro")}</p>
+    <ol start="0" class="idu">
+      <li>${t("idupd.s0")}</li>
+      <li>${t("idupd.s1")}<p class="idu-addr"><bdi dir="ltr" id="idu-url">${esc(addr)}</bdi></p><button class="btn sm ghost" data-act="copyAddr">${t("idupd.copy")}</button> <span id="idu-msg" role="status" class="muted small"></span></li>
+      <li>${t("idupd.s2")}</li><li>${t("idupd.s3")}</li><li>${t("idupd.s4")}</li><li>${t("idupd.s5")}</li><li>${t("idupd.s6")}</li>
+    </ol>
+    <div class="sheet-actions"><a class="btn ghost" href="${guideHref()}#rename-android" target="_blank" rel="noopener">${t("idupd.guide")}</a><button class="btn" data-act="closeSheet">${t("btn.close")}</button></div>`);
+  dlg.querySelector("h2").focus();
+}
 const installBtn = () => installEvt ? `<button class="btn ghost wide" data-act="install">${t("auth.install")}</button>` : "";
 function renderAuth() {
   const m = S.authMode;

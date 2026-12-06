@@ -16,8 +16,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
 .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--earth);text-decoration:none;flex:1;min-width:0}
 .brand img{width:32px;height:32px;border-radius:8px}
-.pill{font:700 .75rem var(--body);padding:2px 8px;border-radius:999px;background:var(--sun-l);color:var(--earth)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--leaf);color:var(--on-primary);
+.pill{font:700 .75rem var(--body);padding:2px 8px;border-radius:var(--r-l);background:var(--sun-l);color:var(--earth)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-l);background:var(--leaf);color:var(--on-primary);
   font:700 1rem var(--body);padding:12px 24px;text-decoration:none;box-shadow:0 2px 0 var(--ill-shade);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--leaf-d);box-shadow:inset 0 0 0 2px var(--leaf)}
 .btn.sm{padding:8px 16px;font-size:.92rem}
@@ -64,7 +64,7 @@ section > .wrap > h2{font-size:clamp(1.6rem,4.5vw,2.1rem);margin-bottom:8px}
 .end{background:var(--paper);border-radius:20px;padding:32px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .end h3{font-size:1.25rem;margin-bottom:8px}
 .end p{margin:0 0 16px}
-.soon{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--sun-l);font-weight:700}
+.soon{display:inline-block;padding:8px 16px;border-radius:var(--r-l);background:var(--sun-l);font-weight:700}
 footer{padding:32px 0 calc(48px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;text-align:center}
 
 @media (max-width:860px){
