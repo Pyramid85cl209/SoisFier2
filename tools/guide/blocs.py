@@ -7,8 +7,8 @@ from html.parser import HTMLParser
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PAGES = {"fr": "guide/index.html", "ar": "guide/ar/index.html", "en": "guide/en/index.html"}
 BLOCKS = {"p", "li", "h2", "h3", "h4", "figcaption", "th", "td"}
-# Blocs sans équivalent dans les autres langues, sans repère (état du 05/12/2026) : un écart est une erreur à examiner, puis à reporter ici si voulu.
-SANS_REPERE = {"fr": 5, "ar": 6, "en": 6}
+# Blocs sans équivalent dans les autres langues, sans repère (état du 07/12/2026) : un écart est une erreur à examiner, puis à reporter ici si voulu.
+SANS_REPERE = {"fr": 2, "ar": 6, "en": 6}
 
 class Parser(HTMLParser):
     def __init__(s):
