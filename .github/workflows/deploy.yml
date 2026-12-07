@@ -78,6 +78,9 @@ jobs:
             # Cache hors ligne propre à l'aperçu : il n'efface jamais celui de la production
             sed -i 's|const CACHE = "soisfier-|const CACHE = "apercu-soisfier-|; s|if (k !== CACHE) await caches.delete(k)|if (k !== CACHE \&\& k.startsWith("apercu-")) await caches.delete(k)|' _site/preview/sw.js
             grep -q 'apercu-soisfier-' _site/preview/sw.js || { echo "::error::Cache de l'aperçu non renommé"; exit 1; }
+            # Identité de l'aperçu distincte de la production (EP-20, R15-08) : sans cela, l'aperçu installé prendrait l'identité de l'application
+            sed -i 's|"id": "/SoisFier2/"|"id": "/SoisFier2/preview/"|' _site/preview/manifest.webmanifest
+            grep -q '"id": "/SoisFier2/preview/"' _site/preview/manifest.webmanifest || { echo "::error::Identité de l'aperçu non réécrite"; exit 1; }
             # Repère visuel et non-indexation
             sed -i 's|<head>|<head>\n<meta name="robots" content="noindex">|' _site/preview/index.html
             sed -i "s|</body>|<div class=\"preview-flag\">APERÇU ${LABEL}</div>\n</body>|" _site/preview/index.html   # classe (app.css) : la CSP interdit l'attribut style

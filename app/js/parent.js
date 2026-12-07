@@ -80,7 +80,15 @@ function pToday() {
       ${day === td ? `<div class="actions tight"><button class="btn sm ghost" data-act="newOneoff" data-child="${c.id}">+ ${t("oneoff.btn")}${ptag()}</button></div>` : ""}
     </section>`;
   }).join("");
-  return chips() + nav + (day === td ? pendingBlock() + nudge() : "") + tip + blocks;
+  const idb = idBanner();   // F15-07 : pas d'incitation Premium sur le même écran (F15-07 CA9)
+  return idb + chips() + nav + (day === td ? pendingBlock() + (idb ? "" : nudge()) : "") + tip + blocks;
+}
+// F15-07 : bandeau « Votre icône n'est pas celle-ci ? » en tête d'Aujourd'hui (nouvelle icône, « Voir comment », « C'est déjà la bonne », guide)
+function idBanner() {
+  if (!idUpdateDue()) return "";
+  return `<aside class="banner nudge idu-banner"><div class="idu-row"><img src="icons/app-192.png" width="48" height="48" alt="${t("idupd.iconAlt")}"><div><p><strong>${t("idupd.ask")}</strong></p><p>${t("idupd.text")}</p></div></div>
+    <div class="btns"><button class="btn sm ghost" data-act="idUpdateOk">${t("idupd.ok")}</button><button class="btn sm" data-act="idUpdate">${t("idupd.how")}</button></div>
+    <p class="small"><a class="link" href="${guideHref()}#rename-android" target="_blank" rel="noopener">${t("idupd.guide")}</a></p></aside>`;
 }
 function pRoutines() {
   const c = curChild(), t0 = todayISO(), hp = periodOn(c.id, t0), vac = !!hp && !S.showHabitual;
@@ -157,7 +165,7 @@ function pFamily() {
       <label class="check"><input type="checkbox" data-act="toggleAuto" ${S.autoValidate ? "checked" : ""}> ${t("validate.autoLabel")}</label>` : ""}
       <h3 class="grp">${t("pin.title")}</h3><p class="muted">${t("pin.help")}</p><div class="actions"><button class="btn ghost" data-act="setPin">${hasPin() ? t("pin.change") : t("pin.create")}</button></div>`)
     + (P ? fsec("plan", ic("mk.star") + " " + t("premium.myPlan"), planSection()) : "")
-    + fsec("account", ic("ui.account") + " " + t("family.account"), `<p class="muted">${esc(S.session?.user.email || "")}</p>${installBtn() || P ? `<div class="actions">${installBtn()}${P ? `<button class="btn ghost" data-act="renameFamily">${t("account.rename")}</button>` : ""}</div>` : ""}
+    + fsec("account", ic("ui.account") + " " + t("family.account"), `<p class="muted">${esc(S.session?.user.email || "")}</p>${installBtn() || idCanShow() || P ? `<div class="actions">${installBtn()}${idCanShow() ? `<button class="btn ghost" data-act="idUpdate">${t("idupd.btn")}</button>` : ""}${P ? `<button class="btn ghost" data-act="renameFamily">${t("account.rename")}</button>` : ""}</div>` : ""}
       ${fams.length < 2 ? `<div class="actions">${anotherBtn}</div>` : ""}
       ${P ? `<h3 class="grp">${t("backup.title")}</h3><p class="muted">${t("backup.help")}</p><div class="actions"><button class="btn ghost" data-act="exportData">${t("backup.btn")}</button></div>` : ""}
       <h3 class="grp">${t("acct.danger")}</h3>${leaveBlock(P)}

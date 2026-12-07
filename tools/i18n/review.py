@@ -1,11 +1,11 @@
 """Fichier de validation des traductions (xlsx) : français / langue proposée / correction / remarque / statut.
-Entrées : app/i18n/fr.json, app/i18n/xx.json, et tools/i18n/work/xx/serveur.json (astuces et rappels, voir SKILL).
+Entrées : app/i18n/fr.json et app/i18n/xx.json. Les astuces et les rappels se relisent sur la page de relecture (ADR-77).
 Usage : python3 tools/i18n/review.py xx "Nom de la langue en français" sortie.xlsx"""
 import json, sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-def load(lg):   # textes de l'app (fr, xx) et serveur [{"type","n","fr","xx"}], communs à review.py et review_page.py
+def load(lg):   # textes de l'app (fr, xx), communs à review.py et review_page.py
     fr = json.load(open(f"{ROOT}/app/i18n/fr.json", encoding="utf-8")); xx = json.load(open(f"{ROOT}/app/i18n/{lg}.json", encoding="utf-8"))
-    return fr, xx, json.load(open(f"{ROOT}/tools/i18n/work/{lg}/serveur.json", encoding="utf-8"))
+    return fr, xx
 # Regroupement des clés par écran : app/relecture/ecrans.json (aussi lu par la page de relecture, EP-19)
 SCREEN = json.load(open(f"{ROOT}/app/relecture/ecrans.json", encoding="utf-8"))["ecrans"]
 PL = {"zero", "one", "two", "few", "many", "other"}
@@ -24,7 +24,7 @@ def main():
     from openpyxl.styles import Font, PatternFill, Alignment
     from openpyxl.worksheet.datavalidation import DataValidation
     LG, NAME, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-    fr, xx, SRV = load(LG)
+    fr, xx = load(LG)
     wb = Workbook(); ws = wb.active; ws.title = "Relecture app"
     yellow = PatternFill("solid", fgColor="FFF2CC"); head = PatternFill("solid", fgColor="DDF2E5"); wrap = Alignment(wrap_text=True, vertical="top")
     ws["A1"] = f"SoisFier : relecture de la traduction {NAME}"; ws["A1"].font = Font(bold=True, size=14)
@@ -42,21 +42,12 @@ def main():
         for c in range(1, 8): ws.cell(r, c).alignment = wrap
         ws.cell(r, 5).fill = yellow; dv.add(ws.cell(r, 7)); r += 1
     ws.freeze_panes = "A6"; ws.auto_filter.ref = f"A5:G{r - 1}"
-    s2 = wb.create_sheet("Astuces et rappels"); s2.append(["Type", "N°", "Français", f"{NAME} proposé", "Correction", "Remarque", "Statut"])
-    for c in s2[1]: c.font = Font(bold=True); c.fill = head
-    for col, w in zip("ABCDEFG", (22, 6, 55, 55, 45, 30, 12)): s2.column_dimensions[col].width = w
-    dv2 = DataValidation(type="list", formula1='"à relire,validé,corrigé"', allow_blank=True); s2.add_data_validation(dv2)
-    for i, it in enumerate(SRV, 2):
-        s2.append([it["type"], it["n"], it["fr"], it["xx"], None, None, "à relire"])
-        for c in range(1, 8): s2.cell(i, c).alignment = wrap
-        s2.cell(i, 5).fill = yellow; dv2.add(s2.cell(i, 7))
-    s2.freeze_panes = "A2"
     s3 = wb.create_sheet("Mode d'emploi")
     s3.append([f"Relire le mode d'emploi en ligne : guide/{LG}/ (lien de langue en haut du guide français). Noter ici les corrections : partie, phrase actuelle, correction."])
     s3.append(["Partie", "Phrase actuelle", "Correction", "Statut"])
     for c in s3[2]: c.font = Font(bold=True); c.fill = head
     for col, w in zip("ABCD", (16, 60, 60, 12)): s3.column_dimensions[col].width = w
-    wb.save(OUT); print(OUT, r - 6, "textes app,", len(SRV), "astuces et rappels")
+    wb.save(OUT); print(OUT, r - 6, "textes app")
 
 if __name__ == "__main__":
     main()

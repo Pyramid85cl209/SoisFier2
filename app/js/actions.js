@@ -28,6 +28,13 @@ A.pickChild = el => { S.currentChild = el.dataset.id; S.viewAll = false; shownSa
 A.pickAll = () => { S.viewAll = true; shownSave(); render(); };
 A.dayPrev = () => { S.day = addDays(S.day, -1); render(); };
 A.dayNext = () => { if (S.day < todayISO()) S.day = addDays(S.day, 1); render(); };
+A.idUpdate = () => idUpdateSheet();
+A.idUpdateOk = () => { store.set("idSeen", ID_VERSION); render(); };
+A.copyAddr = async () => {
+  const a = $("#idu-url"), m = $("#idu-msg");
+  try { await navigator.clipboard.writeText(a.textContent); m.textContent = t("idupd.copied"); }
+  catch { const r = document.createRange(); r.selectNodeContents(a); const g = getSelection(); g.removeAllRanges(); g.addRange(r); m.textContent = t("idupd.copyFail"); }   // le toast serait sous la fenêtre modale
+};
 A.install = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; render(); };
 
 // Connexion
@@ -145,6 +152,7 @@ A.createFamily = async () => {
   await sb.from("family_members").update({ relation: rel }).eq("family_id", fid).eq("user_id", S.session.user.id);
   if (another) return openFamilyNow(fid);
   store.set("renameSeen", 1); S.renameDue = false;   // famille créée après la mise à jour : pas d'annonce (F00-06 CA4)
+  store.set("idSeen", ID_VERSION);   // idem pour le message de la nouvelle icône (F15-07 CA4)
   store.set(famKey(S.session.user.id), fid);
   await enterParent();
 };

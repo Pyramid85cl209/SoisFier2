@@ -274,6 +274,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .rt.off{opacity:.55}
 .hrow{align-items:center}.hrow small{display:block;font-weight:400;opacity:.8;margin-top:2px}.hrow .link{white-space:nowrap}
 .nudge .btns{display:flex;gap:var(--sp-2);justify-content:flex-end;flex-wrap:wrap}
+.idu-row{display:flex;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-2)}
+.idu-row img{flex:none;border-radius:var(--r-m)}
+.idu-row p{margin:0 0 var(--sp-1)}
+.idu{padding-inline-start:var(--sp-6)}
+.idu li{margin-bottom:var(--sp-3)}
+.idu-addr{overflow-wrap:anywhere;user-select:all;font-weight:700;margin:var(--sp-1) 0 var(--sp-2)}
 
 /* Minuteur */
 .timer{text-align:center}

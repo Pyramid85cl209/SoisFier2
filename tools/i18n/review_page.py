@@ -1,5 +1,5 @@
 """Page de relecture d'une traduction (à publier comme artifact et à partager avec le relecteur).
-Mêmes textes que review.py : app (une ligne par forme de pluriel), astuces et rappels ; plus une zone pour le mode d'emploi.
+Mêmes textes que review.py : app (une ligne par forme de pluriel) ; plus une zone pour le mode d'emploi.
 Le relecteur valide ou corrige chaque texte ; son travail reste sur son appareil ; « Envoyer mes corrections » copie un texte
 (JSON) à transmettre à Amro, qui le colle dans la conversation (skill traduire-soisfier, retour de relecture).
 Usage : python3 tools/i18n/review_page.py xx "Nom de la langue en français" sortie.html [--rtl]"""
@@ -13,7 +13,7 @@ TPL = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="vi
 def main():
     args = [a for a in sys.argv[1:] if a != "--rtl"]
     LG, NAME, OUT = args[0], args[1], args[2]
-    fr, xx, SRV = load(LG)
+    fr, xx = load(LG)
     rtl = "--rtl" in sys.argv
     if not rtl:  # sens d'écriture lu dans app/js/core.js si possible
         try:
@@ -26,15 +26,13 @@ def main():
     R = []
     for k, f, x in rows(fr, xx):
         R.append(dict(id=len(R), type="app", ecran=SCREEN.get(k.split(".")[0].split("[")[0], "Général"), cle=k, fr=f, xx=x))
-    for it in SRV:
-        R.append(dict(id=len(R), type="serveur", ecran=it["type"], cle=f"{it['type']} n°{it['n']}", fr=it["fr"], xx=it["xx"]))
     data = dict(lang=LG, nom=NAME, rtl=rtl, rows=R)
     esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     guide = f"https://pyramid85cl209.github.io/SoisFier2/guide/{LG}/"
     page = (TPL.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
             .replace("__TITRE__", esc(f"SoisFier : relecture de la traduction en {NAME}")).replace("__NOM__", esc(NAME)).replace("__GUIDE__", guide))
     open(OUT, "w", encoding="utf-8").write(page)
-    print(OUT, len(R) - len(SRV), "textes app,", len(SRV), "astuces et rappels", "(rtl)" if rtl else "")
+    print(OUT, len(R), "textes app", "(rtl)" if rtl else "")
 
 
 if __name__ == "__main__":
