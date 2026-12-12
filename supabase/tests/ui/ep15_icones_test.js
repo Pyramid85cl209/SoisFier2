@@ -69,7 +69,7 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
   browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
   for (const lang of ["fr", "ar", "en"]) for (const dark of [false, true]) {
     const { page, ctx, errs } = await open({ q: "?lang=" + lang, locale: lang === "ar" ? "ar" : lang, dark, kids: 2, seen: true, plan: "founder", routines: [
-      { child_id: "k1", title: "R1", emoji: "🪥", remind_at: "17:30", place: "bathroom" }, { child_id: "k1", title: "R2", emoji: "🛸", place: "Salon" }, { child_id: "k1", title: "R3", emoji: "🔤", moment: "soir" }], tab: "today" });
+      { child_id: "k1", title: "R1", emoji: "🪥", remind_at: "17:30", place: "bathroom" }, { child_id: "k1", title: "R2", emoji: "🛸", place: "kitchen" }, { child_id: "k1", title: "R3", emoji: "🔤", moment: "soir" }], tab: "today" });
     const tag = lang + (dark ? " sombre" : " clair");
     const shown = async n => { const t = await page.evaluate(() => (document.querySelector("dialog[open]") || document.body).innerText); ok(tag + " " + n + " : aucun emoji affiché", !EMOJI.test(t), (t.match(EMOJI) || [""])[0]); };
     await shown("Aujourd'hui");
@@ -92,12 +92,12 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705\u2713\u2715\u23F0-\
         badges: buildBadges().filter(b => !ICONS.has(badgeIcon(b)) || badgeIcon(b) === "mk.star" && b.k !== "s25").map(b => b.k),
         kid: KID_IMGS.filter(k => !ICONS.has(k)), dessins: ICONS.size,
         star: tp("kid.stillNeed", { n: 3 }), starHtml: t("kid.stillNeed", { n: 3 }), qpsLeft: /\{(star|party|timer|check)\}/.test(t("kid.allDone")),
-        place: [placeLabel("bathroom"), placeLabel("Salon")], couleur: [kidVar("#2E9E5B"), kidVar("#E8484F")] }));
+        place: placeLabel("bathroom"), couleur: [kidVar("#2E9E5B"), kidVar("#E8484F")] }));
       ok(tag + " R00-13 : valeur inconnue = dessin par défaut du type", r.inconnu === "2b50" && r.defR === "2b50" && r.defW === "1f381" && r.defC === "1f9d2" && r.defP === "1f494", JSON.stringify(r));
       ok(tag + " « 🧺 » : pique-nique (récompense), panier de linge (routine) ; lettres arabes en arabe seulement", r.panier[0] === "w.1f9fa" && r.panier[1] === "1f9fa" && r.lettres === true, JSON.stringify(r.panier));
       ok(tag + " 296 dessins ; listes, modèles, badges et images du code ont leur dessin", r.dessins === 296 && r.listes === 0 && r.modeles.length === 0 && r.badges.length === 0 && r.kid.length === 0, JSON.stringify([r.dessins, r.listes, r.modeles, r.badges, r.kid]));
       ok(tag + " jeton {star} : mot en texte seul, dessin et nom masqué en HTML ; aucun jeton restant", !/\{|⭐/.test(r.star) && /<svg/.test(r.starHtml) && /vh/.test(r.starHtml) && !r.qpsLeft, r.star + " | " + r.starHtml);
-      ok(tag + " lieu : clé traduite, texte ancien tel quel ; couleur inconnue = kid-1", r.place[1] === "Salon" && r.place[0] !== "bathroom" && r.couleur[0] === "var(--kid-1)" && r.couleur[1] === "var(--kid-2)", JSON.stringify([r.place, r.couleur]));
+      ok(tag + " lieu : clé traduite ; couleur inconnue = kid-1", r.place !== "bathroom" && r.couleur[0] === "var(--kid-1)" && r.couleur[1] === "var(--kid-2)", JSON.stringify([r.place, r.couleur]));
     }
     await ctx.close();
   }

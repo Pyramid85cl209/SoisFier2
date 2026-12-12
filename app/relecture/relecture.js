@@ -49,8 +49,9 @@ async function rpc(fn, body) {
   if (!r.ok) { const m = (j && j.message) || ""; if (m.includes("SF:code_locked")) throw { locked: parseInt(m.split(":").pop(), 10) || 15 }; throw { net: r.status >= 500 || r.status === 429, http: r.status }; }
   return j;
 }
-const getJSON = async u => { let r; try { r = await fetch(u, { cache: "no-store" }); } catch { throw { net: true }; } if (!r.ok) throw { http: r.status }; return r.json(); };
-const getDoc = async u => { let r; try { r = await fetch(u, { cache: "no-store" }); } catch { throw { net: true }; } if (!r.ok) throw { http: r.status }; return new DOMParser().parseFromString(await r.text(), "text/html"); };
+const fetchOk = async u => { let r; try { r = await fetch(u, { cache: "no-store" }); } catch { throw { net: true }; } if (!r.ok) throw { http: r.status }; return r; };
+const getJSON = async u => (await fetchOk(u)).json();
+const getDoc = async u => new DOMParser().parseFromString(await (await fetchOk(u)).text(), "text/html");
 
 /* ---------- phrases à relire (R13-11) ---------- */
 function* appRows(f, x, p = "") {   // même découpage que tools/i18n/review.py (rows)

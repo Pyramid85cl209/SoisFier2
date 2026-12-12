@@ -111,7 +111,7 @@ function pRoutines() {
       if (!r.off && r.is_bonus) parts.push(t("routine.bonus"));
       if (r.adjusted) parts.push(t("hol.adjusted"));
       if (r.hol) parts.unshift(ic("st.holiday") + " " + t("hol.vacRoutine"));
-      return `<li><button class="rt ${r.off ? "off" : ""}" ${r.habit ? `data-act="holEdit" data-p="${hp.id}"` : `data-act="editRoutine"`} data-id="${r.id}">
+      return `<li><button class="rt ${r.off ? "off" : ""}" ${r.habit ? `data-act="holEdit" data-period="${hp.id}"` : `data-act="editRoutine"`} data-id="${r.id}">
       <span class="rt-emo" aria-hidden="true">${icFor("routine", r.emoji)}</span>
       <span class="rt-txt"><b>${esc(r.title)}</b><small>${parts.join(t("sep"))}</small></span>
       <span class="rt-stars">${starN(fmtNum(r.stars))}</span></button></li>`; }).join("")}</ul>`;

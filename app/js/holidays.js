@@ -67,7 +67,7 @@ A.holReview = el => {
   openSheet(`<h2>${ic("st.holiday")} ${esc(p.name)}</h2><p class="muted">${icFor("child", c.emoji) + " " + esc(c.name)}${t("sep")}${holLabel(p)}${t("sep")}${t("hol.state." + holState(p))}</p>
     <div class="actions flush"><button class="btn sm ghost" data-act="holDates" data-id="${p.id}">${t("hol.editDates")}</button><button class="btn sm ghost danger" data-act="holStop" data-id="${p.id}">${started ? t("hol.stop") : t("btn.delete")}</button></div>
     <h3 class="grp">${t("hol.habitTitle")}</h3><p class="muted small">${t("hol.habitHelp")}</p>
-    ${habit.length ? `<ul class="tpl">${habit.map(r => `<li><button class="pen" data-act="holEdit" data-p="${p.id}" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${setting(r)}</span></button></li>`).join("")}</ul>` : `<p class="empty">${t("common.none")}</p>`}
+    ${habit.length ? `<ul class="tpl">${habit.map(r => `<li><button class="pen" data-act="holEdit" data-period="${p.id}" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${setting(r)}</span></button></li>`).join("")}</ul>` : `<p class="empty">${t("common.none")}</p>`}
     <h3 class="grp">${ic("st.holiday")} ${t("hol.vacTitle")}</h3>
     ${vac.length ? `<ul class="tpl">${vac.map(r => `<li><button class="pen" data-act="editRoutine" data-id="${r.id}"><span>${icFor("routine", r.emoji)} ${esc(r.title)}</span><span class="muted">${daysLabel(r.days)}${t("sep")}${starN(fmtNum(r.stars))}${r.is_bonus ? t("sep") + t("routine.bonus") : ""}</span></button></li>`).join("")}</ul>` : `<p class="muted">${t("hol.vacNone")}</p>`}
     <div class="actions"><button class="btn ghost sm" data-act="newRoutine">+ ${t("hol.newRoutine")}</button><button class="btn ghost sm" data-act="routineTemplates">${t("routine.chooseTpl")}</button>${sibs.length ? `<button class="btn ghost sm" data-act="holSib" data-id="${p.id}">${t("hol.fromSibling")}</button>` : ""}</div>
@@ -76,7 +76,7 @@ A.holReview = el => {
 A.holClose = () => { S.reviewing = null; S.hctx = null; closeSheet(); render(); };
 // Réglage d'une routine habituelle pour la période
 A.holEdit = el => {
-  const p = S.holidays.find(x => x.id === el.dataset.p), r = S.routines.find(x => x.id === el.dataset.id), o = p.ov[r.id] || {};
+  const p = S.holidays.find(x => x.id === el.dataset.period), r = S.routines.find(x => x.id === el.dataset.id), o = p.ov[r.id] || {};
   S.form = { st: o.status || "", days: [...(o.days || r.days)], p: p.id, r: r.id };
   const cap = x => x.charAt(0).toLocaleUpperCase(loc()) + x.slice(1);
   const opts = [["", t("hol.same")], ["required", cap(t("routine.mandatory"))], ["bonus", cap(t("routine.bonus"))], ["off", t("hol.off")]];

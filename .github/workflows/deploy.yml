@@ -48,18 +48,14 @@ jobs:
           if echo "$PAYLOAD" | base64 -d 2>/dev/null | grep -q '"service_role"'; then
             echo "::error::SUPABASE_KEY est la clé service_role. Utilise la clé anon ou publishable."; exit 1
           fi
-          # Assemble un site depuis un dépôt : organisation app/ (depuis la v25) ou ancienne organisation à la racine.
+          # Assemble un site depuis un dépôt organisé sous app/ (depuis la v25).
           # Plan publié : l'app à la racine, le guide dans guide/, la vitrine dans vitrine/.
           # Au passage au domaine : vitrine à la racine et app dans app/ (modifier ici et PATHS dans app/js/config.js).
           build() {
             src="$1"; out="$2"; mkdir -p "$out"
-            if [ -d "$src/app" ]; then
-              rsync -a "$src/app/" "$out/"
-              rsync -a "$src/guide" "$out/"
-              rsync -a "$src/vitrine" "$out/"
-            else
-              rsync -a --exclude .git --exclude .github --exclude supabase --exclude tools --exclude README.md --exclude _apercu_src --exclude _site "$src/" "$out/"
-            fi
+            rsync -a "$src/app/" "$out/"
+            rsync -a "$src/guide" "$out/"
+            rsync -a "$src/vitrine" "$out/"
             # Page de relecture (EP-19) : une page par langue publiée (fr exclu : langue source) ; ar/ et en/ sont versionnées, les autres langues reprennent la page d'ar/.
             # rappels.json vient toujours de la fonction Edge (source unique des textes des rappels, ADR-77).
             if [ -f "$out/relecture/ar/index.html" ]; then

@@ -206,8 +206,9 @@ function ic(key, name, cls) {
 // Nom traduit d'un dessin de grille (clé « icon.name.<clé> ») ; à défaut un nom générique
 const iconName = id => { const k = "icon.name." + id; return lget(I18N.d, k) ?? lget(I18N.en, k) ?? t("icon.generic"); };
 // Nombre d'étoiles avec son dessin et le mot masqué « étoile(s) » (X-ACC-04) : « 3 [étoile] » ; starL : dessin avant le nombre
-const starN = n => `${typeof n === "number" ? fmtNum(n) : n} ${ic("mk.star")}<span class="vh">${tp("ic.star", { n: parseFloat(String(n).replace(/\s/g, "")) || 0 })}</span>`;
-const starL = n => `${ic("mk.star")} ${typeof n === "number" ? fmtNum(n) : n}<span class="vh"> ${tp("ic.star", { n: parseFloat(String(n).replace(/\s/g, "")) || 0 })}</span>`;
+const starCount = n => parseInt(String(n).replace(/\D/g, ""), 10) || 0;   // valeur absolue : le pluriel ne dépend pas du signe ni du séparateur
+const starN = n => `${typeof n === "number" ? fmtNum(n) : n} ${ic("mk.star")}<span class="vh">${tp("ic.star", { n: starCount(n) })}</span>`;
+const starL = n => `${ic("mk.star")} ${typeof n === "number" ? fmtNum(n) : n}<span class="vh"> ${tp("ic.star", { n: starCount(n) })}</span>`;
 const icFor = (type, v, name, cls) => ic(iconId(type, v), name, cls);
 async function loadIcons() {
   try {
@@ -219,18 +220,20 @@ async function loadIcons() {
 }
 // CSP (DT00-17) : aucun attribut style dans le HTML produit ; les valeurs qui varient (anneau, barre de progression) sont posées ici par l'objet de style, que la politique permet
 function applyDyn(root) {
-  root.querySelectorAll("[data-p]").forEach(e => e.style.setProperty("--p", e.dataset.p));
-  root.querySelectorAll("[data-w]").forEach(e => { e.style.width = e.dataset.w + "%"; });
+  for (const e of [root, ...root.querySelectorAll("[data-p],[data-w]")]) {
+    if (e.dataset.p !== undefined) e.style.setProperty("--p", e.dataset.p);
+    if (e.dataset.w !== undefined) e.style.width = e.dataset.w + "%";
+  }
 }
-const dynObserver = new MutationObserver(() => applyDyn(document));
+const dynObserver = new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) applyDyn(n); });
 dynObserver.observe(document.body, { childList: true, subtree: true });
 const MOMENTS_K = [["matin", "mo.matin"], ["midi", "mo.midi"], ["journee", "mo.journee"], ["soir", "mo.soir"]];
 // [clé, libellé de groupe, libellé court, clé du dessin]
 const MOMENTS = () => MOMENTS_K.map(([k, e]) => [k, t(`moment.${k}.group`), t(`moment.${k}.short`), e]);
 const momentLabel = k => t(`moment.${(MOMENTS_K.find(m => m[0] === k) || MOMENTS_K[0])[0]}.short`);
-// Lieux d'une routine (R13-04, DT04-15, ADR-62) : la colonne `place` garde la clé, le nom vient du dictionnaire ; une valeur inconnue (texte ancien, écrit avant la migration) est montrée telle quelle
+// Lieux d'une routine (R13-04, DT04-15, ADR-62) : la colonne `place` garde la clé, le nom vient du dictionnaire ; la base n'accepte que ces clés (routines_place_check)
 const PLACE_KEYS = ["bedroom", "bathroom", "kitchen", "living", "hallway", "outside", "school"];
-const placeLabel = v => PLACE_KEYS.includes(v) ? t("place." + v) : v;
+const placeLabel = v => t("place." + v);
 const COLORS = ["#2E8B57", "#E8484F", "#3D7BD9", "#F29E1F", "#8E5BD0", "#1FA5A0"];
 // Couleur d'enfant enregistrée = clé (DEC-25, F03-02 CA4) : les 6 codes de COLORS donnent --kid-1 à --kid-6 ; toute autre valeur (ex. #2E9E5B) donne --kid-1 ; la base n'est pas modifiée
 const kidN = col => { const i = COLORS.indexOf(col); return i >= 0 ? i + 1 : 1; };

@@ -1,7 +1,6 @@
 // Envoie les rappels push. Appelée toutes les 15 min par pg_cron.
 // Authentification : en-tête x-cron-secret vérifié par la fonction SQL reminders_due.
 // Le texte est composé ici, dans la langue de l'appareil (fr, ar, en ; repli en).
-// Compatible avec l'ancien format (title/body déjà rédigés par la base).
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import TEXTES from "./textes.json" with { type: "json" };
@@ -12,7 +11,7 @@ const NOTIF_IDS = new Set(["1f308", "1f319", "1f31c", "1f31f", "1f331", "1f34c",
 const AR_IDS = new Set(["ar.1f524"]);   // dessins propres à l'arabe
 
 type Item = { endpoint: string; p256dh: string; auth: string; locale?: string; kind?: "child" | "parent" | "routine";
-  left?: number | null; children?: Child[] | null; kids?: { name: string; left: number }[] | null; title?: string; body?: string;
+  left?: number | null; children?: Child[] | null; kids?: { name: string; left: number }[] | null;
   mode?: "device" | "here"; child?: string; common?: boolean; at?: string; routines?: { title: string; emoji?: string }[] };
 
 // Textes des rappels : textes.json (une chaîne par entrée, variables {n}, {name}, {child}, {family}, {done}, {total}) ; même fichier publié en relecture/rappels.json (EP-19, ADR-77).
@@ -38,7 +37,6 @@ function iconKey(emoji: string | undefined, locale?: string): string | undefined
 }
 
 function compose(it: Item): { title: string; body: string; icon_key?: string } | null {
-  if (it.title !== undefined && it.body !== undefined) return it.body ? { title: it.title, body: it.body } : null; // ancien format
   const t = T[it.locale ?? "en"] ?? T.en;   // DEC-36 : sans langue connue, anglais
   if (it.kind === "routine") {
     const list = it.routines ?? [];
@@ -67,9 +65,9 @@ Deno.serve(async (req: Request) => {
     return new Response(JSON.stringify({ error: error.message }), { status: 403, headers: { "Content-Type": "application/json" } });
   }
 
-  // ADR-45 : clés dans les secrets de la fonction ; repli sur l'ancienne réponse de la base tant qu'elle les renvoie (migration en cours)
-  const vPriv = Deno.env.get("VAPID_PRIVATE_KEY") ?? data.vapid_private;
-  const vSubj = Deno.env.get("VAPID_SUBJECT") ?? data.subject;
+  // ADR-45 : clés dans les secrets de la fonction
+  const vPriv = Deno.env.get("VAPID_PRIVATE_KEY");
+  const vSubj = Deno.env.get("VAPID_SUBJECT");
   if (!vPriv || !vSubj) {
     return new Response(JSON.stringify({ error: "vapid_missing" }), { status: 500, headers: { "Content-Type": "application/json" } });
   }
