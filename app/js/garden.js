@@ -117,7 +117,6 @@ const JARDIN = (() => {
     return (cache[id] = darkRule(s + pot(POT), st === 10)); };   // étape 10 : la lanterne garde en sombre le violet des étapes 7 à 9 (-alt), même sans lueur
   function jardinKey(st, key = "tournesol") { st = Math.max(0, Math.min(13, st | 0)); return st < 10 ? `jardin.${st}` : `jardin.${st}.${SPT[key] ? key : "tournesol"}`; }
   function jardinArt(st, key = "tournesol", color = "var(--kid-1)") { st = Math.max(0, Math.min(13, st | 0)); key = SPT[key] ? key : "tournesol"; return plant(st, key).split(POT).join(color); }
-  function jardinSVG(st, key, color, label) { return `<svg viewBox="0 -44 200 264" ${label ? `role="img" aria-label="${String(label).replace(/[<&"]/g, c => ({ "<": "&lt;", "&": "&amp;", '"': "&quot;" })[c])}"` : 'aria-hidden="true"'}>${jardinArt(st, key, color)}</svg>`; }
   const jardinStageForGrade = (grade) => grade === 0 ? 10 : 13;   // R08-05 : « Un joli bouton » reste en bouton qui s'ouvre
   return { jardinArt, jardinKey, jardinStageForGrade };
 })();

@@ -10,7 +10,8 @@ for (const [kind, L] of Object.entries(pages)) for (const [lg, f] of Object.entr
   const left = (s.match(EMOJI) || []).filter(e => !SANS_DESSIN.has(e));
   ok(`${kind} ${lg} : aucun emoji sans exception (hors ☐ et ☰, caractères de texte)`, !left.length, left.join(" "));
   ok(`${kind} ${lg} : pas d'appel à Google`, !/googleapis|gstatic/.test(s));
-  ok(`${kind} ${lg} : nom de la langue, accroche en haut, « SoisFier » seulement dans #rename`, s.includes(NAME[lg]) && s.includes(TAG[lg]) && (kind === "vitrine" ? !/SoisFier/.test(vis) : (vis.match(/SoisFier(?!2)/g) || []).length === 1), (vis.match(/.{20}SoisFier(?!2).{20}/g) || []).slice(0, 2).join("|"));
+  // EP-20 (F15-07, M14 CA8) : l'ancien nom se lit dans #rename seulement, plus d'une fois (annonce, fenêtre de désinstallation de Chrome)
+  ok(`${kind} ${lg} : nom de la langue, accroche en haut, « SoisFier » seulement dans #rename`, s.includes(NAME[lg]) && s.includes(TAG[lg]) && (kind === "vitrine" ? !/SoisFier/.test(vis) : (() => { const i = s.indexOf('id="rename"'), j = s.indexOf("</section>", i), V = x => x.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]*>/g, " "); return i > 0 && !/SoisFier(?!2)/.test(V(s.slice(0, i)) + V(s.slice(j))) && /SoisFier(?!2)/.test(V(s.slice(i, j))); })()), (vis.match(/.{20}SoisFier(?!2).{20}/g) || []).slice(0, 2).join("|"));
   ok(`${kind} ${lg} : jetons et logo`, /css\/tokens\.css/.test(s) && /icons\/app\.svg/.test(s));
 }
 for (const f of ["guide/guide.css", "tools/vitrine/style.css"]) { const c = fs.readFileSync(path.join(R, f), "utf8"); ok(f + " : aucune couleur écrite, un seul thème (prefers-color-scheme des jetons)", !/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(c) && !/data-theme/.test(c) && !/Fredoka|Atkinson Hyperlegible[",]/.test(c)); }
