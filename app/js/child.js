@@ -80,7 +80,7 @@ function cGifts(v, routines, cs) {
     ...(cs.penalties || []).map(z => ({ ...z, kind: "broken" }))
   ].sort((a, b) => a.created_at < b.created_at ? 1 : -1).slice(0, 12);
   const mini = miniHero(v);
-  return mini + `<div class="balance"><span class="big">${starL(fmtNum(v.balance))}</span><span>${t("kid.toSpend", { n: v.balance })}</span>${v.pendingStars ? `<span class="muted">${t("kid.pendingShort", { n: v.pendingStars })}</span>` : ""}</div>
+  return mini + `<div class="balance"><span class="big">${ic("mk.star")} ${fmtNum(v.balance)}</span><span>${t("kid.toSpend", { n: v.balance })}</span>${v.pendingStars ? `<span class="muted">${t("kid.pendingShort", { n: v.pendingStars })}</span>` : ""}</div>
     ${cs.rewards.length ? `<ul class="glist">${cs.rewards.map(w => `<li class="kgift"><span class="g-emo" aria-hidden="true">${icFor("reward", w.emoji)}</span><span class="grow"><b>${esc(w.title)}</b><span>${starN(fmtNum(w.cost))}</span></span>
       ${v.balance >= w.cost ? `<button class="btn" data-act="cRedeem" data-id="${w.id}">${t("kid.choose")}</button>` : `<span class="muted">${t("kid.stillNeed", { n: w.cost - v.balance })}</span>`}</li>`).join("")}</ul>`
       : `<p class="empty">${t("kid.askRewards")}</p>`}
